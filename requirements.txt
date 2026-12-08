@@ -10,3 +10,6 @@ seaborn>=0.13
 pillow>=10
 pytest>=8
 hypothesis>=6
+statsmodels>=0.14
+h5py>=3.12
+pyarrow>=18

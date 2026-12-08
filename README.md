@@ -2,7 +2,7 @@
 
 This archive accompanies the manuscript submitted to *Nature Water*. It packages:
 - **`solver/`**: The GPU-accelerated finite-volume hydrodynamic solver (`damastra`, Python 3.12+, supporting Apple Silicon MLX and Linux NVIDIA CUDA) together with its unit and analytic verification suite (`solver/tests/unit`, `solver/tests/analytic`).
-- **`pipeline/`**: Scripts that configure scenarios, propagate Sobol parameter ensembles (`ensemble_v2.py`), reconstruct open-data historical disasters (Derna, Teton, Sardoba), compute exposure/matching/inequality/warning diagnostics (`insight_*.py`), and build summary statistics and LaTeX tables (`build_tables_and_stats.py`).
+- **`pipeline/`**: Reference production and validation scripts that configure scenarios, propagate Sobol parameter ensembles (`ensemble_v2.py`), reconstruct open-data historical disasters (Derna and Sardoba; Teton validation outputs are included in `data/validation_open/teton_results.json`), compute exposure/matching/inequality/warning diagnostics (`insight_*.py`), and build summary statistics and LaTeX tables (`build_tables_and_stats.py`).
 - **`figures/`**: Plotting scripts for all 6 main figures and 4 supplementary figures plus programmatic audit helpers (`nature_audit.py`).
 - **`data/processed/`**: Locked processed summary outputs (`stats_summary.json`, 6 locked figure JSON caches, and 6 LaTeX tables) for the `N = 1,151` study portfolio.
 - **`data/validation_open/`**: Open-data historical validation benchmarks for Derna (2023), Teton (1976), and Sardoba (2020).
@@ -57,28 +57,26 @@ PYTHONPATH=pipeline pytest solver/tests/unit
 
 ---
 
-## 3. Code-to-Display-Item Mapping
+## 3. Verification Scope and Code-to-Display-Item Mapping
 
-| Manuscript Item | Generating Script | Locked Data Inputs |
+- **Directly runnable inside Docker / CPU (`verify.py` & `pytest`):** `MANIFEST_SHA256.txt`, `verify.py`, and the 62 unit and fast analytic tests in `solver/tests/` execute directly out of the box inside the Docker container on CPU without GPU hardware or restricted Gujarat files.
+- **Reference production scripts (`pipeline/` & `figures/`):** The scripts below document the exact code that produced every manuscript figure and table from the full local simulation archives, upstream public datasets (e.g., Geofabrik OSM extracts requiring optional `pyosmium`), and custody-restricted Gujarat HEC-RAS meshes (local spatial map panels in Figs. 1b, 3a, 6b and Supp. Fig. 1a–d rely on restricted Gujarat meshes/terrain that are not redistributed; quantitative outputs and figure caches are locked in `data/processed/` and `data/validation_open/`).
+
+| Manuscript Item | Production Script | Locked Data Outputs (`data/`) |
 | :--- | :--- | :--- |
 | Main Figs. 1–6 | `figures/fig1_*.py` – `figures/fig6_*.py` | `data/processed/stats_summary.json`, `data/processed/fig*.json`, `data/validation_open/` |
 | Supplementary Figs. 1–4 | `figures/figS1_*.py` – `figures/figS4_*.py` | `data/processed/stats_summary.json`, `data/validation_open/` |
 | Table 1 & Supp. Tables 1–5 | `pipeline/build_tables_and_stats.py` | `data/processed/tables/table*.tex`, `data/processed/stats_summary.json` |
-| Solver & Ensemble Driver | `solver/src/damastra/`, `pipeline/ensemble_v2.py` | Open validation inputs documented in `DATA_ACCESS.md` |
+| Solver & Ensemble Driver | `solver/src/damastra/`, `pipeline/ensemble_v2.py` | Open validation benchmarks documented in `DATA_ACCESS.md` |
 
 ---
 
-## 4. Archiving & Minting a Zenodo DOI
+## 4. Citation & Archiving
 
-`.zenodo.json` and `CITATION.cff` are pre-populated with manuscript metadata, updated author affiliations, and `AGPL-3.0-only` licensing so Zenodo automatically ingests record metadata on release:
-
-1. Push this directory (`reproducibility_package/`) to a public GitHub repository (separate from internal manuscript drafts).
-2. In Zenodo (**Account → GitHub**), toggle the repository **ON** before creating a release.
-3. Publish a versioned GitHub release (e.g., `v1.0.0`); Zenodo mints a permanent concept/version DOI and populates metadata from `.zenodo.json`.
-4. Insert both the public GitHub repository URL and the minted Zenodo DOI into the **Data and Code Availability** section of `manuscript/main.tex` prior to final acceptance.
+If you use this software or processed dataset, please cite the manuscript and repository metadata in [CITATION.cff](./CITATION.cff) (with structured archival metadata in [.zenodo.json](./.zenodo.json)). Upon acceptance of the accompanying *Nature Water* article, the final release of both code and processed data will be permanently archived on Zenodo with a citable DOI.
 
 ---
 
 ## 5. Licence
 
-The solver (`solver/`) is released under the GNU Affero General Public License v3.0 (`LICENSE`; commercial licensing terms in `COMMERCIAL_LICENSE.md`, provenance in `PROVENANCE.md` and `NOTICE`). No HEC-RAS source code is included.
+The entire codebase (`solver/`, `pipeline/`, `figures/`) is released under the GNU Affero General Public License v3.0 (`AGPL-3.0-only`; see `LICENSE`, commercial licensing contact in `COMMERCIAL_LICENSE.md`, and fork provenance in `PROVENANCE.md` and `NOTICE`). No HEC-RAS source code is included; HEC-RAS 7.0.1 outputs were used strictly as read-only external benchmarks.
