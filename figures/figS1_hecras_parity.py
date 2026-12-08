@@ -121,7 +121,7 @@ def canonical_dam_order():
 
 def load_parity_15():
     out = {}
-    for fn in ("gate1_parity.log", "gate1_newdams.log"):
+    for fn in ("gate1_parity.log", "gate1_newdams.log", "gate1_a34.log"):
         p = CASE_RUNS / fn
         if not p.exists():
             continue

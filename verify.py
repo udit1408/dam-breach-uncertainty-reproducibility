@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify locked N=1,151 portfolio statistics, open-data validations, caches, and LaTeX tables."""
+"""Verify locked N=1,471 portfolio statistics, open-data validations, caches, and LaTeX tables."""
 import json
 import statistics
 from pathlib import Path
@@ -11,18 +11,18 @@ DATA = ROOT / "data"
 def check_stats_summary() -> dict:
     st = json.loads((DATA / "processed/stats_summary.json").read_text())
     p = st["portfolio"]
-    assert p["total_member_runs"] == 1151, f"Expected 1151 runs, got {p['total_member_runs']}"
-    assert p["total_F_runs"] == 576 and p["total_D_runs"] == 575
+    assert p["total_member_runs"] == 1471, f"Expected 1471 runs, got {p['total_member_runs']}"
+    assert p["total_F_runs"] == 640 and p["total_D_runs"] == 831
 
     pf, pd = p["F"], p["D"]
-    assert abs(pf["ghsl_missed_pct"] - 14.2) < 0.1, pf["ghsl_missed_pct"]
-    assert abs(pd["ghsl_missed_pct"] - 17.4) < 0.1, pd["ghsl_missed_pct"]
-    assert abs(pf["wp_missed_pct"] - 10.2) < 0.1, pf["wp_missed_pct"]
-    assert abs(pd["wp_missed_pct"] - 19.3) < 0.1, pd["wp_missed_pct"]
+    assert abs(pf["ghsl_missed_pct"] - 13.1) < 0.1, pf["ghsl_missed_pct"]
+    assert abs(pd["ghsl_missed_pct"] - 17.5) < 0.1, pd["ghsl_missed_pct"]
+    assert abs(pf["wp_missed_pct"] - 9.8) < 0.1, pf["wp_missed_pct"]
+    assert abs(pd["wp_missed_pct"] - 19.4) < 0.1, pd["wp_missed_pct"]
 
-    assert abs(pf["growth"]["G_pop_pw"] - 0.830) < 0.002, pf["growth"]["G_pop_pw"]
+    assert abs(pf["growth"]["G_pop_pw"] - 0.831) < 0.002, pf["growth"]["G_pop_pw"]
     assert abs(pf["inequality"]["W_core_ghsl"] - (-0.135)) < 0.002, pf["inequality"]["W_core_ghsl"]
-    assert abs(pf["warning"]["s60_pw_med_pct"] - 7.1) < 0.1, pf["warning"]["s60_pw_med_pct"]
+    assert abs(pf["warning"]["s60_pw_med_pct"] - 6.7) < 0.1, pf["warning"]["s60_pw_med_pct"]
     print(
         f"[OK] stats_summary.json: N={p['total_member_runs']} ({p['total_F_runs']} F + {p['total_D_runs']} D), "
         f"GHSL missed +{pf['ghsl_missed_pct']:.1f}%/+{pd['ghsl_missed_pct']:.1f}%, "
@@ -83,12 +83,12 @@ def check_open_validations() -> None:
 def check_tables() -> None:
     tdir = DATA / "processed/tables"
     expected = {
-        "table1_main.tex": ["0.830", "-0.135"],
+        "table1_main.tex": ["0.831", "-0.135"],
         "tableS1_portfolio.tex": ["Wanakbori", "Bela"],
         "tableS2_validation.tex": ["0.64", "0.756", "0.269"],
-        "tableS3_exposure.tex": ["10,300", "34,207", "4.32"],
-        "tableS4_growth_inequality.tex": ["0.830", "-0.135"],
-        "tableS5_warning.tex": ["7.1"],
+        "tableS3_exposure.tex": ["9,512", "34,464", "4.40"],
+        "tableS4_growth_inequality.tex": ["0.831", "-0.135"],
+        "tableS5_warning.tex": ["6.7"],
     }
     for fn, needles in expected.items():
         txt = (tdir / fn).read_text()

@@ -134,9 +134,8 @@ STATS = json.loads(Path("/Users/mirlab/research/antigravity_research/manuscript/
 def load_dam_table():
     rows = []
     for d in DAMS_ALL:
-        n_f = int(STATS["dams"][d]["n_ens_F"])
         zf = json.loads((EV2 / "_insight" / f"zones_{d}_F.json").read_text())
-        allowed_f = set(sorted(int(x) for x in zf["run_ids"])[:n_f])
+        allowed_f = set(int(x) for x in zf["run_ids"])
         rf = {int(r["run"]): r for r in csv.DictReader(open(EV2 / f"{d}_F.csv"))}
         ens_f = [r for i, r in rf.items() if i in allowed_f and r["status"] == "ok"]
         v_f = float(np.median([float(r["V_Mm3"]) for r in ens_f]))
@@ -220,9 +219,8 @@ def compute_or_load_ratios():
     for scen in ("F", "D"):
         rq, ra, rp, r_plaus = [], [], [], []
         for d in DAMS_ALL:
-            n_ens = int(STATS["dams"][d][f"n_ens_{scen}"])
             zj = json.loads((EV2 / "_insight" / f"zones_{d}_{scen}.json").read_text())
-            allowed = set(sorted(int(x) for x in zj["run_ids"])[:n_ens])
+            allowed = set(int(x) for x in zj["run_ids"])
             rows = list(csv.DictReader(open(EV2 / f"{d}_{scen}.csv")))
             off_row = [r for r in rows if int(r["run"]) == -1 and r["status"] == "ok"][0]
             ens_rows = [r for r in rows if int(r["run"]) in allowed and r["status"] == "ok"]
@@ -481,9 +479,8 @@ def draw_panel_c_scaling(ax):
         all_lv, all_lq = [], []
         dam_meds_v, dam_meds_q = [], []
         for d in DAMS_ALL:
-            n_ens = int(STATS["dams"][d][f"n_ens_{scen}"])
             zj = json.loads((EV2 / "_insight" / f"zones_{d}_{scen}.json").read_text())
-            allowed = set(sorted(int(x) for x in zj["run_ids"])[:n_ens])
+            allowed = set(int(x) for x in zj["run_ids"])
             rows = list(csv.DictReader(open(EV2 / f"{d}_{scen}.csv")))
             ens = [r for r in rows if int(r["run"]) in allowed and r["status"] == "ok"]
             off = [r for r in rows if int(r["run"]) == -1 and r["status"] == "ok"]

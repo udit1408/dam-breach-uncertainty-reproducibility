@@ -2,7 +2,7 @@
 
 ## 1. Included in This Package (`data/`)
 
-- **`data/processed/stats_summary.json`**, **`data/processed/fig*.json`**, and **`data/processed/tables/`**: Aggregated, non-geospatial per-dam and portfolio summary outputs (excluding raw statutory meshes, terrain rasters, storage curves, and HEC-RAS project files), uncertainty intervals, matched-growth and socio-economic inequality outputs, warning-time shares, and LaTeX tables for the locked `N = 1,151` (`576` fair-weather, `575` design-flood) ensemble.
+- **`data/processed/stats_summary.json`**, **`data/processed/fig*.json`**, and **`data/processed/tables/`**: Aggregated, non-geospatial per-dam and portfolio summary outputs (excluding raw statutory meshes, terrain rasters, storage curves, and HEC-RAS project files), uncertainty intervals, matched-growth and socio-economic inequality outputs, warning-time shares, and LaTeX tables for the locked `N = 1,471` (`640` fair-weather, `831` design-flood) ensemble.
 - **`data/validation_open/`**: Complete site-uncalibrated benchmark evaluation metrics for the three historical disasters constructed from public datasets:
   - Derna (Libya, 2023): `derna_validation_EMSR696.json`, `derna_validation_HWM_Nemnem2025.json`, `derna_exposure.json`
   - Teton (Idaho, United States, 1976): `teton_results.json`

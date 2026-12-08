@@ -143,7 +143,7 @@ def draw_panel_a_trajectories(ax, data):
 
 
 def draw_panel_b_counterfactual_scatter(ax, order):
-    """Panel b: 1975-2025 hazard-zone vs matched-control growth multiple across 15 dams (locked N = 1,151)."""
+    """Panel b: 1975-2025 hazard-zone vs matched-control growth multiple across 15 dams (locked N = 1,471)."""
     g_pool = float(STATS["portfolio"]["F"]["growth"]["G_pop_pw"])
 
     from matplotlib.patches import Polygon

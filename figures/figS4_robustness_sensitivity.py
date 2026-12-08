@@ -59,7 +59,7 @@ DAMS_ALL = list(STATS["order"])
 
 
 def draw_panel_a_dataset_parity(ax):
-    """Panel a: GHSL 2025 vs WorldPop 2025 missed exposure across 15 dams (locked N = 1,151)."""
+    """Panel a: GHSL 2025 vs WorldPop 2025 missed exposure across 15 dams (locked N = 1,471)."""
     grid = np.geomspace(1.0, 25000.0, 50)
     ax.plot(grid, grid, color="#334155", lw=0.85, ls="--", zorder=2)
     td = ax.text(2800.0, 3900.0, "1:1", fontsize=5.0, color="#475569", rotation=45,
@@ -95,7 +95,7 @@ def draw_panel_a_dataset_parity(ax):
 
 
 def draw_panel_b_growth_scenario(ax):
-    """Panel b: Fair-weather G vs Design-flood G across 15 dams (locked N = 1,151)."""
+    """Panel b: Fair-weather G vs Design-flood G across 15 dams (locked N = 1,471)."""
     ax.plot([0.1, 1.8], [0.1, 1.8], color="#334155", lw=0.85, ls="--", zorder=2)
     td = ax.text(1.38, 1.44, "1:1", fontsize=5.0, color="#475569", rotation=45,
                  transform_rotates_text=True, ha="center", va="bottom", zorder=6)
@@ -133,7 +133,7 @@ def draw_panel_b_growth_scenario(ax):
 
 
 def draw_panel_c_metric_parity(ax):
-    """Panel c: Wagstaff W vs Erreygers E across 14-15 dams (locked N = 1,151 GHSL)."""
+    """Panel c: Wagstaff W vs Erreygers E across 14-15 dams (locked N = 1,471 GHSL)."""
     ax.axvline(0.0, color="#94a3b8", lw=0.65, ls="--", zorder=2)
     ax.axhline(0.0, color="#94a3b8", lw=0.65, ls="--", zorder=2)
 
@@ -169,7 +169,7 @@ def draw_panel_c_metric_parity(ax):
 
 
 def draw_panel_d_warning_scenario(ax):
-    """Panel d: Fair-weather vs Design-flood <= 60 min share across 15 dams (locked N = 1,151)."""
+    """Panel d: Fair-weather vs Design-flood <= 60 min share across 15 dams (locked N = 1,471)."""
     ax.plot([-2, 75], [-2, 75], color="#334155", lw=0.85, ls="--", zorder=2)
     td = ax.text(53.0, 56.0, "1:1", fontsize=5.0, color="#475569", rotation=45,
                  transform_rotates_text=True, ha="center", va="bottom", zorder=6)

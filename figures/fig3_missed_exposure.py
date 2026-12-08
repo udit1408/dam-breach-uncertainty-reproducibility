@@ -413,7 +413,7 @@ def draw_panel_a_anatomy(ax, fig, osm):
 
 
 def draw_panel_b_totals(ax, order):
-    """15-dam portfolio exposure totals locked to stats_summary.json (N = 1,151)."""
+    """15-dam portfolio exposure totals locked to stats_summary.json (N = 1,471)."""
     rows = [
         ("F", "ghsl",     3.0, COL_BLUE,    "#1d4e89", "Fair-weather\n(GHSL)"),
         ("F", "wp",       2.0, COL_BLUE,    "#1d4e89", "Fair-weather\n(WorldPop)"),
@@ -455,7 +455,7 @@ def draw_panel_b_totals(ax, order):
 
 
 def draw_panel_c_density(ax, order):
-    """Plain-English relative settlement density in missed zone vs equal-area terrain (locked N = 1,151)."""
+    """Plain-English relative settlement density in missed zone vs equal-area terrain (locked N = 1,471)."""
     tracks = [
         ("F", "ghsl2025",     "ghsl_etest_pw", 3.0, COL_BLUE,    "#1d4e89", True,  "Fair-weather\n(GHSL)"),
         ("F", "worldpop2025", "wp_etest_pw",   2.0, COL_BLUE,    "#1d4e89", False, "Fair-weather\n(WorldPop)"),
