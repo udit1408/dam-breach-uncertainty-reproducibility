@@ -1,0 +1,754 @@
+{
+ "generated": "2026-12-03, code commit 42f8fa9",
+ "runs": [
+  {
+   "run": "teton_r1_30mN_n0.03",
+   "mesh": "30mN",
+   "manning": 0.03,
+   "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_30mN_n0.03.json",
+   "sanity": "PASS",
+   "obs_km2": 239.8,
+   "model_km2": 229.2,
+   "csi": 0.756,
+   "sheets": {
+    "565": {
+     "obs": 7.59,
+     "model": 13.08,
+     "hit": 7.0,
+     "miss": 0.6,
+     "fa": 6.08
+    },
+    "566": {
+     "obs": 53.74,
+     "model": 57.09,
+     "hit": 49.04,
+     "miss": 4.7,
+     "fa": 8.05
+    },
+    "567": {
+     "obs": 38.03,
+     "model": 38.21,
+     "hit": 32.42,
+     "miss": 5.61,
+     "fa": 5.79
+    },
+    "570": {
+     "obs": 55.81,
+     "model": 44.01,
+     "hit": 42.26,
+     "miss": 13.55,
+     "fa": 1.75
+    },
+    "568": {
+     "obs": 12.43,
+     "model": 13.15,
+     "hit": 11.89,
+     "miss": 0.54,
+     "fa": 1.25
+    },
+    "569": {
+     "obs": 72.25,
+     "model": 63.66,
+     "hit": 59.27,
+     "miss": 12.97,
+     "fa": 4.39
+    }
+   },
+   "arrival": {
+    "Teton Canyon (4 km)": {
+     "first": "11:45",
+     "wave": "11:50",
+     "peak": "12:05",
+     "d_wave_min": -15,
+     "d_peak_min": 0
+    },
+    "Teton Canyon Mouth (8 km)": {
+     "first": "12:20",
+     "wave": "12:20",
+     "peak": "12:30",
+     "d_wave_min": 0,
+     "d_peak_min": 10
+    },
+    "Wilford (13.5 km)": {
+     "first": "12:20",
+     "wave": "12:20",
+     "peak": "12:35",
+     "d_wave_min": 0,
+     "d_peak_min": 0
+    },
+    "Sugar City (19.8 km)": {
+     "first": "13:20",
+     "wave": "13:20",
+     "peak": "13:40",
+     "d_wave_min": 0,
+     "d_peak_min": 10
+    },
+    "Rexburg (24.6 km)": {
+     "first": "14:25",
+     "wave": "14:35",
+     "peak": "14:45",
+     "d_wave_min": 5,
+     "d_peak_min": 15
+    }
+   },
+   "hwm": {
+    "565": {
+     "mean_m": 1.1,
+     "sd_m": 0.5,
+     "n": 10
+    },
+    "568": {
+     "mean_m": 1.3,
+     "sd_m": 0.5,
+     "n": 8
+    }
+   },
+   "canyon_peak_m3s": 59229,
+   "release_peak_m3s": 59133,
+   "out_of_domain_Mm3": 0.0,
+   "wall_s": 1017
+  },
+  {
+   "run": "teton_r1_30mN_n0.035",
+   "mesh": "30mN",
+   "manning": 0.035,
+   "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_30mN_n0.035.json",
+   "sanity": "PASS",
+   "obs_km2": 239.8,
+   "model_km2": 228.5,
+   "csi": 0.747,
+   "sheets": {
+    "565": {
+     "obs": 7.59,
+     "model": 13.39,
+     "hit": 7.05,
+     "miss": 0.55,
+     "fa": 6.35
+    },
+    "566": {
+     "obs": 53.74,
+     "model": 57.9,
+     "hit": 49.24,
+     "miss": 4.5,
+     "fa": 8.65
+    },
+    "567": {
+     "obs": 38.03,
+     "model": 38.81,
+     "hit": 32.71,
+     "miss": 5.33,
+     "fa": 6.1
+    },
+    "570": {
+     "obs": 55.81,
+     "model": 41.46,
+     "hit": 39.92,
+     "miss": 15.89,
+     "fa": 1.54
+    },
+    "568": {
+     "obs": 12.43,
+     "model": 13.18,
+     "hit": 11.91,
+     "miss": 0.52,
+     "fa": 1.27
+    },
+    "569": {
+     "obs": 72.25,
+     "model": 63.72,
+     "hit": 59.42,
+     "miss": 12.82,
+     "fa": 4.29
+    }
+   },
+   "arrival": {
+    "Teton Canyon (4 km)": {
+     "first": "11:45",
+     "wave": "11:50",
+     "peak": "12:05",
+     "d_wave_min": -15,
+     "d_peak_min": 0
+    },
+    "Teton Canyon Mouth (8 km)": {
+     "first": "12:20",
+     "wave": "12:20",
+     "peak": "12:35",
+     "d_wave_min": 0,
+     "d_peak_min": 15
+    },
+    "Wilford (13.5 km)": {
+     "first": "12:20",
+     "wave": "12:20",
+     "peak": "12:40",
+     "d_wave_min": 0,
+     "d_peak_min": 0
+    },
+    "Sugar City (19.8 km)": {
+     "first": "13:30",
+     "wave": "13:30",
+     "peak": "13:50",
+     "d_wave_min": 0,
+     "d_peak_min": 20
+    },
+    "Rexburg (24.6 km)": {
+     "first": "14:40",
+     "wave": "14:45",
+     "peak": "14:55",
+     "d_wave_min": 15,
+     "d_peak_min": 25
+    }
+   },
+   "hwm": {
+    "565": {
+     "mean_m": 1.4,
+     "sd_m": 0.5,
+     "n": 10
+    },
+    "568": {
+     "mean_m": 1.4,
+     "sd_m": 0.5,
+     "n": 8
+    }
+   },
+   "canyon_peak_m3s": 58721,
+   "release_peak_m3s": 59077,
+   "out_of_domain_Mm3": 0.0,
+   "wall_s": 994
+  },
+  {
+   "run": "teton_r1_30mN_n0.04",
+   "mesh": "30mN",
+   "manning": 0.04,
+   "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_30mN_n0.04.json",
+   "sanity": "PASS",
+   "obs_km2": 239.8,
+   "model_km2": 227.5,
+   "csi": 0.737,
+   "sheets": {
+    "565": {
+     "obs": 7.59,
+     "model": 13.74,
+     "hit": 7.09,
+     "miss": 0.51,
+     "fa": 6.65
+    },
+    "566": {
+     "obs": 53.74,
+     "model": 58.82,
+     "hit": 49.47,
+     "miss": 4.26,
+     "fa": 9.35
+    },
+    "567": {
+     "obs": 38.03,
+     "model": 39.32,
+     "hit": 32.96,
+     "miss": 5.08,
+     "fa": 6.36
+    },
+    "570": {
+     "obs": 55.81,
+     "model": 38.56,
+     "hit": 37.22,
+     "miss": 18.6,
+     "fa": 1.35
+    },
+    "568": {
+     "obs": 12.43,
+     "model": 13.23,
+     "hit": 11.94,
+     "miss": 0.49,
+     "fa": 1.29
+    },
+    "569": {
+     "obs": 72.25,
+     "model": 63.79,
+     "hit": 59.58,
+     "miss": 12.67,
+     "fa": 4.22
+    }
+   },
+   "arrival": {
+    "Teton Canyon (4 km)": {
+     "first": "11:50",
+     "wave": "11:50",
+     "peak": "12:05",
+     "d_wave_min": -15,
+     "d_peak_min": 0
+    },
+    "Teton Canyon Mouth (8 km)": {
+     "first": "12:20",
+     "wave": "12:25",
+     "peak": "12:35",
+     "d_wave_min": 5,
+     "d_peak_min": 15
+    },
+    "Wilford (13.5 km)": {
+     "first": "12:20",
+     "wave": "12:25",
+     "peak": "12:40",
+     "d_wave_min": 0,
+     "d_peak_min": 0
+    },
+    "Sugar City (19.8 km)": {
+     "first": "13:35",
+     "wave": "13:35",
+     "peak": "13:55",
+     "d_wave_min": 5,
+     "d_peak_min": 25
+    },
+    "Rexburg (24.6 km)": {
+     "first": "14:50",
+     "wave": "15:00",
+     "peak": "15:10",
+     "d_wave_min": 30,
+     "d_peak_min": 40
+    }
+   },
+   "hwm": {
+    "565": {
+     "mean_m": 1.7,
+     "sd_m": 0.6,
+     "n": 10
+    },
+    "568": {
+     "mean_m": 1.4,
+     "sd_m": 0.5,
+     "n": 8
+    }
+   },
+   "canyon_peak_m3s": 58439,
+   "release_peak_m3s": 59011,
+   "out_of_domain_Mm3": 0.0,
+   "wall_s": 933
+  },
+  {
+   "run": "teton_r1_60m_n0.035",
+   "mesh": "60m",
+   "manning": 0.035,
+   "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_60m_n0.035.json",
+   "sanity": "PASS",
+   "obs_km2": 240.8,
+   "model_km2": 237.3,
+   "csi": 0.753,
+   "sheets": {
+    "565": {
+     "obs": 7.6,
+     "model": 13.53,
+     "hit": 6.99,
+     "miss": 0.61,
+     "fa": 6.54
+    },
+    "566": {
+     "obs": 53.85,
+     "model": 58.64,
+     "hit": 49.17,
+     "miss": 4.68,
+     "fa": 9.47
+    },
+    "567": {
+     "obs": 38.14,
+     "model": 40.19,
+     "hit": 33.18,
+     "miss": 4.95,
+     "fa": 7.01
+    },
+    "570": {
+     "obs": 56.48,
+     "model": 47.19,
+     "hit": 44.13,
+     "miss": 12.35,
+     "fa": 3.06
+    },
+    "568": {
+     "obs": 12.43,
+     "model": 13.13,
+     "hit": 11.88,
+     "miss": 0.55,
+     "fa": 1.24
+    },
+    "569": {
+     "obs": 72.26,
+     "model": 64.6,
+     "hit": 60.04,
+     "miss": 12.23,
+     "fa": 4.57
+    }
+   },
+   "arrival": {
+    "Teton Canyon (4 km)": {
+     "first": "11:45",
+     "wave": "11:50",
+     "peak": "12:10",
+     "d_wave_min": -15,
+     "d_peak_min": 5
+    },
+    "Teton Canyon Mouth (8 km)": {
+     "first": "12:20",
+     "wave": "12:20",
+     "peak": "12:35",
+     "d_wave_min": 0,
+     "d_peak_min": 15
+    },
+    "Wilford (13.5 km)": {
+     "first": "12:20",
+     "wave": "12:20",
+     "peak": "12:40",
+     "d_wave_min": 0,
+     "d_peak_min": 0
+    },
+    "Sugar City (19.8 km)": {
+     "first": "13:25",
+     "wave": "13:25",
+     "peak": "13:45",
+     "d_wave_min": 0,
+     "d_peak_min": 15
+    },
+    "Rexburg (24.6 km)": {
+     "first": "14:25",
+     "wave": "14:35",
+     "peak": "14:50",
+     "d_wave_min": 5,
+     "d_peak_min": 20
+    }
+   },
+   "hwm": {
+    "565": {
+     "mean_m": 1.1,
+     "sd_m": 0.5,
+     "n": 10
+    },
+    "568": {
+     "mean_m": 1.4,
+     "sd_m": 0.5,
+     "n": 8
+    }
+   },
+   "canyon_peak_m3s": 60801,
+   "release_peak_m3s": 61514,
+   "out_of_domain_Mm3": 0.0,
+   "wall_s": 425
+  },
+  {
+   "run": "teton_r1_90m_n0.03",
+   "mesh": "90m",
+   "manning": 0.03,
+   "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_90m_n0.03.json",
+   "sanity": "PASS",
+   "obs_km2": 240.8,
+   "model_km2": 239.7,
+   "csi": 0.756,
+   "sheets": {
+    "565": {
+     "obs": 7.61,
+     "model": 13.02,
+     "hit": 6.79,
+     "miss": 0.82,
+     "fa": 6.23
+    },
+    "566": {
+     "obs": 53.85,
+     "model": 57.89,
+     "hit": 48.64,
+     "miss": 5.2,
+     "fa": 9.24
+    },
+    "567": {
+     "obs": 38.14,
+     "model": 39.67,
+     "hit": 32.85,
+     "miss": 5.29,
+     "fa": 6.82
+    },
+    "570": {
+     "obs": 56.48,
+     "model": 53.02,
+     "hit": 48.13,
+     "miss": 8.35,
+     "fa": 4.89
+    },
+    "568": {
+     "obs": 12.43,
+     "model": 12.84,
+     "hit": 11.74,
+     "miss": 0.69,
+     "fa": 1.1
+    },
+    "569": {
+     "obs": 72.26,
+     "model": 63.27,
+     "hit": 58.67,
+     "miss": 13.59,
+     "fa": 4.6
+    }
+   },
+   "arrival": {
+    "Teton Canyon (4 km)": {
+     "first": "11:45",
+     "wave": "11:45",
+     "peak": "12:05",
+     "d_wave_min": -20,
+     "d_peak_min": 0
+    },
+    "Teton Canyon Mouth (8 km)": {
+     "first": "12:15",
+     "wave": "12:15",
+     "peak": "12:30",
+     "d_wave_min": 0,
+     "d_peak_min": 10
+    },
+    "Wilford (13.5 km)": {
+     "first": "12:15",
+     "wave": "12:15",
+     "peak": "12:35",
+     "d_wave_min": 0,
+     "d_peak_min": 0
+    },
+    "Sugar City (19.8 km)": {
+     "first": "13:10",
+     "wave": "13:10",
+     "peak": "13:25",
+     "d_wave_min": 0,
+     "d_peak_min": 0
+    },
+    "Rexburg (24.6 km)": {
+     "first": "14:05",
+     "wave": "14:10",
+     "peak": "14:25",
+     "d_wave_min": -20,
+     "d_peak_min": -5
+    }
+   },
+   "hwm": {
+    "565": {
+     "mean_m": 0.2,
+     "sd_m": 0.5,
+     "n": 9
+    },
+    "568": {
+     "mean_m": 1.2,
+     "sd_m": 0.4,
+     "n": 8
+    }
+   },
+   "canyon_peak_m3s": 60437,
+   "release_peak_m3s": 62114,
+   "out_of_domain_Mm3": 0.0,
+   "wall_s": 105
+  },
+  {
+   "run": "teton_r1_90m_n0.035",
+   "mesh": "90m",
+   "manning": 0.035,
+   "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_90m_n0.035.json",
+   "sanity": "PASS",
+   "obs_km2": 240.8,
+   "model_km2": 240.7,
+   "csi": 0.753,
+   "sheets": {
+    "565": {
+     "obs": 7.61,
+     "model": 13.55,
+     "hit": 6.93,
+     "miss": 0.68,
+     "fa": 6.62
+    },
+    "566": {
+     "obs": 53.85,
+     "model": 58.97,
+     "hit": 48.97,
+     "miss": 4.87,
+     "fa": 10.0
+    },
+    "567": {
+     "obs": 38.14,
+     "model": 40.27,
+     "hit": 33.18,
+     "miss": 4.95,
+     "fa": 7.09
+    },
+    "570": {
+     "obs": 56.48,
+     "model": 51.25,
+     "hit": 46.92,
+     "miss": 9.56,
+     "fa": 4.33
+    },
+    "568": {
+     "obs": 12.43,
+     "model": 12.94,
+     "hit": 11.79,
+     "miss": 0.64,
+     "fa": 1.15
+    },
+    "569": {
+     "obs": 72.26,
+     "model": 63.71,
+     "hit": 59.09,
+     "miss": 13.17,
+     "fa": 4.62
+    }
+   },
+   "arrival": {
+    "Teton Canyon (4 km)": {
+     "first": "11:45",
+     "wave": "11:50",
+     "peak": "12:10",
+     "d_wave_min": -15,
+     "d_peak_min": 5
+    },
+    "Teton Canyon Mouth (8 km)": {
+     "first": "12:15",
+     "wave": "12:20",
+     "peak": "12:35",
+     "d_wave_min": 0,
+     "d_peak_min": 15
+    },
+    "Wilford (13.5 km)": {
+     "first": "12:15",
+     "wave": "12:20",
+     "peak": "12:35",
+     "d_wave_min": 0,
+     "d_peak_min": 0
+    },
+    "Sugar City (19.8 km)": {
+     "first": "13:15",
+     "wave": "13:20",
+     "peak": "13:35",
+     "d_wave_min": 0,
+     "d_peak_min": 5
+    },
+    "Rexburg (24.6 km)": {
+     "first": "14:20",
+     "wave": "14:25",
+     "peak": "14:40",
+     "d_wave_min": -5,
+     "d_peak_min": 10
+    }
+   },
+   "hwm": {
+    "565": {
+     "mean_m": 0.7,
+     "sd_m": 0.5,
+     "n": 10
+    },
+    "568": {
+     "mean_m": 1.3,
+     "sd_m": 0.4,
+     "n": 8
+    }
+   },
+   "canyon_peak_m3s": 60670,
+   "release_peak_m3s": 62114,
+   "out_of_domain_Mm3": 0.0,
+   "wall_s": 104
+  },
+  {
+   "run": "teton_r1_90m_n0.04",
+   "mesh": "90m",
+   "manning": 0.04,
+   "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_90m_n0.04.json",
+   "sanity": "PASS",
+   "obs_km2": 240.8,
+   "model_km2": 239.8,
+   "csi": 0.746,
+   "sheets": {
+    "565": {
+     "obs": 7.61,
+     "model": 14.11,
+     "hit": 7.01,
+     "miss": 0.61,
+     "fa": 7.11
+    },
+    "566": {
+     "obs": 53.85,
+     "model": 59.96,
+     "hit": 49.26,
+     "miss": 4.59,
+     "fa": 10.71
+    },
+    "567": {
+     "obs": 38.14,
+     "model": 40.78,
+     "hit": 33.47,
+     "miss": 4.67,
+     "fa": 7.31
+    },
+    "570": {
+     "obs": 56.48,
+     "model": 47.9,
+     "hit": 44.27,
+     "miss": 12.21,
+     "fa": 3.63
+    },
+    "568": {
+     "obs": 12.43,
+     "model": 13.04,
+     "hit": 11.84,
+     "miss": 0.59,
+     "fa": 1.2
+    },
+    "569": {
+     "obs": 72.26,
+     "model": 64.06,
+     "hit": 59.44,
+     "miss": 12.82,
+     "fa": 4.62
+    }
+   },
+   "arrival": {
+    "Teton Canyon (4 km)": {
+     "first": "11:45",
+     "wave": "11:50",
+     "peak": "12:10",
+     "d_wave_min": -15,
+     "d_peak_min": 5
+    },
+    "Teton Canyon Mouth (8 km)": {
+     "first": "12:20",
+     "wave": "12:20",
+     "peak": "12:40",
+     "d_wave_min": 0,
+     "d_peak_min": 20
+    },
+    "Wilford (13.5 km)": {
+     "first": "12:20",
+     "wave": "12:20",
+     "peak": "12:40",
+     "d_wave_min": 0,
+     "d_peak_min": 0
+    },
+    "Sugar City (19.8 km)": {
+     "first": "13:25",
+     "wave": "13:25",
+     "peak": "13:45",
+     "d_wave_min": 0,
+     "d_peak_min": 15
+    },
+    "Rexburg (24.6 km)": {
+     "first": "14:30",
+     "wave": "14:35",
+     "peak": "14:55",
+     "d_wave_min": 5,
+     "d_peak_min": 25
+    }
+   },
+   "hwm": {
+    "565": {
+     "mean_m": 1.1,
+     "sd_m": 0.5,
+     "n": 10
+    },
+    "568": {
+     "mean_m": 1.3,
+     "sd_m": 0.5,
+     "n": 9
+    }
+   },
+   "canyon_peak_m3s": 60666,
+   "release_peak_m3s": 62114,
+   "out_of_domain_Mm3": 0.0,
+   "wall_s": 102
+  }
+ ]
+}

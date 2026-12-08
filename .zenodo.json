@@ -1,0 +1,29 @@
+{
+  "title": "Code and Processed Data for: Single-scenario dam-breach plans leave proximal communities unmapped and under-warned",
+  "description": "Reproducibility archive containing the GPU-accelerated 2D shallow-water solver (DamAstra), pre-computed exposure/warning statistics, open-data validation caches (Teton, Sardoba, HEC-RAS parity), figure generation scripts, and Docker verification suite for the manuscript submitted to Nature Water.",
+  "upload_type": "software",
+  "license": "AGPL-3.0-only",
+  "creators": [
+    {
+      "name": "Bhatia, Udit",
+      "affiliation": "Department of Civil Engineering and Department of Computer Science and Engineering, Indian Institute of Technology Gandhinagar; AIResQ ClimSols, IIT Gandhinagar Research Park"
+    },
+    {
+      "name": "Upadhyay, Divya",
+      "affiliation": "AIResQ ClimSols, IIT Gandhinagar Research Park"
+    },
+    {
+      "name": "Kapadia, Vivek P.",
+      "affiliation": "Department of Civil Engineering, Indian Institute of Technology Gandhinagar; AIResQ ClimSols, IIT Gandhinagar Research Park"
+    }
+  ],
+  "keywords": [
+    "dam breach",
+    "shallow-water equations",
+    "flood inundation",
+    "compound risk",
+    "emergency action plans",
+    "uncertainty quantification"
+  ],
+  "access_right": "open"
+}

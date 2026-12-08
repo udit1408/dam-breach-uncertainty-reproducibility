@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or processed dataset, please cite it as below."
+title: "Single-scenario dam-breach plans leave proximal communities unmapped and under-warned"
+type: software
+license: AGPL-3.0-only
+authors:
+  - family-names: "Bhatia"
+    given-names: "Udit"
+    email: "bhatia.u@iitgn.ac.in"
+    affiliation: "Department of Civil Engineering and Department of Computer Science and Engineering, Indian Institute of Technology Gandhinagar; AIResQ ClimSols, IIT Gandhinagar Research Park"
+  - family-names: "Upadhyay"
+    given-names: "Divya"
+    affiliation: "AIResQ ClimSols, IIT Gandhinagar Research Park"
+  - family-names: "Kapadia"
+    given-names: "Vivek P."
+    affiliation: "Department of Civil Engineering, Indian Institute of Technology Gandhinagar; AIResQ ClimSols, IIT Gandhinagar Research Park"
+keywords:
+  - dam breach
+  - shallow-water equations
+  - flood inundation
+  - uncertainty quantification
+  - early warning

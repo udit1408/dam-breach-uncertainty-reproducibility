@@ -1,0 +1,122 @@
+{
+ "sardoba_o": {
+  "snapshot_h": 96.0,
+  "radar_h": 96.5,
+  "CSI": 0.249,
+  "hit_rate": 0.59,
+  "false_alarm_ratio": 0.699,
+  "model_wet_km2": 655.9,
+  "observed_water_km2": 334.1,
+  "infiltrated_Mm3": 0.0,
+  "post_hoc_A15": {
+   "flood_body_patches_ge_1km2": {
+    "CSI": 0.232,
+    "hit_rate": 0.987,
+    "false_alarm_ratio": 0.767,
+    "observed_km2": 154.5
+   },
+   "core_largest_body": {
+    "CSI": 0.222,
+    "hit_rate": 0.997,
+    "false_alarm_ratio": 0.777,
+    "observed_km2": 146.5
+   }
+  }
+ },
+ "sardoba_fab_inf_lo": {
+  "snapshot_h": 96.0,
+  "radar_h": 96.5,
+  "CSI": 0.3,
+  "hit_rate": 0.559,
+  "false_alarm_ratio": 0.606,
+  "model_wet_km2": 474.6,
+  "observed_water_km2": 334.1,
+  "infiltrated_Mm3": 105.6,
+  "post_hoc_A15": {
+   "flood_body_patches_ge_1km2": {
+    "CSI": 0.306,
+    "hit_rate": 0.954,
+    "false_alarm_ratio": 0.689,
+    "observed_km2": 154.5
+   },
+   "core_largest_body": {
+    "CSI": 0.3,
+    "hit_rate": 0.977,
+    "false_alarm_ratio": 0.698,
+    "observed_km2": 146.5
+   }
+  }
+ },
+ "sardoba_fab_inf_mid": {
+  "snapshot_h": 96.0,
+  "radar_h": 96.5,
+  "CSI": 0.332,
+  "hit_rate": 0.523,
+  "false_alarm_ratio": 0.523,
+  "model_wet_km2": 365.8,
+  "observed_water_km2": 334.1,
+  "infiltrated_Mm3": 172.5,
+  "post_hoc_A15": {
+   "flood_body_patches_ge_1km2": {
+    "CSI": 0.369,
+    "hit_rate": 0.908,
+    "false_alarm_ratio": 0.617,
+    "observed_km2": 154.5
+   },
+   "core_largest_body": {
+    "CSI": 0.368,
+    "hit_rate": 0.94,
+    "false_alarm_ratio": 0.623,
+    "observed_km2": 146.5
+   }
+  }
+ },
+ "sardoba_fab_inf_hi": {
+  "snapshot_h": 96.0,
+  "radar_h": 96.5,
+  "CSI": 0.326,
+  "hit_rate": 0.472,
+  "false_alarm_ratio": 0.486,
+  "model_wet_km2": 306.5,
+  "observed_water_km2": 334.1,
+  "infiltrated_Mm3": 222.3,
+  "post_hoc_A15": {
+   "flood_body_patches_ge_1km2": {
+    "CSI": 0.381,
+    "hit_rate": 0.824,
+    "false_alarm_ratio": 0.585,
+    "observed_km2": 154.5
+   },
+   "core_largest_body": {
+    "CSI": 0.383,
+    "hit_rate": 0.857,
+    "false_alarm_ratio": 0.59,
+    "observed_km2": 146.5
+   }
+  }
+ },
+ "sardoba_measured": {
+  "snapshot_h": 96.0,
+  "radar_h": 96.5,
+  "CSI": 0.269,
+  "hit_rate": 0.574,
+  "false_alarm_ratio": 0.664,
+  "model_wet_km2": 570.8,
+  "observed_water_km2": 334.1,
+  "infiltrated_Mm3": 52.7,
+  "post_hoc_A15": {
+   "flood_body_patches_ge_1km2": {
+    "CSI": 0.261,
+    "hit_rate": 0.971,
+    "false_alarm_ratio": 0.737,
+    "observed_km2": 154.5
+   },
+   "core_largest_body": {
+    "CSI": 0.253,
+    "hit_rate": 0.989,
+    "false_alarm_ratio": 0.746,
+    "observed_km2": 146.5
+   }
+  }
+ }
+}

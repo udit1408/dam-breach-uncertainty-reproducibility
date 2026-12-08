@@ -1,0 +1,866 @@
+{
+ "armon_s00_bilad": {
+  "exact_cell": {
+   "rmse": 3.18,
+   "mae": 2.28,
+   "bias": -2.16,
+   "nse": 0.45,
+   "r2": 0.71,
+   "wet": 7
+  },
+  "within_one_cell": {
+   "rmse": 3.07,
+   "mae": 2.17,
+   "bias": -1.95,
+   "nse": 0.48,
+   "r2": 0.7,
+   "wet": 7
+  }
+ },
+ "armon_s01_bilad": {
+  "exact_cell": {
+   "rmse": 3.26,
+   "mae": 2.39,
+   "bias": -2.28,
+   "nse": 0.42,
+   "r2": 0.7,
+   "wet": 3
+  },
+  "within_one_cell": {
+   "rmse": 3.32,
+   "mae": 2.36,
+   "bias": -2.25,
+   "nse": 0.4,
+   "r2": 0.68,
+   "wet": 3
+  }
+ },
+ "armon_s02_bilad": {
+  "exact_cell": {
+   "rmse": 3.11,
+   "mae": 2.21,
+   "bias": -2.1,
+   "nse": 0.47,
+   "r2": 0.71,
+   "wet": 8
+  },
+  "within_one_cell": {
+   "rmse": 3.04,
+   "mae": 2.15,
+   "bias": -1.9,
+   "nse": 0.5,
+   "r2": 0.7,
+   "wet": 8
+  }
+ },
+ "armon_s03_bilad": {
+  "exact_cell": {
+   "rmse": 3.28,
+   "mae": 2.42,
+   "bias": -2.3,
+   "nse": 0.41,
+   "r2": 0.7,
+   "wet": 1
+  },
+  "within_one_cell": {
+   "rmse": 3.41,
+   "mae": 2.45,
+   "bias": -2.33,
+   "nse": 0.36,
+   "r2": 0.66,
+   "wet": 1
+  }
+ },
+ "armon_s04_bilad": {
+  "exact_cell": {
+   "rmse": 3.24,
+   "mae": 2.36,
+   "bias": -2.25,
+   "nse": 0.43,
+   "r2": 0.7,
+   "wet": 4
+  },
+  "within_one_cell": {
+   "rmse": 3.24,
+   "mae": 2.3,
+   "bias": -2.13,
+   "nse": 0.43,
+   "r2": 0.68,
+   "wet": 4
+  }
+ },
+ "armon_s05_bilad": {
+  "exact_cell": {
+   "rmse": 3.12,
+   "mae": 2.23,
+   "bias": -2.11,
+   "nse": 0.47,
+   "r2": 0.71,
+   "wet": 8
+  },
+  "within_one_cell": {
+   "rmse": 3.06,
+   "mae": 2.16,
+   "bias": -1.92,
+   "nse": 0.49,
+   "r2": 0.69,
+   "wet": 8
+  }
+ },
+ "armon_s06_bilad": {
+  "exact_cell": {
+   "rmse": 3.23,
+   "mae": 2.35,
+   "bias": -2.23,
+   "nse": 0.43,
+   "r2": 0.7,
+   "wet": 4
+  },
+  "within_one_cell": {
+   "rmse": 3.21,
+   "mae": 2.28,
+   "bias": -2.11,
+   "nse": 0.44,
+   "r2": 0.68,
+   "wet": 4
+  }
+ },
+ "armon_s07_bilad": {
+  "exact_cell": {
+   "rmse": 3.21,
+   "mae": 2.31,
+   "bias": -2.2,
+   "nse": 0.44,
+   "r2": 0.7,
+   "wet": 7
+  },
+  "within_one_cell": {
+   "rmse": 3.14,
+   "mae": 2.24,
+   "bias": -2.05,
+   "nse": 0.46,
+   "r2": 0.69,
+   "wet": 7
+  }
+ },
+ "armon_s08_bilad": {
+  "exact_cell": {
+   "rmse": 3.2,
+   "mae": 2.3,
+   "bias": -2.19,
+   "nse": 0.44,
+   "r2": 0.7,
+   "wet": 7
+  },
+  "within_one_cell": {
+   "rmse": 3.14,
+   "mae": 2.23,
+   "bias": -2.05,
+   "nse": 0.46,
+   "r2": 0.69,
+   "wet": 7
+  }
+ },
+ "armon_s09_bilad": {
+  "exact_cell": {
+   "rmse": 3.19,
+   "mae": 2.3,
+   "bias": -2.18,
+   "nse": 0.44,
+   "r2": 0.7,
+   "wet": 7
+  },
+  "within_one_cell": {
+   "rmse": 3.08,
+   "mae": 2.18,
+   "bias": -1.97,
+   "nse": 0.48,
+   "r2": 0.69,
+   "wet": 7
+  }
+ },
+ "armon_s10_bilad": {
+  "exact_cell": {
+   "rmse": 3.24,
+   "mae": 2.36,
+   "bias": -2.25,
+   "nse": 0.42,
+   "r2": 0.7,
+   "wet": 4
+  },
+  "within_one_cell": {
+   "rmse": 3.24,
+   "mae": 2.31,
+   "bias": -2.15,
+   "nse": 0.42,
+   "r2": 0.68,
+   "wet": 4
+  }
+ },
+ "armon_s11_bilad": {
+  "exact_cell": {
+   "rmse": 3.08,
+   "mae": 2.2,
+   "bias": -2.08,
+   "nse": 0.48,
+   "r2": 0.72,
+   "wet": 8
+  },
+  "within_one_cell": {
+   "rmse": 3.0,
+   "mae": 2.13,
+   "bias": -1.86,
+   "nse": 0.51,
+   "r2": 0.7,
+   "wet": 8
+  }
+ },
+ "armon_s12_bilad": {
+  "exact_cell": {
+   "rmse": 3.14,
+   "mae": 2.24,
+   "bias": -2.13,
+   "nse": 0.46,
+   "r2": 0.71,
+   "wet": 8
+  },
+  "within_one_cell": {
+   "rmse": 3.09,
+   "mae": 2.19,
+   "bias": -1.95,
+   "nse": 0.48,
+   "r2": 0.69,
+   "wet": 8
+  }
+ },
+ "armon_s13_bilad": {
+  "exact_cell": {
+   "rmse": 3.28,
+   "mae": 2.41,
+   "bias": -2.3,
+   "nse": 0.41,
+   "r2": 0.7,
+   "wet": 1
+  },
+  "within_one_cell": {
+   "rmse": 3.39,
+   "mae": 2.44,
+   "bias": -2.32,
+   "nse": 0.37,
+   "r2": 0.67,
+   "wet": 1
+  }
+ },
+ "armon_s14_bilad": {
+  "exact_cell": {
+   "rmse": 3.29,
+   "mae": 2.43,
+   "bias": -2.32,
+   "nse": 0.41,
+   "r2": 0.7,
+   "wet": 1
+  },
+  "within_one_cell": {
+   "rmse": 3.52,
+   "mae": 2.5,
+   "bias": -2.38,
+   "nse": 0.32,
+   "r2": 0.64,
+   "wet": 1
+  }
+ },
+ "armon_s15_bilad": {
+  "exact_cell": {
+   "rmse": 3.27,
+   "mae": 2.4,
+   "bias": -2.28,
+   "nse": 0.42,
+   "r2": 0.7,
+   "wet": 3
+  },
+  "within_one_cell": {
+   "rmse": 3.34,
+   "mae": 2.38,
+   "bias": -2.27,
+   "nse": 0.39,
+   "r2": 0.67,
+   "wet": 3
+  }
+ },
+ "midway_s00_bilad": {
+  "exact_cell": {
+   "rmse": 2.96,
+   "mae": 2.11,
+   "bias": -1.97,
+   "nse": 0.52,
+   "r2": 0.73,
+   "wet": 14
+  },
+  "within_one_cell": {
+   "rmse": 2.77,
+   "mae": 2.01,
+   "bias": -1.65,
+   "nse": 0.58,
+   "r2": 0.73,
+   "wet": 14
+  }
+ },
+ "midway_s01_bilad": {
+  "exact_cell": {
+   "rmse": 2.45,
+   "mae": 1.77,
+   "bias": -1.21,
+   "nse": 0.67,
+   "r2": 0.76,
+   "wet": 18
+  },
+  "within_one_cell": {
+   "rmse": 2.47,
+   "mae": 1.88,
+   "bias": -0.9,
+   "nse": 0.67,
+   "r2": 0.74,
+   "wet": 18
+  }
+ },
+ "midway_s02_bilad": {
+  "exact_cell": {
+   "rmse": 2.56,
+   "mae": 1.78,
+   "bias": -1.44,
+   "nse": 0.64,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.55,
+   "mae": 1.87,
+   "bias": -1.13,
+   "nse": 0.65,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s03_bilad": {
+  "exact_cell": {
+   "rmse": 2.68,
+   "mae": 1.87,
+   "bias": -1.63,
+   "nse": 0.61,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.6,
+   "mae": 1.85,
+   "bias": -1.29,
+   "nse": 0.63,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s04_bilad": {
+  "exact_cell": {
+   "rmse": 2.66,
+   "mae": 1.85,
+   "bias": -1.61,
+   "nse": 0.61,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.58,
+   "mae": 1.84,
+   "bias": -1.26,
+   "nse": 0.63,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s05_bilad": {
+  "exact_cell": {
+   "rmse": 2.61,
+   "mae": 1.81,
+   "bias": -1.53,
+   "nse": 0.63,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.57,
+   "mae": 1.85,
+   "bias": -1.2,
+   "nse": 0.64,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s06_bilad": {
+  "exact_cell": {
+   "rmse": 2.53,
+   "mae": 1.78,
+   "bias": -1.37,
+   "nse": 0.65,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.52,
+   "mae": 1.88,
+   "bias": -1.06,
+   "nse": 0.65,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s07_bilad": {
+  "exact_cell": {
+   "rmse": 2.7,
+   "mae": 1.9,
+   "bias": -1.7,
+   "nse": 0.6,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.6,
+   "mae": 1.86,
+   "bias": -1.35,
+   "nse": 0.63,
+   "r2": 0.75,
+   "wet": 17
+  }
+ },
+ "midway_s08_bilad": {
+  "exact_cell": {
+   "rmse": 2.52,
+   "mae": 1.78,
+   "bias": -1.34,
+   "nse": 0.65,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.52,
+   "mae": 1.88,
+   "bias": -1.04,
+   "nse": 0.65,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s09_bilad": {
+  "exact_cell": {
+   "rmse": 2.67,
+   "mae": 1.86,
+   "bias": -1.61,
+   "nse": 0.61,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.58,
+   "mae": 1.84,
+   "bias": -1.27,
+   "nse": 0.64,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s10_bilad": {
+  "exact_cell": {
+   "rmse": 2.56,
+   "mae": 1.79,
+   "bias": -1.45,
+   "nse": 0.64,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.53,
+   "mae": 1.86,
+   "bias": -1.12,
+   "nse": 0.65,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s11_bilad": {
+  "exact_cell": {
+   "rmse": 2.62,
+   "mae": 1.82,
+   "bias": -1.54,
+   "nse": 0.62,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.57,
+   "mae": 1.85,
+   "bias": -1.21,
+   "nse": 0.64,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s12_bilad": {
+  "exact_cell": {
+   "rmse": 2.59,
+   "mae": 1.8,
+   "bias": -1.49,
+   "nse": 0.63,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.55,
+   "mae": 1.85,
+   "bias": -1.16,
+   "nse": 0.64,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s13_bilad": {
+  "exact_cell": {
+   "rmse": 2.69,
+   "mae": 1.88,
+   "bias": -1.64,
+   "nse": 0.6,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.6,
+   "mae": 1.84,
+   "bias": -1.3,
+   "nse": 0.63,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "midway_s14_bilad": {
+  "exact_cell": {
+   "rmse": 2.63,
+   "mae": 1.84,
+   "bias": -1.57,
+   "nse": 0.62,
+   "r2": 0.76,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.55,
+   "mae": 1.83,
+   "bias": -1.22,
+   "nse": 0.64,
+   "r2": 0.75,
+   "wet": 17
+  }
+ },
+ "midway_s15_bilad": {
+  "exact_cell": {
+   "rmse": 2.7,
+   "mae": 1.88,
+   "bias": -1.65,
+   "nse": 0.6,
+   "r2": 0.75,
+   "wet": 17
+  },
+  "within_one_cell": {
+   "rmse": 2.63,
+   "mae": 1.86,
+   "bias": -1.32,
+   "nse": 0.62,
+   "r2": 0.74,
+   "wet": 17
+  }
+ },
+ "nemnem_s00_bilad": {
+  "exact_cell": {
+   "rmse": 2.34,
+   "mae": 1.76,
+   "bias": -1.0,
+   "nse": 0.7,
+   "r2": 0.77,
+   "wet": 20
+  },
+  "within_one_cell": {
+   "rmse": 2.23,
+   "mae": 1.78,
+   "bias": -0.57,
+   "nse": 0.73,
+   "r2": 0.76,
+   "wet": 20
+  }
+ },
+ "nemnem_s01_bilad": {
+  "exact_cell": {
+   "rmse": 2.22,
+   "mae": 1.78,
+   "bias": -0.56,
+   "nse": 0.73,
+   "r2": 0.76,
+   "wet": 22
+  },
+  "within_one_cell": {
+   "rmse": 2.19,
+   "mae": 1.82,
+   "bias": -0.11,
+   "nse": 0.74,
+   "r2": 0.76,
+   "wet": 22
+  }
+ },
+ "nemnem_s02_bilad": {
+  "exact_cell": {
+   "rmse": 2.25,
+   "mae": 1.78,
+   "bias": -0.68,
+   "nse": 0.72,
+   "r2": 0.77,
+   "wet": 21
+  },
+  "within_one_cell": {
+   "rmse": 2.19,
+   "mae": 1.81,
+   "bias": -0.24,
+   "nse": 0.74,
+   "r2": 0.76,
+   "wet": 21
+  }
+ },
+ "nemnem_s03_bilad": {
+  "exact_cell": {
+   "rmse": 2.39,
+   "mae": 1.76,
+   "bias": -1.11,
+   "nse": 0.69,
+   "r2": 0.77,
+   "wet": 19
+  },
+  "within_one_cell": {
+   "rmse": 2.28,
+   "mae": 1.79,
+   "bias": -0.71,
+   "nse": 0.72,
+   "r2": 0.76,
+   "wet": 19
+  }
+ },
+ "nemnem_s04_bilad": {
+  "exact_cell": {
+   "rmse": 2.36,
+   "mae": 1.75,
+   "bias": -1.06,
+   "nse": 0.69,
+   "r2": 0.77,
+   "wet": 19
+  },
+  "within_one_cell": {
+   "rmse": 2.24,
+   "mae": 1.77,
+   "bias": -0.64,
+   "nse": 0.73,
+   "r2": 0.76,
+   "wet": 19
+  }
+ },
+ "nemnem_s05_bilad": {
+  "exact_cell": {
+   "rmse": 2.26,
+   "mae": 1.77,
+   "bias": -0.72,
+   "nse": 0.72,
+   "r2": 0.77,
+   "wet": 21
+  },
+  "within_one_cell": {
+   "rmse": 2.19,
+   "mae": 1.8,
+   "bias": -0.28,
+   "nse": 0.74,
+   "r2": 0.76,
+   "wet": 21
+  }
+ },
+ "nemnem_s06_bilad": {
+  "exact_cell": {
+   "rmse": 2.21,
+   "mae": 1.78,
+   "bias": -0.01,
+   "nse": 0.73,
+   "r2": 0.76,
+   "wet": 23
+  },
+  "within_one_cell": {
+   "rmse": 2.26,
+   "mae": 1.81,
+   "bias": 0.52,
+   "nse": 0.72,
+   "r2": 0.76,
+   "wet": 23
+  }
+ },
+ "nemnem_s07_bilad": {
+  "exact_cell": {
+   "rmse": 2.48,
+   "mae": 1.77,
+   "bias": -1.28,
+   "nse": 0.66,
+   "r2": 0.76,
+   "wet": 18
+  },
+  "within_one_cell": {
+   "rmse": 2.5,
+   "mae": 1.9,
+   "bias": -0.99,
+   "nse": 0.66,
+   "r2": 0.74,
+   "wet": 18
+  }
+ },
+ "nemnem_s08_bilad": {
+  "exact_cell": {
+   "rmse": 2.26,
+   "mae": 1.78,
+   "bias": -0.71,
+   "nse": 0.72,
+   "r2": 0.76,
+   "wet": 21
+  },
+  "within_one_cell": {
+   "rmse": 2.2,
+   "mae": 1.81,
+   "bias": -0.26,
+   "nse": 0.73,
+   "r2": 0.76,
+   "wet": 21
+  }
+ },
+ "nemnem_s09_bilad": {
+  "exact_cell": {
+   "rmse": 2.41,
+   "mae": 1.76,
+   "bias": -1.13,
+   "nse": 0.68,
+   "r2": 0.76,
+   "wet": 19
+  },
+  "within_one_cell": {
+   "rmse": 2.29,
+   "mae": 1.8,
+   "bias": -0.73,
+   "nse": 0.71,
+   "r2": 0.76,
+   "wet": 19
+  }
+ },
+ "nemnem_s10_bilad": {
+  "exact_cell": {
+   "rmse": 2.29,
+   "mae": 1.76,
+   "bias": -0.89,
+   "nse": 0.71,
+   "r2": 0.77,
+   "wet": 21
+  },
+  "within_one_cell": {
+   "rmse": 2.2,
+   "mae": 1.79,
+   "bias": -0.45,
+   "nse": 0.74,
+   "r2": 0.76,
+   "wet": 21
+  }
+ },
+ "nemnem_s11_bilad": {
+  "exact_cell": {
+   "rmse": 2.25,
+   "mae": 1.78,
+   "bias": -0.68,
+   "nse": 0.72,
+   "r2": 0.76,
+   "wet": 21
+  },
+  "within_one_cell": {
+   "rmse": 2.19,
+   "mae": 1.81,
+   "bias": -0.24,
+   "nse": 0.74,
+   "r2": 0.76,
+   "wet": 21
+  }
+ },
+ "nemnem_s12_bilad": {
+  "exact_cell": {
+   "rmse": 2.26,
+   "mae": 1.78,
+   "bias": -0.73,
+   "nse": 0.72,
+   "r2": 0.77,
+   "wet": 21
+  },
+  "within_one_cell": {
+   "rmse": 2.19,
+   "mae": 1.81,
+   "bias": -0.29,
+   "nse": 0.74,
+   "r2": 0.76,
+   "wet": 21
+  }
+ },
+ "nemnem_s13_bilad": {
+  "exact_cell": {
+   "rmse": 2.39,
+   "mae": 1.75,
+   "bias": -1.13,
+   "nse": 0.69,
+   "r2": 0.77,
+   "wet": 19
+  },
+  "within_one_cell": {
+   "rmse": 2.27,
+   "mae": 1.79,
+   "bias": -0.72,
+   "nse": 0.72,
+   "r2": 0.76,
+   "wet": 19
+  }
+ },
+ "nemnem_s14_bilad": {
+  "exact_cell": {
+   "rmse": 2.24,
+   "mae": 1.78,
+   "bias": -0.68,
+   "nse": 0.73,
+   "r2": 0.77,
+   "wet": 21
+  },
+  "within_one_cell": {
+   "rmse": 2.18,
+   "mae": 1.81,
+   "bias": -0.23,
+   "nse": 0.74,
+   "r2": 0.76,
+   "wet": 21
+  }
+ },
+ "nemnem_s15_bilad": {
+  "exact_cell": {
+   "rmse": 2.26,
+   "mae": 1.78,
+   "bias": -0.66,
+   "nse": 0.72,
+   "r2": 0.76,
+   "wet": 22
+  },
+  "within_one_cell": {
+   "rmse": 2.2,
+   "mae": 1.81,
+   "bias": -0.21,
+   "nse": 0.74,
+   "r2": 0.76,
+   "wet": 22
+  }
+ }
+}

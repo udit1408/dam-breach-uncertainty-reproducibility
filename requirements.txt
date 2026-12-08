@@ -1,0 +1,12 @@
+numpy>=2.0
+scipy>=1.14
+pandas>=2.2
+geopandas>=1.0
+rasterio>=1.4
+shapely>=2.0
+pyproj>=3.6
+matplotlib>=3.9
+seaborn>=0.13
+pillow>=10
+pytest>=8
+hypothesis>=6

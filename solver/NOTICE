@@ -1,0 +1,11 @@
+DamAstra
+Copyright (C) 2026 MIR Lab, Indian Institute of Technology Gandhinagar
+
+DamAstra is dual-licensed:
+  1. GNU Affero General Public License, version 3 only (AGPL-3.0-only), see LICENSE; or
+  2. a commercial licence from MIR Lab, IIT Gandhinagar, for use that does not meet the AGPL's terms
+     (for example closed-source products or hosted services). See COMMERCIAL_LICENSE.md.
+
+DamAstra is derived from FloodAstra+ R1.9 (MIR Lab, IIT Gandhinagar); see PROVENANCE.md.
+No HEC-RAS source code is included; HEC-RAS results were used only as a reference for comparison.
+"DamAstra" is a name of MIR Lab, IIT Gandhinagar; forks must not use it for modified versions without permission.

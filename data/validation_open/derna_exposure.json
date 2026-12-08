@@ -1,0 +1,212 @@
+{
+ "derna_cascade_up": {
+  "title": "Abu Mansour (Derna) in cascade: Nemnem et al. 2025 inflow, breach 02:40",
+  "ghsl_tiles": [
+   "R6_C21"
+  ],
+  "breach_start_h": 8.17,
+  "area_km2": {
+   "wet": 2.41,
+   "H3+": 2.39,
+   "arrive_30min": 0.13,
+   "arrive_60min": 0.17,
+   "arrive_120min": 0.17
+  },
+  "people_GHSL_1975": {
+   "wet": 39,
+   "H3+": 39,
+   "arrive_30min": 2,
+   "arrive_60min": 2,
+   "arrive_120min": 2
+  },
+  "builtup_km2_GHSL_1975": {
+   "wet": 0.014,
+   "H3+": 0.014,
+   "arrive_30min": 0.001,
+   "arrive_60min": 0.001,
+   "arrive_120min": 0.001
+  },
+  "people_GHSL_1990": {
+   "wet": 92,
+   "H3+": 92,
+   "arrive_30min": 5,
+   "arrive_60min": 5,
+   "arrive_120min": 5
+  },
+  "builtup_km2_GHSL_1990": {
+   "wet": 0.019,
+   "H3+": 0.019,
+   "arrive_30min": 0.001,
+   "arrive_60min": 0.001,
+   "arrive_120min": 0.001
+  },
+  "people_GHSL_2000": {
+   "wet": 103,
+   "H3+": 103,
+   "arrive_30min": 6,
+   "arrive_60min": 6,
+   "arrive_120min": 6
+  },
+  "builtup_km2_GHSL_2000": {
+   "wet": 0.019,
+   "H3+": 0.019,
+   "arrive_30min": 0.001,
+   "arrive_60min": 0.001,
+   "arrive_120min": 0.001
+  },
+  "people_GHSL_2010": {
+   "wet": 124,
+   "H3+": 124,
+   "arrive_30min": 7,
+   "arrive_60min": 7,
+   "arrive_120min": 7
+  },
+  "builtup_km2_GHSL_2010": {
+   "wet": 0.02,
+   "H3+": 0.02,
+   "arrive_30min": 0.001,
+   "arrive_60min": 0.001,
+   "arrive_120min": 0.001
+  },
+  "people_GHSL_2020": {
+   "wet": 119,
+   "H3+": 119,
+   "arrive_30min": 7,
+   "arrive_60min": 7,
+   "arrive_120min": 7
+  },
+  "builtup_km2_GHSL_2020": {
+   "wet": 0.021,
+   "H3+": 0.021,
+   "arrive_30min": 0.001,
+   "arrive_60min": 0.001,
+   "arrive_120min": 0.001
+  },
+  "people_GHSL_2025": {
+   "wet": 126,
+   "H3+": 125,
+   "arrive_30min": 7,
+   "arrive_60min": 7,
+   "arrive_120min": 7
+  },
+  "builtup_km2_GHSL_2025": {
+   "wet": 0.021,
+   "H3+": 0.021,
+   "arrive_30min": 0.001,
+   "arrive_60min": 0.001,
+   "arrive_120min": 0.001
+  },
+  "people_WorldPop_2025": {
+   "wet": 416,
+   "H3+": 414,
+   "arrive_30min": 20,
+   "arrive_60min": 22,
+   "arrive_120min": 22
+  }
+ },
+ "derna_cascade_bilad": {
+  "title": "Al-Bilad (Derna) in cascade: fed by the reach above, breach 03:00 (Nemnem et al. 2025 scenario 1)",
+  "ghsl_tiles": [
+   "R6_C21"
+  ],
+  "breach_start_h": 8.5,
+  "area_km2": {
+   "wet": 2.38,
+   "H3+": 2.05,
+   "arrive_30min": 1.03,
+   "arrive_60min": 1.45,
+   "arrive_120min": 1.46
+  },
+  "people_GHSL_1975": {
+   "wet": 5092,
+   "H3+": 4559,
+   "arrive_30min": 2189,
+   "arrive_60min": 2864,
+   "arrive_120min": 2887
+  },
+  "builtup_km2_GHSL_1975": {
+   "wet": 0.6,
+   "H3+": 0.536,
+   "arrive_30min": 0.276,
+   "arrive_60min": 0.358,
+   "arrive_120min": 0.361
+  },
+  "people_GHSL_1990": {
+   "wet": 9035,
+   "H3+": 8079,
+   "arrive_30min": 3903,
+   "arrive_60min": 5112,
+   "arrive_120min": 5153
+  },
+  "builtup_km2_GHSL_1990": {
+   "wet": 0.633,
+   "H3+": 0.56,
+   "arrive_30min": 0.295,
+   "arrive_60min": 0.385,
+   "arrive_120min": 0.387
+  },
+  "people_GHSL_2000": {
+   "wet": 10130,
+   "H3+": 9042,
+   "arrive_30min": 4407,
+   "arrive_60min": 5786,
+   "arrive_120min": 5831
+  },
+  "builtup_km2_GHSL_2000": {
+   "wet": 0.654,
+   "H3+": 0.578,
+   "arrive_30min": 0.307,
+   "arrive_60min": 0.4,
+   "arrive_120min": 0.403
+  },
+  "people_GHSL_2010": {
+   "wet": 11830,
+   "H3+": 10546,
+   "arrive_30min": 5159,
+   "arrive_60min": 6800,
+   "arrive_120min": 6851
+  },
+  "builtup_km2_GHSL_2010": {
+   "wet": 0.666,
+   "H3+": 0.588,
+   "arrive_30min": 0.312,
+   "arrive_60min": 0.409,
+   "arrive_120min": 0.412
+  },
+  "people_GHSL_2020": {
+   "wet": 11028,
+   "H3+": 9832,
+   "arrive_30min": 4824,
+   "arrive_60min": 6372,
+   "arrive_120min": 6419
+  },
+  "builtup_km2_GHSL_2020": {
+   "wet": 0.679,
+   "H3+": 0.6,
+   "arrive_30min": 0.318,
+   "arrive_60min": 0.417,
+   "arrive_120min": 0.42
+  },
+  "people_GHSL_2025": {
+   "wet": 11592,
+   "H3+": 10335,
+   "arrive_30min": 5071,
+   "arrive_60min": 6698,
+   "arrive_120min": 6748
+  },
+  "builtup_km2_GHSL_2025": {
+   "wet": 0.679,
+   "H3+": 0.6,
+   "arrive_30min": 0.318,
+   "arrive_60min": 0.417,
+   "arrive_120min": 0.42
+  },
+  "people_WorldPop_2025": {
+   "wet": 5582,
+   "H3+": 4904,
+   "arrive_30min": 2290,
+   "arrive_60min": 3276,
+   "arrive_120min": 3301
+  }
+ }
+}

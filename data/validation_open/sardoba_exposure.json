@@ -1,0 +1,107 @@
+{
+ "sardoba_fab_inf_mid": {
+  "title": "Sardoba (FABDEM), infiltration 7.5 mm/h up to 300 mm",
+  "ghsl_tiles": [
+   "R5_C24"
+  ],
+  "breach_start_h": 0.0,
+  "area_km2": {
+   "wet": 648.85,
+   "H3+": 387.45,
+   "arrive_30min": 0.71,
+   "arrive_60min": 5.31,
+   "arrive_120min": 29.68
+  },
+  "people_GHSL_1975": {
+   "wet": 16220,
+   "H3+": 7424,
+   "arrive_30min": 0,
+   "arrive_60min": 17,
+   "arrive_120min": 984
+  },
+  "builtup_km2_GHSL_1975": {
+   "wet": 1.532,
+   "H3+": 0.743,
+   "arrive_30min": 0.0,
+   "arrive_60min": 0.003,
+   "arrive_120min": 0.104
+  },
+  "people_GHSL_1990": {
+   "wet": 24640,
+   "H3+": 11430,
+   "arrive_30min": 0,
+   "arrive_60min": 26,
+   "arrive_120min": 1327
+  },
+  "builtup_km2_GHSL_1990": {
+   "wet": 3.017,
+   "H3+": 1.45,
+   "arrive_30min": 0.0,
+   "arrive_60min": 0.005,
+   "arrive_120min": 0.186
+  },
+  "people_GHSL_2000": {
+   "wet": 29435,
+   "H3+": 14319,
+   "arrive_30min": 0,
+   "arrive_60min": 24,
+   "arrive_120min": 1239
+  },
+  "builtup_km2_GHSL_2000": {
+   "wet": 4.007,
+   "H3+": 1.993,
+   "arrive_30min": 0.0,
+   "arrive_60min": 0.006,
+   "arrive_120min": 0.2
+  },
+  "people_GHSL_2010": {
+   "wet": 30641,
+   "H3+": 14853,
+   "arrive_30min": 0,
+   "arrive_60min": 25,
+   "arrive_120min": 1300
+  },
+  "builtup_km2_GHSL_2010": {
+   "wet": 4.331,
+   "H3+": 2.156,
+   "arrive_30min": 0.0,
+   "arrive_60min": 0.006,
+   "arrive_120min": 0.225
+  },
+  "people_GHSL_2020": {
+   "wet": 33885,
+   "H3+": 16171,
+   "arrive_30min": 0,
+   "arrive_60min": 27,
+   "arrive_120min": 1588
+  },
+  "builtup_km2_GHSL_2020": {
+   "wet": 5.001,
+   "H3+": 2.475,
+   "arrive_30min": 0.0,
+   "arrive_60min": 0.007,
+   "arrive_120min": 0.302
+  },
+  "people_GHSL_2025": {
+   "wet": 36214,
+   "H3+": 17207,
+   "arrive_30min": 0,
+   "arrive_60min": 28,
+   "arrive_120min": 1756
+  },
+  "builtup_km2_GHSL_2025": {
+   "wet": 5.213,
+   "H3+": 2.568,
+   "arrive_30min": 0.0,
+   "arrive_60min": 0.007,
+   "arrive_120min": 0.328
+  },
+  "people_WorldPop_2025": {
+   "wet": 158701,
+   "H3+": 75933,
+   "arrive_30min": 14,
+   "arrive_60min": 756,
+   "arrive_120min": 12598
+  }
+ }
+}
