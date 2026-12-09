@@ -357,7 +357,6 @@ def villages():
     p91 = _table('shrug-pca91-csv.zip', 'pc91_pca_clean_shrid.csv', ['pc91_pca_tot_p', 'pc91_pca_p_06', 'pc91_pca_p_lit', 'pc91_pca_mainwork_p', 'pc91_pca_main_al_p'])
     sr = _table('shrug-secc-cons-rural-csv.zip', 'secc_cons_rural_shrid.csv', ['secc_cons_pc_rural', 'secc_pov_rate_rural'])
     su = _table('shrug-secc-cons-urban-csv.zip', 'secc_cons_urban_shrid.csv', ['secc_cons_pc_urban', 'secc_pov_rate_urban'])
-    an = _table('shrug-antyodaya-csv.zip', 'antyodaya_shrid.csv', ['total_hhd', 'total_hhd_with_kuccha_wall_kucch', 'is_village_connected_to_all_weat'])
     with zipfile.ZipFile(SH / 'shrug-pc-keys-csv.zip') as z:
         ku = pd.read_csv(z.open('pc11u_shrid_key.csv'), dtype=str); kr = pd.read_csv(z.open('pc11r_shrid_key.csv'), dtype=str)
     ku = ku[ku['pc11_state_id'] == '24']; kr = kr[kr['pc11_state_id'] == '24']
@@ -365,27 +364,20 @@ def villages():
     pr = kr.assign(p=pd.to_numeric(kr['pc11_pca_tot_p'], errors='coerce')).groupby('shrid2')['p'].sum()
     dist = pd.concat([ku[['shrid2', 'pc11_district_id']], kr[['shrid2', 'pc11_district_id']]]).drop_duplicates('shrid2').set_index('shrid2')['pc11_district_id']
     v = p11[p11['shrid2'].str.startswith('11-24-')]
-    for t in (p91, sr, su, an): v = v.merge(t, on='shrid2', how='left')
+    for t in (p91, sr, su): v = v.merge(t, on='shrid2', how='left')
     v['district'] = v['shrid2'].map(dist)
     v['urban'] = v['shrid2'].map(pu).fillna(0) > v['shrid2'].map(pr).fillna(0)      # a town when its urban population exceeds its rural one
     P = v['pc11_pca_tot_p'].where(v['pc11_pca_tot_p'] > 0)
     v['illiterate'] = 1 - v['pc11_pca_p_lit'] / (P - v['pc11_pca_p_06']).where(lambda s: s > 0)
     v['ag_labour'] = v['pc11_pca_main_al_p'] / v['pc11_pca_tot_work_p'].where(v['pc11_pca_tot_work_p'] > 0)
-    v['kuccha'] = v['total_hhd_with_kuccha_wall_kucch'] / v['total_hhd'].where(v['total_hhd'] > 0)
-    v['no_allweather_road'] = 1 - pd.to_numeric(v['is_village_connected_to_all_weat'], errors='coerce')
     v['low_consumption_urban'] = -np.log(v['secc_cons_pc_urban'].where(v['secc_cons_pc_urban'] > 0))
-    P91 = v['pc91_pca_tot_p'].where(v['pc91_pca_tot_p'] > 0)                        # I4: the two indicators 1991 supports (and the same pair for 2011)
+    P91 = v['pc91_pca_tot_p'].where(v['pc91_pca_tot_p'] > 0)
     v['illiterate91'] = 1 - v['pc91_pca_p_lit'] / (P91 - v['pc91_pca_p_06']).where(lambda s: s > 0)
     v['ag_labour91'] = v['pc91_pca_main_al_p'] / v['pc91_pca_mainwork_p'].where(v['pc91_pca_mainwork_p'] > 0)
     v['ag_labour11m'] = v['pc11_pca_main_al_p'] / v['pc11_pca_mainwork_p'].where(v['pc11_pca_mainwork_p'] > 0)
-    for c in ('illiterate', 'ag_labour', 'kuccha', 'no_allweather_road', 'illiterate91', 'ag_labour91', 'ag_labour11m'):
+    for c in ('illiterate', 'ag_labour', 'illiterate91', 'ag_labour91', 'ag_labour11m'):
         v[c] = v[c].clip(0, 1)
     v = v.reset_index(drop=True); v.to_parquet(f); return v
-
-
-RURAL = ['illiterate', 'ag_labour', 'secc_pov_rate_rural', 'kuccha', 'no_allweather_road']
-RURAL_NOPROXY = ['illiterate', 'secc_pov_rate_rural', 'kuccha']                 # without the rurality proxies (agricultural labour, road)
-URBAN = ['illiterate', 'low_consumption_urban']
 
 
 def pca_score(df, cols, min_present):

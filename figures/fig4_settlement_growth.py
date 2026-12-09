@@ -258,17 +258,23 @@ def draw_panel_c_after(ax, data):
             # Off-scale early 1975 point on small-base Und III (<200 core residents in 1975)
             ti = ax.text(dt[0] + 1.2, 1.56, f"↑{g_t[0]:.1f}×", fontsize=4.6, color="#64748b", ha="left", va="top", zorder=8)
             ti._labels_line = "any"
-        if d in ("dholi", "und_iii"):
-            # Place labels in clean whitespace past/below neighboring curves with crisp leader lines
-            tx_x = (dt[-1] - 2.5) if d == "und_iii" else 40.2
-            tx_y = (g_t[-1] + dy_txt) if d == "und_iii" else 0.91
+        if d == "und_iii":
+            # Anchor from (-14, 1.402) across empty upper space to (+2.2, 1.38) clear of t=0 and curves
+            anchor_idx = 2
+            tx_x, tx_y = 2.2, 1.38
+            ln_a = ax.plot([dt[anchor_idx], tx_x], [g_t[anchor_idx], tx_y], color="#94a3b8", lw=0.45, zorder=7)[0]
+            tl = ax.text(
+                tx_x + 0.6, tx_y, lab,
+                fontsize=4.9, color="#475569", ha="left", va="center", zorder=8,
+            )
+            tl._labels_line = ln_a
+        elif d == "dholi":
+            # Place label in clean whitespace at right of Dholi endpoint
+            tx_x, tx_y = 40.2, 0.91
             ln_a = ax.plot([dt[-1], tx_x], [g_t[-1], tx_y], color="#94a3b8", lw=0.45, zorder=7)[0]
             tl = ax.text(
-                tx_x + (1.2 if d == "dholi" else 0.0),
-                tx_y + (-0.012 if d == "und_iii" else 0.0), lab,
-                fontsize=4.9, color=("#475569" if d == "und_iii" else col),
-                ha=("center" if d == "und_iii" else "left"),
-                va=("top" if d == "und_iii" else "center"), zorder=8,
+                tx_x + 1.2, tx_y, lab,
+                fontsize=4.9, color=col, ha="left", va="center", zorder=8,
             )
             tl._labels_line = ln_a
         else:

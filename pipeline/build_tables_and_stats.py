@@ -460,8 +460,12 @@ def main():
 
     (GEN_DIR / "stats_summary.json").write_text(json.dumps(stats, indent=2))
 
-    # ---- Write Main Table 1 (consistent uppercase italic P with 3 decimals) ----
+    # ---- Write Main Table 1 (consistent uppercase italic P formatting) ----
     pf, pd = stats["portfolio"]["F"], stats["portfolio"]["D"]
+
+    def _fmt_p(pv: float) -> str:
+        return f"{pv:.4f}" if pv < 0.001 else f"{pv + 1e-9:.3f}"
+
     t1 = rf"""\begin{{tabular}}{{lccc}}
 \toprule
 Dimension & Metric & Fair-weather breach & Design-flood breach \\
@@ -485,7 +489,7 @@ Settlement growth & Matched growth ratio $G$ (pop.-wtd.) & {pf['growth']['G_pop_
 Social inequality & Core Wagstaff $W$, frame-wtd. (GHSL) & {pf['inequality']['W_core_ghsl']:+.3f} ($P = {pf['inequality']['W_core_ghsl_perm_p']:.3f}$) & {pd['inequality']['W_core_ghsl']:+.3f} ($P = {pd['inequality']['W_core_ghsl_perm_p']:.3f}$) \\
 (GHSL) & Core Wagstaff $W$, exposed-wtd. / dam-eq. & {pf['inequality']['W_core_exp_wtd']:+.3f} / {pf['inequality']['W_core_damequal']:+.3f} & {pd['inequality']['W_core_exp_wtd']:+.3f} / {pd['inequality']['W_core_damequal']:+.3f} \\
  & Arrival $\le 60$ min Wagstaff $W$ (frame-wtd.) & {pf['inequality']['W_r60_ghsl']:+.3f} ($P = {pf['inequality']['W_r60_ghsl_perm_p']:.3f}$) & {pd['inequality']['W_r60_ghsl']:+.3f} ($P = {pd['inequality']['W_r60_ghsl_perm_p']:.3f}$) \\
- & WLS river distance coef. (pp per +5 km) & {500*pf['inequality']['I3_ghsl_river_coef']:+.2f} ($P = {pf['inequality']['I3_ghsl_river_p']:.3f}$) & {500*pd['inequality']['I3_ghsl_river_coef']:+.2f} ($P = {pd['inequality']['I3_ghsl_river_p']:.3f}$) \\
+ & WLS river distance coef. (pp per +5 km) & {500*pf['inequality']['I3_ghsl_river_coef']:+.2f} ($P = {_fmt_p(pf['inequality']['I3_ghsl_river_p'])}$) & {500*pd['inequality']['I3_ghsl_river_coef']:+.2f} ($P = {_fmt_p(pd['inequality']['I3_ghsl_river_p'])}$) \\
 \addlinespace
 Warning ceiling & Reached $\le 60$ min [10th--90th] (uncond.) & {pf['warning']['s60_pw_med_pct']:.1f}\% [{pf['warning']['s60_pw_p10_pct']:.1f}--{pf['warning']['s60_pw_p90_pct']:.1f}] & {pd['warning']['s60_pw_med_pct']:.1f}\% [{pd['warning']['s60_pw_p10_pct']:.1f}--{pd['warning']['s60_pw_p90_pct']:.1f}] \\
 (GHSL) & Reached $\le 60$ min (unwetted at breach) & {pf['warning']['s60_unwet_pw_med_pct']:.1f}\% [{pf['warning']['s60_unwet_pw_p10_pct']:.1f}--{pf['warning']['s60_unwet_pw_p90_pct']:.1f}] & {pd['warning']['s60_unwet_pw_med_pct']:.1f}\% [{pd['warning']['s60_unwet_pw_p10_pct']:.1f}--{pd['warning']['s60_unwet_pw_p90_pct']:.1f}] \\

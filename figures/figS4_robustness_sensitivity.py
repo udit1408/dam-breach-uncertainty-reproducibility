@@ -2,9 +2,9 @@
 """Supplementary Figure 4 (Metric, dataset, and scenario robustness sensitivity) for Nature Water.
 
 2 x 2 print layout (183 mm x 146 mm):
-  a, Inequality metric parity: Wagstaff W vs Erreygers E (Core hazard zone, GHSL & WorldPop).
-  b, Population dataset parity: GHSL 2025 vs WorldPop 2025 missed exposure across 15 dams.
-  c, Settlement growth parity: Fair-weather G vs Design-flood G across 15 dams.
+  a, Population dataset parity: GHSL 2025 vs WorldPop 2025 missed exposure across 15 dams.
+  b, Settlement growth parity: Fair-weather G vs Design-flood G across 15 dams.
+  c, Inequality metric parity: Unified Wagstaff W vs Erreygers E (Core hazard zone, GHSL & WorldPop).
   d, Warning-time parity: Fair-weather vs Design-flood <= 60 min share across 15 dams.
 
 Audited automatically with nature_audit.audit() and figcheck.

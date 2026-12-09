@@ -203,7 +203,7 @@ def draw_panel_a_stacked_bars(ax, data, order):
                    color="#9a3412", ha="left", va="bottom", clip_on=False)
     thdr._labels_line = "any"
     for d, y, s60 in zip(rows_sorted, ys, v60):
-        lbl_s = f"{s60:.0f}%*" if d == "wanakbori" else f"{s60:.0f}%"
+        lbl_s = f"{s60:.0f}%†" if d == "wanakbori" else f"{s60:.0f}%"
         t60 = ax.text(
             102.5, y, lbl_s, fontsize=4.95,
             fontweight=("bold" if s60 >= 10.0 else "normal"),
@@ -211,7 +211,7 @@ def draw_panel_a_stacked_bars(ax, data, order):
             ha="left", va="center", clip_on=False,
         )
         t60._labels_line = "any"
-    tnote = ax.text(98.5, ys[-1], "*Base-flow masked", fontsize=4.4, color="#64748b", ha="right", va="center", zorder=6)
+    tnote = ax.text(98.5, ys[-1], "†Base-flow masked", fontsize=4.4, color="#64748b", ha="right", va="center", zorder=6)
     tnote._labels_line = "any"
 
     ax.set_yticks(ys)

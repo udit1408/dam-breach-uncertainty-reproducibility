@@ -3,7 +3,7 @@ import numpy as np, h5py, pathlib, re, os
 from damastra.em import PolyMesh
 ROOT = pathlib.Path(os.environ.get('DAMASTRA_HDF_ROOT', './data/restricted_hdf'))   # restricted statutory plans
 DEFAULT_SCENARIO = 'S_EG_03__S05-DF-PIP'
-RUNS = pathlib.Path(os.environ.get('DAMASTRA_RUNS', str(pathlib.Path.home() / 'DamAstra_runs')))      # results folder; the Mac app points it at ~/Documents/DamAstra/runs
+RUNS = pathlib.Path(os.environ.get('DAMASTRA_RUNS', str(pathlib.Path.home() / 'DamAstra_runs')))      # simulation results directory
 RUNS.mkdir(parents=True, exist_ok=True)
 DAMS = {'chimanabai': 'SH Chimanabai', 'ingorala': 'Ingorala', 'thorali': 'Thorali MI Tank', 'virpur': 'Virpur'}
 OUT = 'Results/Unsteady/Output/Output Blocks/'
