@@ -1,11 +1,13 @@
 """Newdale (HA-565) high-water marks, read by eye from the plate (pixel positions, feet NGVD29) against the model maximum water surface. Usage: teton_hwm.py RESULT_NAME...  Feet to metres x0.3048, plus 1.075 m NGVD29 to NAVD88 (NGS VERTCON, 1.071-1.100 m at four points); model level in the cell containing the mark."""
-import sys, numpy as np
+import os, sys, numpy as np
+from pathlib import Path
 sys.path.insert(0,'.')
 from teton_atlas import *
 from teton_hwm_marks import HW
 FRAMES={'565':SHEETS['565']['frame'],'568':(621,5534,354,7192)}
+TETON_DIR = Path(os.environ.get('DAMASTRA_TETON_DIR', Path.home() / 'DamAstra_runs' / 'teton'))
 for name in sys.argv[1:]:
-    c=SpecCase('/Users/mirlab/DamAstra_runs/teton/%s.json'%name); c.use_own_mesh(); E=np.load(RUNS/(name+'.npz')); m=c.mesh
+    c=SpecCase(str(TETON_DIR / f'{name}.json')); c.use_own_mesh(); E=np.load(RUNS/(name+'.npz')); m=c.mesh
     print('==',name); print('%-7s %-9s %-9s %-9s %-7s'%('mark ft','obs m','model m','diff m','ground m'))
     xy=np.column_stack([m.xc,m.yc]); real=m.area>=1; d_=[]
     for sh,px,py,ft in HW:

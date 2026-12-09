@@ -4,7 +4,7 @@ Usage: plan_freeze.py write DAM [DAM ...]   (writes docs/PLAN_FREEZE.json, one c
 import sys, json, hashlib, datetime
 from pathlib import Path
 import os
-ROOT = Path(os.environ.get('DAMASTRA_HDF_ROOT', '/Users/mirlab/final_100_dam_hdfs'))   # the same root case.py uses (lock A10)
+ROOT = Path(os.environ.get('DAMASTRA_HDF_ROOT', str(Path.home() / 'final_100_dam_hdfs')))   # the same root case.py uses
 F = Path(__file__).resolve().parent.parent / 'docs' / 'PLAN_FREEZE.json'
 SCENS = ('S_EG_00_REF__S01-FW-REF', 'S_EG_00__S02-FW-PIP', 'S_EG_01__S03-DF-REF', 'S_EG_03__S05-DF-PIP')
 

@@ -15,20 +15,22 @@ import numpy as np
 from pyproj import Transformer
 from scipy.stats import spearmanr
 
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
+import os
+PKG_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PKG_ROOT / "pipeline"))
+sys.path.insert(0, str(PKG_ROOT / "solver" / "src"))
 import insight_common as ic
 from case import RUNS as CASE_RUNS
 
-BASE_DIR = Path("/Users/mirlab/research/antigravity_research")
-CACHE_DIR = BASE_DIR / "figures" / "_cache"
-GEN_DIR = BASE_DIR / "manuscript" / "generated"
+BASE_DIR = Path(os.environ.get("DAMASTRA_PROJECT_DIR", str(PKG_ROOT)))
+CACHE_DIR = PKG_ROOT / "data" / "processed"
+GEN_DIR = PKG_ROOT / "data" / "processed" / "tables"
 GEN_DIR.mkdir(parents=True, exist_ok=True)
 
 EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 INS = EV2 / "_insight"
 GS = Path.home() / "DamAstra_data" / "global_south"
-TETON_JSON = Path("/Users/mirlab/DamAstra_wt_open/docs/teton_results.json")
+TETON_JSON = PKG_ROOT / "data" / "validation_open" / "teton_results.json"
 
 DAMS_ALL = [
     "bela", "chimanabai", "dholi", "dijio", "goma", "ingorala", "kantala",

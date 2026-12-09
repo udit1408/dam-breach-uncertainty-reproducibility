@@ -31,10 +31,11 @@ from rasterio.warp import reproject
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
 
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/.agents/skills/nature-figures/scripts")
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/figures")
+import os
+PKG_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PKG_ROOT / "pipeline"))
+sys.path.insert(0, str(PKG_ROOT / "solver" / "src"))
+sys.path.insert(0, str(PKG_ROOT / "figures"))
 import insight_common as ic
 import nature_audit
 import _qgis_basemap as qb
@@ -67,14 +68,14 @@ COL_ROAD = "#8b8680"
 HALO = [pe.withStroke(linewidth=1.5, foreground="white", alpha=0.95)]
 HALO_THIN = [pe.withStroke(linewidth=1.1, foreground="white", alpha=0.92)]
 
-OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
-CACHE_DIR = OUT_DIR / "_cache"
+OUT_DIR = PKG_ROOT / "figures"
+CACHE_DIR = PKG_ROOT / "data" / "processed"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
-ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
+ART_DIR = PKG_ROOT / "figures" / "rendered"
 EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 INS = EV2 / "_insight"
 DATA = Path.home() / "DamAstra_data"
-STATS = json.loads(Path("/Users/mirlab/research/antigravity_research/manuscript/generated/stats_summary.json").read_text())
+STATS = json.loads((PKG_ROOT / "data" / "processed" / "stats_summary.json").read_text())
 
 DAMS_ALL = [
     "bela", "chimanabai", "dholi", "dijio", "goma", "ingorala", "kantala",

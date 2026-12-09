@@ -195,7 +195,7 @@ class Domain:
         self.out_t, self.out_wse, self.out_q, self.out_bc, self.out_bar, self.z_snap, self.res_q, self.res_z = [], [], [], [], [], [], [], []; self.t_snap = []
         self.hz = Hazard(m); self.uf = np.zeros(m.nf); self.j_h = 1; self.bar_seen = 0.0
         self.arr_fine = np.full(m.nc, np.inf); self.wet0 = None; self.next_arr = 60.0   # arrival every 60 s (ensemble v2 audit 2026-12-05); wet cells at breach start
-        self.vsrc = 0.0; self.qres = 0.0; self.tw = None; self.tw_w = None; self.tw_pts = None; self.vol_br = 0.0
+        self.vsrc = 0.0; self.qres = 0.0; self.tw = None; self.tw_w = None; self.tw_pts = None; self.tw_s = None; self.vol_br = 0.0
         self.dx = float(np.quantile(m.dxn[m.fr >= 0], 0.01)) if getattr(m, 'variable', False) else float(np.median(m.dxn[m.fr >= 0]))        # nested mesh: the finest cells set the time step
 
     def _source_direction(self):
@@ -224,7 +224,10 @@ class Domain:
         if tr is not None:                                               # a 5-step lag on the steep submergence curve made the breach flow switch on and off)
             self.tw = tr if (TW_TAU <= 0 or self.tw is None) else self.tw + (1.0 - np.exp(-dt / TW_TAU)) * (tr - self.tw)
         qbreach = br.flow(t + 0.5 * dt, hw, self.tw)
-        over = np.where((br.opening > 0) & (np.abs(crest.x - br.station) < 0.5 * br.opening), 0.0, crest.q_points(hw, self.tw_pts))
+        if self.tw_pts is not None:          # the crest sees the tail water relaxed like the breach (lock A34): read raw, the ogee flow switched and stuck submerged (Wanakbori D)
+            r_ = np.maximum(self.tw_pts, crest.z)
+            self.tw_s = r_ if (TW_TAU <= 0 or self.tw_s is None) else self.tw_s + (1.0 - np.exp(-dt / TW_TAU)) * (r_ - self.tw_s)
+        over = np.where((br.opening > 0) & (np.abs(crest.x - br.station) < 0.5 * br.opening), 0.0, crest.q_points(hw, None if self.tw_pts is None else self.tw_s))
         q = np.array([over[s_].sum() for s_ in self.seg_x]); qcrest = float(q.sum())
         if qbreach > 0:
             half = 0.5 * max(br.opening, br.width * 0.05)
