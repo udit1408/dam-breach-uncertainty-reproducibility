@@ -1,4 +1,4 @@
-# Code and Processed Data for *Single-scenario dam-breach plans leave proximal communities unmapped and under-warned*
+# Code and Processed Data for *The near-dam proximity trap in single-scenario dam-breach mapping and flood warning*
 
 This archive accompanies the manuscript submitted to *Nature Water*. It packages:
 - **`solver/`**: The GPU-accelerated finite-volume hydrodynamic solver (`damastra`, Python 3.12+, supporting Apple Silicon MLX and Linux NVIDIA CUDA) together with its unit and analytic verification suite (`solver/tests/unit`, `solver/tests/analytic`).
