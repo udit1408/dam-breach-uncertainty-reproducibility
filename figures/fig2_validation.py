@@ -29,10 +29,10 @@ from scipy import ndimage as ndi
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
 
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
-sys.path.insert(0, "/Users/mirlab/.gemini/config/skills/nature-figures/scripts")
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/figures")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "solver" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nature_audit
 import _qgis_basemap as qb
 
@@ -66,9 +66,9 @@ BLUES_CMAP = mcolors.LinearSegmentedColormap.from_list(
 )
 HALO = [pe.withStroke(linewidth=1.6, foreground="white", alpha=0.95)]
 
-OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
-CACHE_DIR = OUT_DIR / "_cache"
-ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
+OUT_DIR = Path(__file__).resolve().parent
+CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
+ART_DIR = Path(__file__).resolve().parent / "_render_check"
 GS = Path.home() / "DamAstra_data" / "global_south"
 
 
@@ -429,7 +429,7 @@ def draw_panel_d_scorecard(ax):
     D = GS / "derna"
     hwm = json.loads((D / "validation_HWM_Nemnem2025.json").read_text())
     ems = json.loads((D / "validation_EMSR696.json").read_text())
-    tet = json.loads(Path("/Users/mirlab/DamAstra_wt_open/docs/teton_results.json").read_text())["runs"]
+    tet = json.loads((Path(__file__).resolve().parent.parent / "data" / "validation_open" / "teton_results.json").read_text())["runs"]
     sard = json.loads((GS / "sardoba" / "validation_S1_20200505.json").read_text())
 
     # Group shading
@@ -449,7 +449,7 @@ def draw_panel_d_scorecard(ax):
     arm_ks = sorted(k for k in hwm if k.startswith("armon_s") and k in ems)
     nem_ks = sorted(k for k in hwm if k.startswith("nemnem_s") and k in ems)
     derna_rows = [
-        (8.9, "Flood-mark NSE", lambda k: hwm[k]["within_one_cell"]["nse"], 0.57),
+        (8.9, "WSE NSE (w1c)", lambda k: hwm[k]["within_one_cell"]["nse"], 0.57),
         (7.9, "Flood-extent CSI", lambda k: ems[k]["depth_0.05"]["CSI"], None),
         (6.9, "Destroyed buildings hit", lambda k: ems[k]["destroyed"]["share_wet"], None),
     ]
@@ -510,7 +510,7 @@ def draw_panel_d_scorecard(ax):
 
     yticks = [8.9, 7.9, 6.9, 5.25, 4.25, 2.65, 1.65, 0.65]
     ylabels = [
-        "Flood-mark NSE", "Flood-extent CSI", "Destroyed buildings hit",
+        "WSE NSE (w1c)", "Flood-extent CSI", "Destroyed buildings hit",
         "Flood-extent CSI", "Observed flood hit",
         "Flood-body hit (≥1 km²)", "All Sentinel-1 hit", "All Sentinel-1 CSI",
     ]

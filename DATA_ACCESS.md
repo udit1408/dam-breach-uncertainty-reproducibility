@@ -20,7 +20,7 @@ All terrain, land-cover, population, socio-economic, and disaster-validation dat
 | **GHSL R2023A (`GHS-POP`)** | 100 m (1975–2025) | `https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE` | Copernicus GHSL (`https://human-settlement.emergency.copernicus.eu`) |
 | **GHSL R2023A (`GHS-BUILT-S`)** | 100 m (1975, 2025) | `https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA` | Copernicus GHSL built-up surface |
 | **WorldPop Global2 R2025A** | Constrained 100 m (2015, 2025) | `https://hub.worldpop.org` | Cross-check population grids |
-| **SHRUG** | v2.2 (India) | `https://www.devdatalab.org/shrug` | Census of India 1991–2011, SECC, Mission Antyodaya, and village/town polygons (Asher et al., 2021) |
+| **SHRUG** | v2.2 (India) | `https://www.devdatalab.org/shrug` | Census of India 1991–2011, SECC, and village/town polygons (Asher et al., 2021) |
 | **OpenStreetMap (Geofabrik)** | Road, waterway & dam vectors | `https://download.geofabrik.de` | ODbL (`https://www.openstreetmap.org`); matching covariates, river-distance regressor, and open disaster vectors |
 | **Copernicus EMSR696** | AOI01 Grading Product v1 | `https://mapping.emergency.copernicus.eu/activations/EMSR696/` | Derna 2023 flooded extent & destroyed building points (`observedEventA_v1`, `builtUpP_v1`) |
 | **Wadi Derna HWM & Inflows** | 23 surveyed flood marks | Armon et al. (2025); Nemnem et al. (2025) | Published hydrographs & HWM coordinates |

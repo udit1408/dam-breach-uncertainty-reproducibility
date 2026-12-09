@@ -31,10 +31,10 @@ from rasterio.warp import reproject
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
 
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/.agents/skills/nature-figures/scripts")
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/figures")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "solver" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import insight_common as ic
 import nature_audit
 import _qgis_basemap as qb
@@ -67,14 +67,14 @@ COL_ROAD = "#8b8680"
 HALO = [pe.withStroke(linewidth=1.5, foreground="white", alpha=0.95)]
 HALO_THIN = [pe.withStroke(linewidth=1.1, foreground="white", alpha=0.92)]
 
-OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
-CACHE_DIR = OUT_DIR / "_cache"
+OUT_DIR = Path(__file__).resolve().parent
+CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
-ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
+ART_DIR = Path(__file__).resolve().parent / "_render_check"
 EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 INS = EV2 / "_insight"
 DATA = Path.home() / "DamAstra_data"
-STATS = json.loads(Path("/Users/mirlab/research/antigravity_research/manuscript/generated/stats_summary.json").read_text())
+STATS = json.loads((Path(__file__).resolve().parent.parent / "data" / "processed" / "stats_summary.json").read_text())
 
 DAMS_ALL = [
     "bela", "chimanabai", "dholi", "dijio", "goma", "ingorala", "kantala",
@@ -202,14 +202,17 @@ def draw_panel_a_stacked_bars(ax, data, order):
     thdr = ax.text(102.5, ys[0] + 0.65, "≤1 h", fontsize=4.9, fontweight="bold",
                    color="#9a3412", ha="left", va="bottom", clip_on=False)
     thdr._labels_line = "any"
-    for y, s60 in zip(ys, v60):
+    for d, y, s60 in zip(rows_sorted, ys, v60):
+        lbl_s = f"{s60:.0f}%*" if d == "wanakbori" else f"{s60:.0f}%"
         t60 = ax.text(
-            102.5, y, f"{s60:.0f}%", fontsize=4.95,
+            102.5, y, lbl_s, fontsize=4.95,
             fontweight=("bold" if s60 >= 10.0 else "normal"),
             color=("#9a3412" if s60 >= 10.0 else "#64748b"),
             ha="left", va="center", clip_on=False,
         )
         t60._labels_line = "any"
+    tnote = ax.text(98.5, ys[-1], "*Base-flow masked", fontsize=4.4, color="#64748b", ha="right", va="center", zorder=6)
+    tnote._labels_line = "any"
 
     ax.set_yticks(ys)
     yticklabels = ax.set_yticklabels([SHORT_LABEL[d] for d in rows_sorted], fontsize=5.35)

@@ -21,9 +21,9 @@ import matplotlib.patches as mpatches
 import numpy as np
 from matplotlib.lines import Line2D
 
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/.agents/skills/nature-figures/scripts")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "solver" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nature_audit
 
 plt.rcParams.update({
@@ -53,12 +53,12 @@ COL_FINDING = "#D55E00"   # Design flood (#D55E00)
 COL_GREY = "#94a3b8"
 COL_BAND = "#eef2f6"
 
-OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
-CACHE_DIR = OUT_DIR / "_cache"
-ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
+OUT_DIR = Path(__file__).resolve().parent
+CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
+ART_DIR = Path(__file__).resolve().parent / "_render_check"
 EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 INS = EV2 / "_insight"
-STATS = json.loads(Path("/Users/mirlab/research/antigravity_research/manuscript/generated/stats_summary.json").read_text())
+STATS = json.loads((Path(__file__).resolve().parent.parent / "data" / "processed" / "stats_summary.json").read_text())
 
 DAMS_ALL = [
     "bela", "chimanabai", "dholi", "dijio", "goma", "ingorala", "kantala",
@@ -125,8 +125,8 @@ def draw_panel_a_quintiles(ax, data):
     ax.scatter(xs - 0.14, yg, s=28, marker="o", facecolor=COL_I2, edgecolor="white", lw=0.5, zorder=5)
     ax.scatter(xs + 0.14, yw, s=24, marker="D", facecolor="white", edgecolor=COL_I1, lw=0.90, zorder=5)
 
-    tq3 = ax.text(1.74, yg[2] + 0.10, f"{yg[2]:.1f}%", fontsize=5.2, fontweight="bold",
-                  color="#9a3412", ha="right", va="bottom", zorder=7)
+    tq3 = ax.text(1.70, yg[2], f"{yg[2]:.1f}%", fontsize=5.2, fontweight="bold",
+                  color="#9a3412", ha="right", va="center", zorder=7)
     tq3._labels_line = "any"
 
     ax.set_xticks(xs)
@@ -163,18 +163,18 @@ def draw_panel_b_concentration(ax, data, pool_f):
     for curve in dam_curves:
         ax.plot(gx, curve, color="#cbd5e1", lw=0.35, alpha=0.35, zorder=1.2)
 
-    w1 = float(STATS["portfolio"]["F"]["inequality"]["W_core_ghsl"])
-    w2 = float(STATS["portfolio"]["F"]["inequality"]["W_r60_ghsl"])
+    w1 = float(STATS["portfolio"]["F"]["inequality"]["W_core_exp_wtd"])
+    w2 = float(STATS["portfolio"]["F"]["inequality"]["W_r60_exp_wtd"])
 
     ax.fill_between(gx, np.array(data["cc_i1_p25"]) * 100.0, np.array(data["cc_i1_p75"]) * 100.0,
                     color=COL_I1, alpha=0.16, edgecolor="none", zorder=2.5)
     ax.plot(gx, np.array(data["cc_i1_pool"]) * 100.0, color=COL_I1, lw=1.60, ls="-",
-            label=f"Core zone (W = −{abs(w1):.2f}, n.s.)", zorder=4)
+            label=f"Core ($W_{{exp}}$ = −{abs(w1):.2f}, n.s.)", zorder=4)
 
     ax.fill_between(gx, np.array(data["cc_i2_p25"]) * 100.0, np.array(data["cc_i2_p75"]) * 100.0,
                     color=COL_I2, alpha=0.18, edgecolor="none", zorder=2.8)
     ax.plot(gx, np.array(data["cc_i2_pool"]) * 100.0, color=COL_I2, lw=1.60, ls="--",
-            label=f"≤ 60 min (W = −{abs(w2):.2f}, n.s.)", zorder=4.5)
+            label=f"≤ 60 min ($W_{{exp}}$ = −{abs(w2):.2f}, n.s.)", zorder=4.5)
 
     t_note = ax.text(4.0, 94.0, "Higher exposure,\npoorer villages", fontsize=5.1,
                      color=COL_I1, ha="left", va="top", zorder=7)
@@ -186,7 +186,7 @@ def draw_panel_b_concentration(ax, data, pool_f):
     ax.set_ylim(0.0, 100.0)
     ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_yticks([0, 25, 50, 75, 100])
-    ax.set_xlabel("Cumulative population (most to least deprived, %)", labelpad=2.0)
+    ax.set_xlabel("Cumulative pop. (most to least deprived, %)", labelpad=2.0)
     ax.set_ylabel("Cumulative exposed population (%)", labelpad=2.2)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -197,7 +197,7 @@ def draw_panel_b_concentration(ax, data, pool_f):
 
 def draw_panel_c_quadrant(ax, order, pool_f):
     """Panel c: 2D equity quadrant scatter comparing Core W vs <= 60 min W."""
-    rect_poor = mpatches.Rectangle((-1.08, -1.08), 1.08, 1.08, facecolor="#fef3c7", alpha=0.50, edgecolor="none", zorder=0)
+    rect_poor = mpatches.Rectangle((-0.72, -0.92), 0.72, 0.92, facecolor="#fef3c7", alpha=0.50, edgecolor="none", zorder=0)
     ax.add_patch(rect_poor)
     ax.axvline(0.0, color="#334155", lw=0.75, ls="--", zorder=2)
     ax.axhline(0.0, color="#334155", lw=0.75, ls="--", zorder=2)
@@ -219,41 +219,47 @@ def draw_panel_c_quadrant(ax, order, pool_f):
     w1p = float(STATS["portfolio"]["F"]["inequality"]["W_core_ghsl"])
     w2p = float(STATS["portfolio"]["F"]["inequality"]["W_r60_ghsl"])
     ax.scatter([w1p], [w2p], s=42, marker="D", facecolor=COL_I2, edgecolor="#111111", lw=0.85, zorder=7)
-    ln_p = ax.plot([w1p, -0.34], [w2p, -0.15], color="#94a3b8", lw=0.45, zorder=6)[0]
-    tp = ax.text(-0.36, -0.15, f"Pooled (−{abs(w1p):.2f}, −{abs(w2p):.2f})", fontsize=5.0,
+    ln_p = ax.plot([w1p, -0.35], [w2p, -0.38], color="#94a3b8", lw=0.45, zorder=6)[0]
+    tp = ax.text(-0.36, -0.38, f"Pooled (−{abs(w1p):.2f}, −{abs(w2p):.2f})", fontsize=4.9,
                  fontweight="bold", color="#111111", ha="right", va="center", zorder=8)
     tp._labels_line = ln_p
 
     if "munjiyasar" in pts:
         mw1, mw2, _ = pts["munjiyasar"]
-        ln_m = ax.plot([mw1, 0.16], [mw2, 0.16], color="#94a3b8", lw=0.45, zorder=6)[0]
-        tm = ax.text(0.18, 0.18, "Munjiyasar", fontsize=5.0, color="#1f2937", ha="left", va="bottom", zorder=8)
+        ln_m = ax.plot([mw1, -0.10], [mw2, 0.34], color="#94a3b8", lw=0.45, zorder=6)[0]
+        tm = ax.text(-0.11, 0.36, "Munjiyasar", fontsize=4.95, color="#1f2937", ha="right", va="bottom", zorder=8)
         tm._labels_line = ln_m
 
+    if "thorali" in pts:
+        tw1, tw2, _ = pts["thorali"]
+        ln_t = ax.plot([tw1, -0.30], [tw2, -0.16], color="#94a3b8", lw=0.45, zorder=6)[0]
+        tt = ax.text(-0.31, -0.16, "Thorali", fontsize=4.95, color="#1f2937", ha="right", va="center", zorder=8)
+        tt._labels_line = ln_t
+
     labels = {
-        "dholi":    (-0.04, -0.05, "right", "top", "Dholi"),
-        "kantala":  (-0.05, 0.02, "right", "center", "Kantala"),
-        "goma":     (-0.04, 0.04, "right", "bottom", "Goma"),
-        "wodisang": (-0.02, 0.07, "center", "bottom", "Wodisang"),
-        "rupavati": (-0.04, -0.04, "right", "top", "Rupavati"),
-        "thorali":  (-0.04, -0.04, "right", "top", "Thorali"),
+        "dholi":      (+0.05, +0.02, "left",   "bottom", "Dholi"),
+        "kantala":    (-0.04, -0.02, "right",  "top",    "Kantala"),
+        "dijio":      (+0.04, -0.01, "left",   "top",    "Dijio"),
+        "goma":       (-0.04, +0.06, "right",  "bottom", "Goma"),
+        "chimanabai": (-0.04, -0.04, "right",  "top",    "Chimanabai"),
+        "rupavati":   (-0.04, +0.02, "right",  "bottom", "Rupavati"),
     }
     for d, (dx, dy, ha, va, txt) in labels.items():
         if d in pts:
             w1, w2, _ = pts[d]
-            tl = ax.text(w1 + dx, w2 + dy, txt, fontsize=5.0, color="#1f2937", ha=ha, va=va, zorder=8)
+            tl = ax.text(w1 + dx, w2 + dy, txt, fontsize=4.95, color="#1f2937", ha=ha, va=va, zorder=8)
             tl._labels_line = "any"
 
-    tq = ax.text(-1.02, -1.02, "More deprived\n(both zones)", fontsize=5.05, color="#9a3412",
+    tq = ax.text(-0.69, -0.88, "More deprived\n(both zones)", fontsize=5.0, color="#9a3412",
                  fontweight="bold", ha="left", va="bottom", zorder=7)
-    tq2 = ax.text(0.06, 0.83, "Less deprived\n(both zones)", fontsize=4.9, color="#475569",
-                  ha="left", va="top", zorder=7)
+    tq2 = ax.text(0.55, 0.54, "Less deprived\n(both zones)", fontsize=4.85, color="#475569",
+                  ha="right", va="top", zorder=7)
     tq._labels_line = "any"; tq2._labels_line = "any"
 
-    ax.set_xlim(-1.08, 0.88)
-    ax.set_ylim(-1.08, 0.88)
-    ax.set_xticks([-1.0, -0.5, 0.0, 0.5])
-    ax.set_yticks([-1.0, -0.5, 0.0, 0.5])
+    ax.set_xlim(-0.72, 0.58)
+    ax.set_ylim(-0.92, 0.58)
+    ax.set_xticks([-0.6, -0.3, 0.0, 0.3])
+    ax.set_yticks([-0.8, -0.4, 0.0, 0.4])
     ax.set_xlabel(r"Core-zone Wagstaff index, $\mathit{W}$", labelpad=2.0)
     ax.set_ylabel(r"Arrival $\leq$ 60 min Wagstaff index, $\mathit{W}$", labelpad=2.2)
     ax.spines["top"].set_visible(False)
@@ -265,8 +271,8 @@ def draw_panel_c_quadrant(ax, order, pool_f):
         Line2D([0], [0], marker="o", color="none", markerfacecolor=COL_I1, markeredgecolor="white", ms=4.2, label="Mixed / wealthier"),
         Line2D([0], [0], marker="D", color="none", markerfacecolor=COL_I2, markeredgecolor="#111111", ms=4.0, label="Pooled"),
     ]
-    ax.legend(handles=lh, loc="lower left", bbox_to_anchor=(-0.02, 1.015), ncol=3, frameon=False,
-              borderpad=0.0, columnspacing=0.60, handlelength=0.9, handletextpad=0.22, fontsize=5.0)
+    ax.legend(handles=lh, loc="lower left", bbox_to_anchor=(-0.02, 1.020), ncol=3, frameon=False,
+              borderpad=0.0, columnspacing=0.82, handlelength=0.9, handletextpad=0.24, fontsize=4.80)
 
 
 def draw_panel_d_regression(ax, pool_f, pool_d):
@@ -316,9 +322,9 @@ def draw_panel_d_regression(ax, pool_f, pool_d):
     ax.set_yticks(ys)
     ax.set_yticklabels([lab for _, lab, _ in terms], fontsize=5.7)
     ax.set_ylim(-0.55, 3.55)
-    ax.set_xlim(-10.0, 8.5)
+    ax.set_xlim(-9.5, 11.2)
     ax.set_xticks([-8, -4, 0, 4, 8])
-    ax.set_xlabel("Effect on exposed share (percentage points)", labelpad=2.0)
+    ax.set_xlabel("Effect on exposed share (pp)", labelpad=2.0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(axis="x", color="#e5e7eb", lw=0.42, zorder=0)

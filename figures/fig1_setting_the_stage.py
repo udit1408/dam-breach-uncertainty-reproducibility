@@ -29,10 +29,10 @@ from rasterio.features import geometry_mask
 from rasterio.warp import reproject
 from shapely.ops import unary_union
 
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
-sys.path.insert(0, "/Users/mirlab/.gemini/config/skills/nature-figures/scripts")
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/figures")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "solver" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import insight_common as ic
 import nature_audit
 import _qgis_basemap as qb
@@ -71,11 +71,11 @@ COL_DIST = "#d1d5db"
 HALO = [pe.withStroke(linewidth=1.6, foreground="white", alpha=0.95)]
 HALO_THIN = [pe.withStroke(linewidth=1.1, foreground="white", alpha=0.92)]
 
-OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
-CACHE_DIR = OUT_DIR / "_cache"
+OUT_DIR = Path(__file__).resolve().parent
+CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
-ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
+ART_DIR = Path(__file__).resolve().parent / "_render_check"
 EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 DATA = Path.home() / "DamAstra_data"
 GS = DATA / "global_south"
@@ -128,7 +128,7 @@ def whisper_relief_full_rgba(z, dx, dy, inside_guj, land_mask, zfac=4.5, z_hi=52
     return rgba
 
 
-STATS = json.loads(Path("/Users/mirlab/research/antigravity_research/manuscript/generated/stats_summary.json").read_text())
+STATS = json.loads((Path(__file__).resolve().parent.parent / "data" / "processed" / "stats_summary.json").read_text())
 
 
 def load_dam_table():
@@ -538,7 +538,7 @@ def draw_panel_c_scaling(ax):
     ts._labels_line = "any"
 
     # Teton 1976 real-disaster anchor from locked teton_results.json (261 Mm3, canyon peak)
-    t_runs = {r["run"]: r for r in json.loads(Path("/Users/mirlab/DamAstra_wt_open/docs/teton_results.json").read_text())["runs"]}
+    t_runs = {r["run"]: r for r in json.loads((Path(__file__).resolve().parent.parent / "data" / "validation_open" / "teton_results.json").read_text())["runs"]}
     t_rec = t_runs["teton_r1_30mN_n0.03"]
     tv, tqp = 261.0, float(t_rec["canyon_peak_m3s"])
     ax.scatter([tv], [tqp], s=30, marker="^", facecolor="white", edgecolor="#111111", lw=0.95, zorder=8)

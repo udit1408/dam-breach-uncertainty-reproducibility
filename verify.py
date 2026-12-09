@@ -21,7 +21,9 @@ def check_stats_summary() -> dict:
     assert abs(pd["wp_missed_pct"] - 19.4) < 0.1, pd["wp_missed_pct"]
 
     assert abs(pf["growth"]["G_pop_pw"] - 0.831) < 0.002, pf["growth"]["G_pop_pw"]
-    assert abs(pf["inequality"]["W_core_ghsl"] - (-0.135)) < 0.002, pf["inequality"]["W_core_ghsl"]
+    assert abs(pf["growth"]["G_nopost_pw"] - 0.765) < 0.002, pf["growth"]["G_nopost_pw"]
+    assert abs(pf["growth"]["G_1990_2025_pw"] - 0.883) < 0.002, pf["growth"]["G_1990_2025_pw"]
+    assert abs(pf["inequality"]["W_core_ghsl"] - (-0.162)) < 0.002, pf["inequality"]["W_core_ghsl"]
     assert abs(pf["warning"]["s60_pw_med_pct"] - 6.7) < 0.1, pf["warning"]["s60_pw_med_pct"]
     print(
         f"[OK] stats_summary.json: N={p['total_member_runs']} ({p['total_F_runs']} F + {p['total_D_runs']} D), "
@@ -43,6 +45,12 @@ def check_figure_caches() -> None:
     for fn in caches:
         obj = json.loads((DATA / "processed" / fn).read_text())
         assert isinstance(obj, (dict, list)) and len(obj) > 0, f"Empty cache: {fn}"
+    f3 = json.loads((DATA / "processed" / "fig3_dist_bands_v2.json").read_text())
+    assert abs(f3["F"]["plausible_le25_pct"] - 95.8) < 0.2, f3["F"]["plausible_le25_pct"]
+    assert abs(f3["D"]["plausible_le25_pct"] - 67.6) < 0.2, f3["D"]["plausible_le25_pct"]
+    f5 = json.loads((DATA / "processed" / "fig5_curves_v2.json").read_text())
+    q_ghsl = f5["quintile_ghsl_pct"]
+    assert len(q_ghsl) == 5 and all(abs(a - b) < 0.05 for a, b in zip(q_ghsl, [1.69, 1.25, 2.70, 0.88, 0.34])), q_ghsl
     print(f"[OK] All {len(caches)} locked figure JSON caches verified.")
 
 
@@ -83,11 +91,11 @@ def check_open_validations() -> None:
 def check_tables() -> None:
     tdir = DATA / "processed/tables"
     expected = {
-        "table1_main.tex": ["0.831", "-0.135"],
+        "table1_main.tex": ["0.831", "-0.162"],
         "tableS1_portfolio.tex": ["Wanakbori", "Bela"],
         "tableS2_validation.tex": ["0.64", "0.756", "0.269"],
-        "tableS3_exposure.tex": ["9,512", "34,464", "4.40"],
-        "tableS4_growth_inequality.tex": ["0.831", "-0.135"],
+        "tableS3_exposure.tex": ["9,512", "34,464", "4.20"],
+        "tableS4_growth_inequality.tex": ["0.831", "-0.162"],
         "tableS5_warning.tex": ["6.7"],
     }
     for fn, needles in expected.items():

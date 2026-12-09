@@ -21,9 +21,9 @@ import matplotlib.ticker as mticker
 import numpy as np
 from matplotlib.lines import Line2D
 
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/.agents/skills/nature-figures/scripts")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "solver" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import insight_common as ic
 import insight_change as ich
 import nature_audit
@@ -56,13 +56,13 @@ COL_BLUE = "#2171b5"
 COL_TEAL = "#2a9d8f"
 COL_BAND = "#eef2f6"
 
-OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
-CACHE_DIR = OUT_DIR / "_cache"
+OUT_DIR = Path(__file__).resolve().parent
+CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
-ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
+ART_DIR = Path(__file__).resolve().parent / "_render_check"
 EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 INS = EV2 / "_insight"
-STATS = json.loads(Path("/Users/mirlab/research/antigravity_research/manuscript/generated/stats_summary.json").read_text())
+STATS = json.loads((Path(__file__).resolve().parent.parent / "data" / "processed" / "stats_summary.json").read_text())
 
 DAMS_ALL = [
     "bela", "chimanabai", "dholi", "dijio", "goma", "ingorala", "kantala",
@@ -226,50 +226,70 @@ def draw_panel_b_counterfactual_scatter(ax, order):
         Line2D([0], [0], marker="o", color="none", markerfacecolor=COL_NAVY, markeredgecolor="white", ms=4.2, label="Slower than control"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor="white", markeredgecolor=COL_NAVY, markeredgewidth=0.95, ms=3.9, label="Small 1975 base"),
     ]
-    ax.legend(handles=lh, loc="lower left", bbox_to_anchor=(-0.03, 1.015), ncol=3, frameon=False,
-              borderpad=0.0, columnspacing=0.45, handlelength=0.85, handletextpad=0.20, fontsize=4.85)
+    ax.legend(handles=lh, loc="lower left", bbox_to_anchor=(-0.03, 1.020), ncol=3, frameon=False,
+              borderpad=0.0, columnspacing=0.82, handlelength=0.85, handletextpad=0.22, fontsize=4.70)
 
 
 def draw_panel_c_after(ax, data):
-    """Panel c: Pre- vs post-commissioning trajectory across 5 post-1975 dams (Ingorala highlighted)."""
+    """Panel c: Pre- vs post-commissioning trajectory across 5 post-1975 dams normalized at t = 0."""
     eps = np.array(data["all_epochs"], float)
     ax.axvspan(-26.0, 0.0, color="#f1f5f9", zorder=0)
     ax.axvline(0.0, color="#334155", lw=0.80, ls="--", zorder=2)
     ax.axhline(1.0, color="#64748b", lw=0.70, ls=":", zorder=2)
 
     styles = {
-        "ingorala":  (COL_FINDING, "-", 1.75, "s", "Ingorala (1985)", 6, 0.0, "center"),
-        "dijio":     (COL_TEAL,    "-", 1.15, "^", "Dijio (1986)",    4, 0.045, "bottom"),
-        "dholi":     (COL_NAVY,    "-", 1.15, "D", "Dholi (1995)",    4, -0.025, "center"),
-        "wanakbori": (COL_BLUE,    "-", 1.15, "o", "Wanakbori (1980)", 4, 0.0, "center"),
-        "und_iii":   ("#94a3b8",   "--", 1.05, "v", "Und III (1999)*", 3.5, 0.0, "center"),
+        "ingorala":  (COL_FINDING, "-",  1.75, "s", "Ingorala (1985)",  6,  0.00, "center"),
+        "dijio":     (COL_TEAL,    "-",  1.15, "^", "Dijio (1986)",     4,  0.00, "center"),
+        "dholi":     (COL_NAVY,    "-",  1.15, "D", "Dholi (1995)",     4, +0.065, "bottom"),
+        "wanakbori": (COL_BLUE,    "-",  1.15, "o", "Wanakbori (1980)", 4,  0.00, "center"),
+        "und_iii":   ("#94a3b8",   "--", 1.05, "v", "Und III (1999)*",  3.5, -0.095, "top"),
     }
     for d, yr, _ in AFTER_DAMS:
         ser = data["after_series"][d]
         z = np.array([ser["zone"][str(int(e))] for e in eps])
         c = np.array([ser["ctrl"][str(int(e))] for e in eps])
-        g_t = (z / max(z[0], 1e-9)) / (c / max(c[0], 1e-9))
+        idx0 = int(np.searchsorted(eps, float(yr), side="right") - 1)
+        g_t = (z / max(z[idx0], 1e-9)) / (c / max(c[idx0], 1e-9))
         dt = eps - float(yr)
         col, ls, lw, mk, lab, zo, dy_txt, va_txt = styles[d]
-        ax.plot(dt, g_t, color=col, lw=lw, ls=ls, marker=mk, ms=2.5, zorder=zo)
-        tl = ax.text(
-            dt[-1] + 1.4, g_t[-1] + dy_txt, lab,
-            fontsize=5.0, fontweight=("bold" if d == "ingorala" else "normal"),
-            color=("#9a3412" if d == "ingorala" else ("#475569" if d == "und_iii" else col)),
-            ha="left", va=va_txt, zorder=8,
-        )
-        tl._labels_line = "any"
+        vis_m = g_t <= 1.62
+        ax.plot(dt[vis_m], g_t[vis_m], color=col, lw=lw, ls=ls, marker=mk, ms=2.5, zorder=zo)
+        if not vis_m.all():
+            # Off-scale early 1975 point on small-base Und III (<200 core residents in 1975)
+            ti = ax.text(dt[0] + 1.2, 1.56, f"↑{g_t[0]:.1f}×", fontsize=4.6, color="#64748b", ha="left", va="top", zorder=8)
+            ti._labels_line = "any"
+        if d in ("dholi", "und_iii"):
+            # Place labels in clean whitespace past/below neighboring curves with crisp leader lines
+            tx_x = (dt[-1] - 2.5) if d == "und_iii" else 40.2
+            tx_y = (g_t[-1] + dy_txt) if d == "und_iii" else 0.91
+            ln_a = ax.plot([dt[-1], tx_x], [g_t[-1], tx_y], color="#94a3b8", lw=0.45, zorder=7)[0]
+            tl = ax.text(
+                tx_x + (1.2 if d == "dholi" else 0.0),
+                tx_y + (-0.012 if d == "und_iii" else 0.0), lab,
+                fontsize=4.9, color=("#475569" if d == "und_iii" else col),
+                ha=("center" if d == "und_iii" else "left"),
+                va=("top" if d == "und_iii" else "center"), zorder=8,
+            )
+            tl._labels_line = ln_a
+        else:
+            tl = ax.text(
+                dt[-1] + 1.4, g_t[-1] + dy_txt, lab,
+                fontsize=5.0, fontweight=("bold" if d == "ingorala" else "normal"),
+                color=("#9a3412" if d == "ingorala" else col),
+                ha="left", va=va_txt, zorder=8,
+            )
+            tl._labels_line = "any"
 
-    tb = ax.text(-13.0, 1.69, "Pre-dam", fontsize=5.3, color="#475569", ha="center", va="top")
-    ta = ax.text(18.0, 1.69, "Post-commissioning", fontsize=5.3, color="#475569", ha="center", va="top")
+    tb = ax.text(-13.0, 1.63, "Pre-dam", fontsize=5.3, color="#475569", ha="center", va="top")
+    ta = ax.text(18.0, 1.63, "Post-commissioning", fontsize=5.3, color="#475569", ha="center", va="top")
     tb._labels_line = "any"; ta._labels_line = "any"
 
-    ax.set_xlim(-25.0, 62.5)
+    ax.set_xlim(-25.5, 63.0)
     ax.set_xticks([-20, -10, 0, 10, 20, 30, 40])
-    ax.set_ylim(0.15, 1.78)
-    ax.set_yticks([0.2, 0.6, 1.0, 1.4])
+    ax.set_ylim(0.50, 1.68)
+    ax.set_yticks([0.6, 0.8, 1.0, 1.2, 1.4, 1.6])
     ax.set_xlabel("Years relative to commissioning", labelpad=2.0)
-    ax.set_ylabel("Relative growth ratio (zone / control)", labelpad=2.2)
+    ax.set_ylabel("Relative growth ratio (t = 0 as 1×)", labelpad=2.2)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(color="#e5e7eb", lw=0.42, zorder=0)

@@ -1,7 +1,7 @@
 """One dam-break case, read from an accepted HEC-RAS result (read only): mesh, connections, boundary, reservoir record. Nothing here is set per dam."""
 import numpy as np, h5py, pathlib, re, os
 from damastra.em import PolyMesh
-ROOT = pathlib.Path(os.environ.get('DAMASTRA_HDF_ROOT', '/Users/mirlab/final_100_dam_hdfs'))   # plan files; another Mac points it at its hash-checked copy (lock A10)
+ROOT = pathlib.Path(os.environ.get('DAMASTRA_HDF_ROOT', './data/restricted_hdf'))   # restricted statutory plans
 DEFAULT_SCENARIO = 'S_EG_03__S05-DF-PIP'
 RUNS = pathlib.Path(os.environ.get('DAMASTRA_RUNS', str(pathlib.Path.home() / 'DamAstra_runs')))      # results folder; the Mac app points it at ~/Documents/DamAstra/runs
 RUNS.mkdir(parents=True, exist_ok=True)

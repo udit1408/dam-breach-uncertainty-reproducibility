@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/.agents/skills/nature-figures/scripts")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nature_audit
 
 plt.rcParams.update({
@@ -47,10 +47,10 @@ COL_BLUE = "#2171b5"
 COL_FINDING = "#D55E00"
 COL_TEAL = "#2a9d8f"
 
-OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
-ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
+OUT_DIR = Path(__file__).resolve().parent
+ART_DIR = Path(__file__).resolve().parent / "_render_check"
 GS = Path.home() / "DamAstra_data" / "global_south"
-TETON_JSON = Path("/Users/mirlab/DamAstra_wt_open/docs/teton_results.json")
+TETON_JSON = (Path(__file__).resolve().parent.parent / "data" / "validation_open" / "teton_results.json")
 
 
 def hhmm_to_min_since_1045(s):
@@ -69,7 +69,7 @@ def draw_panel_a_derna(ax):
         ("nemnem", "Nemnem inflow", COL_FINDING, "D", -0.20),
     ]
     metrics = [
-        (2.0, "Flood-mark NSE"),
+        (2.0, "WSE NSE (exact)"),
         (1.0, "Extent CSI"),
         (0.0, "Destroyed\nbuildings wet"),
     ]

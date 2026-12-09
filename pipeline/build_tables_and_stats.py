@@ -15,20 +15,21 @@ import numpy as np
 from pyproj import Transformer
 from scipy.stats import spearmanr
 
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "pipeline"))
+sys.path.insert(0, str(REPO_ROOT / "solver" / "src"))
 import insight_common as ic
 from case import RUNS as CASE_RUNS
 
-BASE_DIR = Path("/Users/mirlab/research/antigravity_research")
-CACHE_DIR = BASE_DIR / "figures" / "_cache"
-GEN_DIR = BASE_DIR / "manuscript" / "generated"
+BASE_DIR = REPO_ROOT
+CACHE_DIR = REPO_ROOT / "data" / "processed"
+GEN_DIR = REPO_ROOT / "data" / "processed" / "tables"
 GEN_DIR.mkdir(parents=True, exist_ok=True)
 
-EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
+EV2 = Path(os.environ.get("DAMASTRA_RUNS", str(Path.home() / "DamAstra_runs"))) / "ensemble_v2"
 INS = EV2 / "_insight"
-GS = Path.home() / "DamAstra_data" / "global_south"
-TETON_JSON = Path("/Users/mirlab/DamAstra_wt_open/docs/teton_results.json")
+GS = Path(os.environ.get("DAMASTRA_DATA", str(Path.home() / "DamAstra_data"))) / "global_south"
+TETON_JSON = REPO_ROOT / "data" / "validation_open" / "teton_results.json"
 
 DAMS_ALL = [
     "bela", "chimanabai", "dholi", "dijio", "goma", "ingorala", "kantala",
@@ -154,30 +155,49 @@ def main():
                 "F_ghsl_plaus": float(zf["E"]["ghsl2025"]["people_plausible"]),
                 "F_ghsl_missed": float(zf["E"]["ghsl2025"]["missed_people_plausible"]),
                 "F_wp_off": float(zf["E"]["worldpop2025"]["people_official_h3"]),
+                "F_wp_plaus": float(zf["E"]["worldpop2025"]["people_plausible"]),
                 "F_wp_missed": float(zf["E"]["worldpop2025"]["missed_people_plausible"]),
                 "F_ratio_ghsl": zf["E_test"]["ghsl2025"]["plausible"]["ratio"],
+                "F_missed_r60": float(zf["E"]["ghsl2025"]["missed_plaus_r60"]),
+                "F_missed_r30": float(zf["E"]["ghsl2025"]["missed_plaus_r30"]),
                 "D_ghsl_off": float(zd["E"]["ghsl2025"]["people_official_h3"]),
                 "D_ghsl_plaus": float(zd["E"]["ghsl2025"]["people_plausible"]),
                 "D_ghsl_missed": float(zd["E"]["ghsl2025"]["missed_people_plausible"]),
                 "D_wp_off": float(zd["E"]["worldpop2025"]["people_official_h3"]),
+                "D_wp_plaus": float(zd["E"]["worldpop2025"]["people_plausible"]),
                 "D_wp_missed": float(zd["E"]["worldpop2025"]["missed_people_plausible"]),
                 "D_ratio_ghsl": zd["E_test"]["ghsl2025"]["plausible"]["ratio"],
+                "D_missed_r60": float(zd["E"]["ghsl2025"]["missed_plaus_r60"]),
+                "D_missed_r30": float(zd["E"]["ghsl2025"]["missed_plaus_r30"]),
             },
             "growth": {
                 "F_G_pop": float(cf["C"]["POP"]["G"]),
                 "F_p10": float(cf["C"]["POP"]["combined"]["p10"]),
                 "F_p90": float(cf["C"]["POP"]["combined"]["p90"]),
+                "F_boot_p10": float(cf["C"]["POP"]["block_bootstrap"]["p10"]),
+                "F_boot_p90": float(cf["C"]["POP"]["block_bootstrap"]["p90"]),
                 "F_G_blt": float(cf["C"]["BUILT_S"]["G"]),
+                "F_G_nopost": float(cf["C"]["POP_nopost"]["G"]),
+                "F_G_1990_2025": float(cf["C"]["POP_1990_2025"]["G"]),
+                "F_G_census": float(cf["C"]["census"]["G"]),
                 "F_zone_x": float(cf["C"]["POP"]["sums"]["zone1"]) / float(cf["C"]["POP"]["sums"]["zone0"]),
                 "F_ctrl_x": float(cf["C"]["POP"]["sums"]["ctrl1"]) / float(cf["C"]["POP"]["sums"]["ctrl0"]),
                 "small_base": bool(cf["C"]["POP"]["small_base"]),
+                "C_after_F": cf.get("C_after"),
                 "D_G_pop": float(cd["C"]["POP"]["G"]),
+                "D_G_nopost": float(cd["C"]["POP_nopost"]["G"]),
+                "D_G_1990_2025": float(cd["C"]["POP_1990_2025"]["G"]),
+                "D_G_census": float(cd["C"]["census"]["G"]),
+                "C_after_D": cd.get("C_after"),
             },
             "inequality": {
                 "F_W_core": iqf["inequality"]["model"]["core"]["ghsl"]["W"],
                 "F_E_core": iqf["inequality"]["model"]["core"]["ghsl"]["E"],
+                "F_W_core_noproxy": (iqf["inequality"]["model"]["core"]["ghsl"].get("noproxy") or {}).get("W"),
                 "F_W_r60": iqf["inequality"]["model"]["core_reached60"]["ghsl"]["W"],
+                "F_E_r60": iqf["inequality"]["model"]["core_reached60"]["ghsl"]["E"],
                 "D_W_core": iqd["inequality"]["model"]["core"]["ghsl"]["W"],
+                "D_E_core": iqd["inequality"]["model"]["core"]["ghsl"]["E"],
                 "D_W_r60": iqd["inequality"]["model"]["core_reached60"]["ghsl"]["W"],
             },
             "warning": {
@@ -186,12 +206,18 @@ def main():
                 "F_s60": 100.0 * float(zf["W"]["ghsl2025"]["share_60"]["median"]),
                 "F_s60_p10": 100.0 * float(zf["W"]["ghsl2025"]["share_60"]["p10"]),
                 "F_s60_p90": 100.0 * float(zf["W"]["ghsl2025"]["share_60"]["p90"]),
+                "F_s30_unwet": 100.0 * float(zf["W"]["ghsl2025"]["share_30_unwet"]["median"]),
+                "F_s60_unwet": 100.0 * float(zf["W"]["ghsl2025"]["share_60_unwet"]["median"]),
+                "F_prewet": 100.0 * float(zf["W"]["ghsl2025"]["share_wet_before_breach"]["median"]),
                 "F_s120": float(med_F[11]),
                 "F_s180": float(med_F[14]),
                 "F_ppl60": float(zf["W"]["ghsl2025"]["people_reached_60"]["median"]),
                 "F_med_dist_km": float(phase_cache["F"][d]["med_dist_km"]),
                 "D_s30": 100.0 * float(zd["W"]["ghsl2025"]["share_30"]["median"]),
                 "D_s60": 100.0 * float(zd["W"]["ghsl2025"]["share_60"]["median"]),
+                "D_s30_unwet": 100.0 * float(zd["W"]["ghsl2025"]["share_30_unwet"]["median"]),
+                "D_s60_unwet": 100.0 * float(zd["W"]["ghsl2025"]["share_60_unwet"]["median"]),
+                "D_prewet": 100.0 * float(zd["W"]["ghsl2025"]["share_wet_before_breach"]["median"]),
                 "D_ppl60": float(zd["W"]["ghsl2025"]["people_reached_60"]["median"]),
                 "D_med_dist_km": float(phase_cache["D"][d]["med_dist_km"]),
             },
@@ -211,67 +237,144 @@ def main():
         pla_w = off_w + mis_w
 
         vals_dist = np.array(dist_cache[scen]["p50"], float)
-        share_le25_pct = 100.0 * float(vals_dist[:5].sum()) / max(float(vals_dist.sum()), 1e-9)
+        mc_share_le25_pct = 100.0 * float(vals_dist[:5].sum()) / max(float(vals_dist.sum()), 1e-9)
+        plaus_le25_pct = 100.0 * float(zp["ghsl2025"]["E_plausible_le25km_share"])
+        plaus_le12_pct = 100.0 * float(zp["ghsl2025"]["E_plausible_le12km_share"])
+        dm = ratios_cache[scen].get("dam_medians", {})
 
         stats["portfolio"][scen] = {
             "ghsl_off_tot": off_g,
             "ghsl_plaus_tot": pla_g,
             "ghsl_missed_tot": mis_g,
             "ghsl_missed_pct": 100.0 * mis_g / off_g,
+            "ghsl_plaus_boot": zp["ghsl2025"]["E_plausible_boot"],
             "wp_off_tot": off_w,
             "wp_plaus_tot": pla_w,
             "wp_missed_tot": mis_w,
             "wp_missed_pct": 100.0 * mis_w / off_w,
+            "wp_plaus_boot": zp["worldpop2025"]["E_plausible_boot"],
             "ghsl_per_run_missed": zp["ghsl2025"]["E_total_missed_people"],
+            "ghsl_p05_missed": float(zp["ghsl2025"]["E_plausible_p05_total"]),
+            "ghsl_p25_missed": float(zp["ghsl2025"]["E_plausible_p25_total"]),
+            "wp_p05_missed": float(zp["worldpop2025"]["E_plausible_p05_total"]),
+            "wp_p25_missed": float(zp["worldpop2025"]["E_plausible_p25_total"]),
+            "unmapped_le60_plaus": float(zp["ghsl2025"]["E_plausible_r60_total"]),
+            "unmapped_le60_plaus_pct": 100.0 * float(zp["ghsl2025"]["E_plausible_r60_share"]),
+            "unmapped_le30_plaus": float(zp["ghsl2025"]["E_plausible_r30_total"]),
+            "unmapped_le30_plaus_pct": 100.0 * float(zp["ghsl2025"]["E_plausible_r30_share"]),
+            "unmapped_le60_per_run": zp["ghsl2025"]["E_missed_r60_people_total"],
+            "unmapped_le60_per_run_share": zp["ghsl2025"]["E_missed_r60_popweighted"],
             "ghsl_etest_pw": zp["ghsl2025"]["Etest_ratio_popweighted"],
+            "ghsl_etest_plaus_ratio": float(zp["ghsl2025"]["Etest_ratio_plausible_pooled"]),
+            "ghsl_etest_plaus_diff": float(zp["ghsl2025"]["Etest_diff_plausible_pooled"]),
             "wp_etest_pw": zp["worldpop2025"]["Etest_ratio_popweighted"],
+            "wp_etest_plaus_ratio": float(zp["worldpop2025"]["Etest_ratio_plausible_pooled"]),
             "ghsl_etest_share_gt1": float(zp["ghsl2025"].get("Etest_share_draws_above_1_popweighted", 0.0)),
-            "missed_le25km_pct": share_le25_pct,
+            "missed_le25km_pct": plaus_le25_pct,
+            "missed_le12km_pct": plaus_le12_pct,
+            "plaus_le25km_tot": float(zp["ghsl2025"]["E_plausible_le25km_total"]),
+            "plaus_le12km_tot": float(zp["ghsl2025"]["E_plausible_le12km_total"]),
+            "mc_missed_le25km_pct": mc_share_le25_pct,
+            "per_run_le25km_share": zp["ghsl2025"]["E_missed_le25_popweighted"],
             "growth": {
                 "G_pop_pw": float(cp["POP"]["G_popweighted"]),
                 "G_pop_geomean": float(cp["POP"]["G_damequal_geomean"]),
                 "G_pop_geomean_nosmall": float(cp["POP"]["G_damequal_geomean_without_small_base"]),
                 "dams_G_above_1": int(cp["POP"]["dams_G_above_1"]),
                 "G_blt_pw": float(cp["BUILT_S"]["G_popweighted"]),
+                "G_blt_geomean": float(cp["BUILT_S"]["G_damequal_geomean"]),
+                "G_blt_above_1": int(cp["BUILT_S"]["dams_G_above_1"]),
+                "G_nopost_pw": float(cp["POP_nopost"]["G_popweighted"]),
+                "G_nopost_geomean": float(cp["POP_nopost"]["G_damequal_geomean"]),
+                "G_nopost_above_1": int(cp["POP_nopost"]["dams_G_above_1"]),
+                "G_1990_2025_pw": float(cp["POP_1990_2025"]["G_popweighted"]),
+                "G_1990_2025_geomean": float(cp["POP_1990_2025"]["G_damequal_geomean"]),
+                "G_1990_2025_above_1": int(cp["POP_1990_2025"]["dams_G_above_1"]),
+                "G_census_pw": float(cp["census"]["G_popweighted"]),
+                "G_census_geomean": float(cp["census"]["G_damequal_geomean"]),
+                "G_census_above_1": int(cp["census"]["dams_G_above_1"]),
+                "G_census_sign_p": float(cp["census"]["sign_test_p"]),
                 "C1_holds_at": cp["C1_holds_at"],
                 "comb_p10": float(cp["POP"]["combined_damequal_geomean"]["p10"]),
                 "comb_p90": float(cp["POP"]["combined_damequal_geomean"]["p90"]),
+                "block_p10": float(cp["POP"]["block_bootstrap_damequal_geomean"]["p10"]),
+                "block_p90": float(cp["POP"]["block_bootstrap_damequal_geomean"]["p90"]),
             },
             "inequality": {
                 "W_core_ghsl": float(ip["I1_ghsl"]["E_popweighted"]),
                 "W_core_ghsl_p10": float(ip["I1_ghsl"]["combined_popweighted"]["p10"]),
                 "W_core_ghsl_p90": float(ip["I1_ghsl"]["combined_popweighted"]["p90"]),
                 "W_core_ghsl_perm_p": float(ip["I1_ghsl"]["perm_p"]),
+                "W_core_exp_wtd": float(ip["I1_ghsl"]["E_exposed_weighted"]),
+                "W_core_exp_perm_p": float(ip["I1_ghsl"]["perm_p_exposed"]),
+                "W_core_damequal": float(ip["I1_ghsl"]["E_damequal"]),
+                "W_core_de_perm_p": float(ip["I1_ghsl"]["perm_p_damequal"]),
+                "W_core_dams_neg": int(ip["I1_ghsl"]["dams_E_negative"]),
+                "W_core_n_dams": int(ip["I1_ghsl"]["dams"]),
                 "W_core_wp": float(ip["I1_worldpop"]["E_popweighted"]),
+                "W_core_wp_exp_wtd": float(ip["I1_worldpop"]["E_exposed_weighted"]),
+                "W_core_wp_damequal": float(ip["I1_worldpop"]["E_damequal"]),
+                "W_core_wp_perm_p": float(ip["I1_worldpop"]["perm_p"]),
                 "W_r60_ghsl": float(ip["I2_ghsl"]["E_popweighted"]),
                 "W_r60_ghsl_p10": float(ip["I2_ghsl"]["combined_popweighted"]["p10"]),
                 "W_r60_ghsl_p90": float(ip["I2_ghsl"]["combined_popweighted"]["p90"]),
                 "W_r60_ghsl_perm_p": float(ip["I2_ghsl"]["perm_p"]),
+                "W_r60_exp_wtd": float(ip["I2_ghsl"]["E_exposed_weighted"]),
+                "W_r60_exp_perm_p": float(ip["I2_ghsl"]["perm_p_exposed"]),
+                "W_r60_damequal": float(ip["I2_ghsl"]["E_damequal"]),
+                "W_r60_de_perm_p": float(ip["I2_ghsl"]["perm_p_damequal"]),
+                "W_r60_dams_neg": int(ip["I2_ghsl"]["dams_E_negative"]),
+                "W_r60_n_dams": int(ip["I2_ghsl"]["dams"]),
                 "I1_holds_at": ip["I1_holds_at"],
                 "I2_holds_at": ip["I2_holds_at"],
                 "I3_ghsl_n": int(ip["I3"]["ghsl"]["n"]),
+                "I3_ghsl_uniq": int(ip["I3"]["ghsl"]["n_unique_villages"]),
+                "I3_ghsl_clusters": int(ip["I3"]["ghsl"]["n_clusters"]),
+                "I3_ghsl_m1_dep_p": float(ip["I3"]["ghsl"]["m1_uncond"]["p"]["deprivation"]),
+                "I3_ghsl_m2_dep_p": float(ip["I3"]["ghsl"]["m2_town"]["p"]["deprivation"]),
                 "I3_ghsl_deprivation_coef": float(ip["I3"]["ghsl"]["coef"]["deprivation"]),
                 "I3_ghsl_deprivation_p": float(ip["I3"]["ghsl"]["p"]["deprivation"]),
                 "I3_ghsl_river_coef": float(ip["I3"]["ghsl"]["coef"]["river_km"]),
                 "I3_ghsl_river_p": float(ip["I3"]["ghsl"]["p"]["river_km"]),
+                "I3_ghsl_hand_coef": float(ip["I3"]["ghsl"]["coef"]["hand"]),
                 "I3_ghsl_hand_p": float(ip["I3"]["ghsl"]["p"]["hand"]),
+                "I3_ghsl_town_coef": float(ip["I3"]["ghsl"]["coef"]["town"]),
+                "I3_ghsl_town_p": float(ip["I3"]["ghsl"]["p"]["town"]),
+                "I3_wp_dep_coef": float(ip["I3"]["worldpop"]["coef"]["deprivation"]),
+                "I3_wp_dep_p": float(ip["I3"]["worldpop"]["p"]["deprivation"]),
+                "I3_wp_river_coef": float(ip["I3"]["worldpop"]["coef"]["river_km"]),
+                "I3_wp_river_p": float(ip["I3"]["worldpop"]["p"]["river_km"]),
             },
             "warning": {
                 "s60_pw_med_pct": 100.0 * float(zp["ghsl2025"]["W_share60_popweighted"]["median"]),
                 "s60_pw_p10_pct": 100.0 * float(zp["ghsl2025"]["W_share60_popweighted"]["p10"]),
                 "s60_pw_p90_pct": 100.0 * float(zp["ghsl2025"]["W_share60_popweighted"]["p90"]),
                 "s60_de_med_pct": 100.0 * float(zp["ghsl2025"]["W_share60_damequal"]["median"]),
+                "s60_unwet_pw_med_pct": 100.0 * float(zp["ghsl2025"]["W_share60_unwet_popweighted"]["median"]),
+                "s60_unwet_pw_p10_pct": 100.0 * float(zp["ghsl2025"]["W_share60_unwet_popweighted"]["p10"]),
+                "s60_unwet_pw_p90_pct": 100.0 * float(zp["ghsl2025"]["W_share60_unwet_popweighted"]["p90"]),
+                "s60_unwet_de_med_pct": 100.0 * float(zp["ghsl2025"]["W_share60_unwet_damequal"]["median"]),
                 "s30_pw_med_pct": 100.0 * float(zp["ghsl2025"]["W_share30_popweighted"]["median"]),
                 "s30_pw_p10_pct": 100.0 * float(zp["ghsl2025"]["W_share30_popweighted"]["p10"]),
                 "s30_pw_p90_pct": 100.0 * float(zp["ghsl2025"]["W_share30_popweighted"]["p90"]),
+                "s30_unwet_pw_med_pct": 100.0 * float(zp["ghsl2025"]["W_share30_unwet_popweighted"]["median"]),
+                "s30_unwet_pw_p10_pct": 100.0 * float(zp["ghsl2025"]["W_share30_unwet_popweighted"]["p10"]),
+                "s30_unwet_pw_p90_pct": 100.0 * float(zp["ghsl2025"]["W_share30_unwet_popweighted"]["p90"]),
+                "prewet_pw_med_pct": 100.0 * float(zp["ghsl2025"]["W_pre_wet_share_popweighted"]["median"]),
+                "prewet_pw_p10_pct": 100.0 * float(zp["ghsl2025"]["W_pre_wet_share_popweighted"]["p10"]),
+                "prewet_pw_p90_pct": 100.0 * float(zp["ghsl2025"]["W_pre_wet_share_popweighted"]["p90"]),
                 "ppl60_sum_med": float(sum(stats["dams"][d]["warning"][f"{scen}_ppl60"] for d in order)),
                 "ghsl_mc_h3_med": float(zp["ghsl2025"]["people_h3_total"]["median"]),
+                "ghsl_mc_h3_unwet_med": float(zp["ghsl2025"]["people_h3_unwet_total"]["median"]),
                 "ghsl_core_tot": float(sum(json.loads((INS / f"zones_{d}_{scen}.json").read_text())["E"]["ghsl2025"]["people_core"] for d in order)),
             },
             "qp_ratio_pcts": [float(x) for x in np.percentile(ratios_cache[scen]["qp"], [10, 25, 50, 75, 90])],
             "area_ratio_pcts": [float(x) for x in np.percentile(ratios_cache[scen]["area"], [10, 25, 50, 75, 90])],
             "pop_ratio_pcts": [float(x) for x in np.percentile(ratios_cache[scen]["pop_member"], [10, 25, 50, 75, 90])],
             "plaus_pop_ratio_med": float(np.median(ratios_cache[scen]["pop_plaus"])),
+            "dam_equal_medians": {
+                k: float(np.median(list(dm[k].values()))) for k in ("qp", "area", "pop_member", "pop_plaus") if k in dm and dm[k]
+            },
         }
 
     # Robustness & quintile statistics added explicitly to JSON
@@ -301,7 +404,9 @@ def main():
     }
     stats["portfolio"]["quintiles"] = {
         "ghsl_pct": iq_cache["quintile_ghsl_pct"],
+        "wp_pct": iq_cache["quintile_wp_pct"],
         "valley_avg_ghsl_pct": float(iq_cache["valley_avg_ghsl_pct"]),
+        "valley_avg_wp_pct": float(iq_cache["valley_avg_wp_pct"]),
     }
     stats["portfolio"]["robustness_spearman"] = {
         "wagstaff_vs_erreygers_rho": float(spearmanr(w_list, e_list).statistic),
@@ -368,21 +473,24 @@ Missed exposure & Official zone, GHSL (people) & {pf['ghsl_off_tot']:,.0f} & {pd
  & Plausible zone, GHSL (people) & {pf['ghsl_plaus_tot']:,.0f} & {pd['ghsl_plaus_tot']:,.0f} \\
  & Missed beyond official, GHSL & {pf['ghsl_missed_tot']:,.0f} (+{pf['ghsl_missed_pct']:.1f}\%) & {pd['ghsl_missed_tot']:,.0f} (+{pd['ghsl_missed_pct']:.1f}\%) \\
  & Missed beyond official, WorldPop & {pf['wp_missed_tot']:,.0f} (+{pf['wp_missed_pct']:.1f}\%) & {pd['wp_missed_tot']:,.0f} (+{pd['wp_missed_pct']:.1f}\%) \\
- & Relative density [10th--90th] (pop.-wtd.) & {pf['ghsl_etest_pw']['median']:.2f}$\times$ [{pf['ghsl_etest_pw']['p10']:.2f}--{pf['ghsl_etest_pw']['p90']:.2f}] & {pd['ghsl_etest_pw']['median']:.2f}$\times$ [{pd['ghsl_etest_pw']['p10']:.2f}--{pd['ghsl_etest_pw']['p90']:.2f}] \\
+ & Missed reached $\le 60$ min, GHSL & {pf['unmapped_le60_plaus']:,.0f} ({pf['unmapped_le60_plaus_pct']:.1f}\%) & {pd['unmapped_le60_plaus']:,.0f} ({pd['unmapped_le60_plaus_pct']:.1f}\%) \\
+ & Relative density (plausible, HAND-matched) & {pf['ghsl_etest_plaus_ratio']:.2f}$\times$ & {pd['ghsl_etest_plaus_ratio']:.2f}$\times$ \\
  & Missed within 25 km of dam (GHSL) & {pf['missed_le25km_pct']:.1f}\% & {pd['missed_le25km_pct']:.1f}\% \\
 \addlinespace
 Settlement growth & Matched growth ratio $G$ (pop.-wtd.) & {pf['growth']['G_pop_pw']:.3f} & {pd['growth']['G_pop_pw']:.3f} \\
-(1975--2025, GHSL) & Dam-equal geometric mean $G$ [10th--90th] & {pf['growth']['G_pop_geomean']:.3f} [{pf['growth']['comb_p10']:.2f}--{pf['growth']['comb_p90']:.2f}] & {pd['growth']['G_pop_geomean']:.3f} [{pd['growth']['comb_p10']:.2f}--{pd['growth']['comb_p90']:.2f}] \\
+(1975--2025, GHSL) & Dam-equal geometric mean $G$ [10th--90th boot.] & {pf['growth']['G_pop_geomean']:.3f} [{pf['growth']['block_p10']:.2f}--{pf['growth']['block_p90']:.2f}] & {pd['growth']['G_pop_geomean']:.3f} [{pd['growth']['block_p10']:.2f}--{pd['growth']['block_p90']:.2f}] \\
  & Built-up growth ratio $G$ (pop.-wtd.) & {pf['growth']['G_blt_pw']:.3f} & {pd['growth']['G_blt_pw']:.3f} \\
  & Dams with $G > 1$ / sustained boom & {pf['growth']['dams_G_above_1']} of 15 / {'none' if str(pf['growth']['C1_holds_at']).startswith('0 ') else pf['growth']['C1_holds_at']} & {pd['growth']['dams_G_above_1']} of 15 / {'none' if str(pd['growth']['C1_holds_at']).startswith('0 ') else pd['growth']['C1_holds_at']} \\
 \addlinespace
-Social inequality & Core Wagstaff index $W$ (GHSL) & {pf['inequality']['W_core_ghsl']:+.3f} ($P = {pf['inequality']['W_core_ghsl_perm_p']:.3f}$) & {pd['inequality']['W_core_ghsl']:+.3f} ($P = {pd['inequality']['W_core_ghsl_perm_p']:.3f}$) \\
-(GHSL) & Arrival $\le 60$ min Wagstaff $W$ & {pf['inequality']['W_r60_ghsl']:+.3f} ($P = {pf['inequality']['W_r60_ghsl_perm_p']:.3f}$) & {pd['inequality']['W_r60_ghsl']:+.3f} ($P = {pd['inequality']['W_r60_ghsl_perm_p']:.3f}$) \\
- & WLS river distance coef. (+5 km) & {5*pf['inequality']['I3_ghsl_river_coef']:+.3f} ($P = {pf['inequality']['I3_ghsl_river_p']:.3f}$) & {5*pd['inequality']['I3_ghsl_river_coef']:+.3f} ($P = {pd['inequality']['I3_ghsl_river_p']:.3f}$) \\
+Social inequality & Core Wagstaff $W$, frame-wtd. (GHSL) & {pf['inequality']['W_core_ghsl']:+.3f} ($P = {pf['inequality']['W_core_ghsl_perm_p']:.3f}$) & {pd['inequality']['W_core_ghsl']:+.3f} ($P = {pd['inequality']['W_core_ghsl_perm_p']:.3f}$) \\
+(GHSL) & Core Wagstaff $W$, exposed-wtd. / dam-eq. & {pf['inequality']['W_core_exp_wtd']:+.3f} / {pf['inequality']['W_core_damequal']:+.3f} & {pd['inequality']['W_core_exp_wtd']:+.3f} / {pd['inequality']['W_core_damequal']:+.3f} \\
+ & Arrival $\le 60$ min Wagstaff $W$ (frame-wtd.) & {pf['inequality']['W_r60_ghsl']:+.3f} ($P = {pf['inequality']['W_r60_ghsl_perm_p']:.3f}$) & {pd['inequality']['W_r60_ghsl']:+.3f} ($P = {pd['inequality']['W_r60_ghsl_perm_p']:.3f}$) \\
+ & WLS river distance coef. (pp per +5 km) & {500*pf['inequality']['I3_ghsl_river_coef']:+.2f} ($P = {pf['inequality']['I3_ghsl_river_p']:.3f}$) & {500*pd['inequality']['I3_ghsl_river_coef']:+.2f} ($P = {pd['inequality']['I3_ghsl_river_p']:.3f}$) \\
 \addlinespace
-Warning ceiling & Reached $\le 60$ min [10th--90th] (pop.-wtd.) & {pf['warning']['s60_pw_med_pct']:.1f}\% [{pf['warning']['s60_pw_p10_pct']:.1f}--{pf['warning']['s60_pw_p90_pct']:.1f}] & {pd['warning']['s60_pw_med_pct']:.1f}\% [{pd['warning']['s60_pw_p10_pct']:.1f}--{pd['warning']['s60_pw_p90_pct']:.1f}] \\
-(GHSL) & People reached $\le 60$ min (sum of med.) & {pf['warning']['ppl60_sum_med']:,.0f} & {pd['warning']['ppl60_sum_med']:,.0f} \\
- & Reached $\le 30$ min (pop.-wtd.) & {pf['warning']['s30_pw_med_pct']:.1f}\% & {pd['warning']['s30_pw_med_pct']:.1f}\% \\
+Warning ceiling & Reached $\le 60$ min [10th--90th] (uncond.) & {pf['warning']['s60_pw_med_pct']:.1f}\% [{pf['warning']['s60_pw_p10_pct']:.1f}--{pf['warning']['s60_pw_p90_pct']:.1f}] & {pd['warning']['s60_pw_med_pct']:.1f}\% [{pd['warning']['s60_pw_p10_pct']:.1f}--{pd['warning']['s60_pw_p90_pct']:.1f}] \\
+(GHSL) & Reached $\le 60$ min (unwetted at breach) & {pf['warning']['s60_unwet_pw_med_pct']:.1f}\% [{pf['warning']['s60_unwet_pw_p10_pct']:.1f}--{pf['warning']['s60_unwet_pw_p90_pct']:.1f}] & {pd['warning']['s60_unwet_pw_med_pct']:.1f}\% [{pd['warning']['s60_unwet_pw_p10_pct']:.1f}--{pd['warning']['s60_unwet_pw_p90_pct']:.1f}] \\
+ & People reached $\le 60$ min (sum of med.) & {pf['warning']['ppl60_sum_med']:,.0f} & {pd['warning']['ppl60_sum_med']:,.0f} \\
+ & Reached $\le 30$ min (uncond. / unwetted) & {pf['warning']['s30_pw_med_pct']:.1f}\% / {pf['warning']['s30_unwet_pw_med_pct']:.1f}\% & {pd['warning']['s30_pw_med_pct']:.1f}\% / {pd['warning']['s30_unwet_pw_med_pct']:.1f}\% \\
 \bottomrule
 \end{{tabular}}
 """
@@ -465,8 +573,8 @@ Warning ceiling & Reached $\le 60$ min [10th--90th] (pop.-wtd.) & {pf['warning']
         "Rank & Dam & Off. GHSL & Missed GHSL & Rel. dens. & Missed WP & Off. GHSL & Missed GHSL & Rel. dens. & Missed WP \\\\\n\\midrule\n"
         + "\n".join(s3_rows)
         + f"\n\\midrule\n & Total (15) & {pf['ghsl_off_tot']:,.0f} & {pf['ghsl_missed_tot']:,.0f} & "
-        f"{pf['ghsl_etest_pw']['median']:.2f}$\\times$ & {pf['wp_missed_tot']:,.0f} & "
-        f"{pd['ghsl_off_tot']:,.0f} & {pd['ghsl_missed_tot']:,.0f} & {pd['ghsl_etest_pw']['median']:.2f}$\\times$ & {pd['wp_missed_tot']:,.0f} \\\\\n"
+        f"{pf['ghsl_etest_plaus_ratio']:.2f}$\\times$ & {pf['wp_missed_tot']:,.0f} & "
+        f"{pd['ghsl_off_tot']:,.0f} & {pd['ghsl_missed_tot']:,.0f} & {pd['ghsl_etest_plaus_ratio']:.2f}$\\times$ & {pd['wp_missed_tot']:,.0f} \\\\\n"
         "\\bottomrule\n\\end{tabular}\n"
     )
     (GEN_DIR / "tableS3_exposure.tex").write_text(ts3)

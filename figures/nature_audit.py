@@ -157,8 +157,9 @@ def audit(fig, name, pdf_path=None, max_pdf_bytes=1_800_000, max_non_tick_words=
 
     # 6. Bounding-box overlap / clipping via figcheck if available
     try:
-        if "/Users/mirlab/DamAstra_wt_open/cases" not in sys.path:
-            sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
+        _pipe_dir = str(Path(__file__).resolve().parent.parent / "pipeline")
+        if _pipe_dir not in sys.path:
+            sys.path.insert(0, _pipe_dir)
         import figcheck
         n_fc = figcheck.check(fig, name)
         if n_fc > 0:

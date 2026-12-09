@@ -22,7 +22,7 @@ import numpy as np
 from matplotlib.lines import Line2D
 from scipy.stats import spearmanr
 
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/.agents/skills/nature-figures/scripts")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nature_audit
 
 plt.rcParams.update({
@@ -49,11 +49,11 @@ COL_NAVY = "#1b2a4a"
 COL_BLUE = "#2171b5"
 COL_FINDING = "#D55E00"
 
-OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
-ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
+OUT_DIR = Path(__file__).resolve().parent
+ART_DIR = Path(__file__).resolve().parent / "_render_check"
 EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 INS = EV2 / "_insight"
-STATS = json.loads(Path("/Users/mirlab/research/antigravity_research/manuscript/generated/stats_summary.json").read_text())
+STATS = json.loads((Path(__file__).resolve().parent.parent / "data" / "processed" / "stats_summary.json").read_text())
 
 DAMS_ALL = list(STATS["order"])
 
@@ -157,9 +157,9 @@ def draw_panel_c_metric_parity(ax):
     t_r._labels_line = "any"
 
     ax.set_xlim(-0.55, 0.85)
-    ax.set_ylim(-30.0, 98.0)
+    ax.set_ylim(-25.0, 118.0)
     ax.set_xticks([-0.4, 0.0, 0.4, 0.8])
-    ax.set_yticks([-20, 0, 20, 40, 60, 80])
+    ax.set_yticks([-20, 0, 20, 40, 60, 80, 100])
     ax.set_xlabel(r"Wagstaff index, $\mathit{W}$", labelpad=2.0)
     ax.set_ylabel(r"Erreygers index, $\mathit{E}$ ($\times 10^{-3}$)", labelpad=2.2)
     ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -184,10 +184,10 @@ def draw_panel_d_warning_scenario(ax):
         ax.scatter([sf], [sd], s=24, marker="o", facecolor=col, edgecolor="white", lw=0.45, zorder=5)
 
     for d, dx, dy, ha, va, lbl in (
-        ("bela",     2.0,  0.0, "left",   "center", "Bela (7→68%)"),
-        ("ingorala", 2.0,  0.0, "left",   "center", "Ingorala (9→46%)"),
-        ("wodisang", 0.5,  3.2, "center", "bottom", "Wodisang (45→4%)"),
-        ("rupavati", -1.0, 4.2, "right",  "bottom", "Rupavati (32→5%)"),
+        ("bela",     2.0,  0.0, "left",   "center", f"Bela ({pts['bela'][0]:.0f}→{pts['bela'][1]:.0f}%)"),
+        ("ingorala", 2.0,  0.0, "left",   "center", f"Ingorala ({pts['ingorala'][0]:.0f}→{pts['ingorala'][1]:.0f}%)"),
+        ("wodisang", 0.5,  3.2, "center", "bottom", f"Wodisang ({pts['wodisang'][0]:.0f}→{pts['wodisang'][1]:.0f}%)"),
+        ("rupavati", -1.0, 4.2, "right",  "bottom", f"Rupavati ({pts['rupavati'][0]:.0f}→{pts['rupavati'][1]:.0f}%)"),
         ("dholi",    1.8, -0.5, "left",   "top",    "Dholi"),
     ):
         x0, y0 = pts[d]

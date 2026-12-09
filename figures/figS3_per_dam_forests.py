@@ -22,7 +22,7 @@ import matplotlib.ticker as mticker
 import numpy as np
 from matplotlib.lines import Line2D
 
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/.agents/skills/nature-figures/scripts")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nature_audit
 
 plt.rcParams.update({
@@ -51,12 +51,12 @@ COL_FINDING = "#D55E00"
 COL_TEAL = "#2a9d8f"
 COL_BAND = "#eef2f6"
 
-OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
-CACHE_DIR = OUT_DIR / "_cache"
-ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
+OUT_DIR = Path(__file__).resolve().parent
+CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
+ART_DIR = Path(__file__).resolve().parent / "_render_check"
 EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 INS = EV2 / "_insight"
-STATS = json.loads(Path("/Users/mirlab/research/antigravity_research/manuscript/generated/stats_summary.json").read_text())
+STATS = json.loads((Path(__file__).resolve().parent.parent / "data" / "processed" / "stats_summary.json").read_text())
 
 DAMS_ALL = [
     "bela", "chimanabai", "dholi", "dijio", "goma", "ingorala", "kantala",
@@ -165,7 +165,7 @@ def draw_panel_b_growth_forest(ax, order, show_ylabels=False):
     g_de = float(pf_g["G_pop_geomean"])
     g_blt = float(pf_g["G_blt_pw"])
     g_d_pw = float(pd_g["G_pop_pw"])
-    ax.plot([float(pf_g["comb_p10"]), float(pf_g["comb_p90"])], [+0.05, +0.05], color="#93c5fd", lw=1.3, zorder=4)
+    ax.plot([float(pf_g["block_p10"]), float(pf_g["block_p90"])], [+0.05, +0.05], color="#93c5fd", lw=1.3, zorder=4)
     # Unified convention: Filled diamond = population-weighted pooled; Open diamond = dam-equal pooled
     ax.scatter([g_pw], [+0.05], s=28, marker="D", facecolor=COL_BLUE, edgecolor="white", lw=0.5, zorder=6)
     ax.scatter([g_de], [+0.05], s=22, marker="D", facecolor="white", edgecolor=COL_BLUE, lw=0.9, zorder=5.5)
@@ -185,13 +185,14 @@ def draw_panel_b_growth_forest(ax, order, show_ylabels=False):
     ax.grid(axis="x", color="#e5e7eb", lw=0.42, zorder=0)
 
     lh = [
-        Line2D([0], [0], marker="o", linestyle="none", ms=4.1, mfc=COL_BLUE, mec="white", label="Fair-weather pop."),
-        Line2D([0], [0], marker="o", linestyle="none", mfc="white", mec=COL_BLUE, mew=1.0, ms=3.8, label="< 200 in 1975"),
-        Line2D([0], [0], marker="s", linestyle="none", mfc="white", mec="#2a9d8f", mew=0.75, ms=3.6, label="Built-up surface"),
-        Line2D([0], [0], marker="D", linestyle="none", mfc="white", mec=COL_FINDING, mew=0.75, ms=3.6, label="Design-flood pop."),
+        Line2D([0], [0], marker="o", linestyle="none", ms=4.0, mfc=COL_BLUE, mec="white", label="Fair-weather"),
+        Line2D([0], [0], marker="o", linestyle="none", mfc="white", mec=COL_BLUE, mew=1.0, ms=3.7, label="< 200 in 1975"),
+        Line2D([0], [0], marker="s", linestyle="none", mfc="white", mec="#2a9d8f", mew=0.75, ms=3.5, label="Built-up"),
+        Line2D([0], [0], marker="D", linestyle="none", mfc="white", mec=COL_FINDING, mew=0.75, ms=3.5, label="Design flood"),
+        Line2D([0], [0], marker="D", linestyle="none", mfc="white", mec=COL_BLUE, mew=0.85, ms=3.5, label="Dam-equal pooled"),
     ]
-    ax.legend(handles=lh, loc="lower left", bbox_to_anchor=(-0.02, 1.008), ncol=2, frameon=False,
-              columnspacing=0.65, handlelength=0.9, handletextpad=0.25, fontsize=5.0)
+    ax.legend(handles=lh, loc="lower left", bbox_to_anchor=(-0.02, 1.008), ncol=3, frameon=False,
+              columnspacing=0.68, handlelength=0.85, handletextpad=0.22, fontsize=4.65)
 
 
 def draw_panel_c_wagstaff_forest(ax, order, show_ylabels=True):

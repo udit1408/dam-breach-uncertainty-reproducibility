@@ -33,10 +33,10 @@ from scipy import ndimage as ndi
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
 
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
-sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
-sys.path.insert(0, "/Users/mirlab/.gemini/config/skills/nature-figures/scripts")
-sys.path.insert(0, "/Users/mirlab/research/antigravity_research/figures")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "solver" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import insight_common as ic
 from case import Case
 import _qgis_basemap as qb
@@ -76,14 +76,14 @@ MARGIN_CMAP = mcolors.LinearSegmentedColormap.from_list(
 HALO = [pe.withStroke(linewidth=1.5, foreground="white", alpha=0.95)]
 HALO_THIN = [pe.withStroke(linewidth=1.1, foreground="white", alpha=0.92)]
 
-OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
-CACHE_DIR = OUT_DIR / "_cache"
+OUT_DIR = Path(__file__).resolve().parent
+CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
-ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
+ART_DIR = Path(__file__).resolve().parent / "_render_check"
 EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 INS = EV2 / "_insight"
 DATA = Path.home() / "DamAstra_data"
-STATS = json.loads(Path("/Users/mirlab/research/antigravity_research/manuscript/generated/stats_summary.json").read_text())
+STATS = json.loads((Path(__file__).resolve().parent.parent / "data" / "processed" / "stats_summary.json").read_text())
 
 DAMS_ALL = [
     "bela", "chimanabai", "dholi", "dijio", "goma", "ingorala", "kantala",
@@ -582,9 +582,9 @@ def draw_panel_d_distance(ax, data):
         ax.fill_between(mids[vis], np.array(s["p10"])[vis], np.array(s["p90"])[vis], color=col, alpha=0.14, edgecolor="none", zorder=2)
         ax.fill_between(mids[vis], np.array(s["p25"])[vis], np.array(s["p75"])[vis], color=col, alpha=0.28, edgecolor="none", zorder=2.5)
         ax.plot(mids[vis], np.array(s["p50"])[vis], color=col, lw=1.45, ls=ls, marker="o", ms=2.4, label=lab, zorder=4)
-        shares_25[scen] = 100.0 * float(np.sum(s["p50"][:5])) / max(float(np.sum(s["p50"])), 1e-9)
+        shares_25[scen] = float(s.get("plausible_le25_pct", 100.0 * float(np.sum(s["p50"][:5])) / max(float(np.sum(s["p50"])), 1e-9)))
 
-    th = ax.text(24.0, 5.15, "Within 25 km", fontsize=5.2, fontweight="bold",
+    th = ax.text(24.0, 5.15, "Plausible within 25 km", fontsize=5.15, fontweight="bold",
                  color="#334155", ha="right", va="top", path_effects=HALO, zorder=6)
     tf = ax.text(24.0, 4.70, f"{shares_25['F']:.1f}% fair-weather", fontsize=5.2, fontweight="bold",
                  color="#1d4e89", ha="right", va="top", path_effects=HALO, zorder=6)

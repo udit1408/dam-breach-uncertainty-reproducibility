@@ -104,13 +104,13 @@ class Runs:
             self.official = self._masks(d / 'run_-1.npz')
         nb = (n + 7) // 8; R = len(self.ids)
         self.pk = {k: np.zeros((R, nb), np.uint8) for k in ('h3', 'r30', 'r60', 'pre')}
-        self.cnt = {k: np.zeros(n, np.int32) for k in ('h3', 'r60')}
+        self.cnt = {k: np.zeros(n, np.int32) for k in ('h3', 'r30', 'r60')}
         self.cnt_rep = {}
         self.t_breach = np.full(R, np.nan)
         for j, i in enumerate(self.ids):                                            # stream: one run in memory at a time
             m = self._masks(d / ('run_%d.npz' % i)); self.t_breach[j] = m['tb']
             for k in self.pk: self.pk[k][j] = np.packbits(m[k])
-            self.cnt['h3'] += m['h3']; self.cnt['r60'] += m['r60']                  # r60 lies inside H3+ by construction
+            self.cnt['h3'] += m['h3']; self.cnt['r30'] += m['r30']; self.cnt['r60'] += m['r60']                  # r30/r60 lie inside H3+ by construction
             c = self.cnt_rep.setdefault(int(self.reps[j]), np.zeros(n, np.int32)); c += m['h3']
 
     def _masks(self, path):
@@ -279,6 +279,37 @@ def mesh_hand(R):
     h, _ = hand(z, cs)
     col = np.clip(((R.mesh['xc'] - b.left) / cs).astype(int), 0, Wd - 1); row = np.clip(((b.top - R.mesh['yc']) / cs).astype(int), 0, Hd - 1)
     v = h[row, col]; np.savez(f, hand=v, cell_m=cs); return v
+
+
+def mesh_water(R):
+    """ESA WorldCover 2021 permanent water (class 80) sampled at model cell centres. Cached per plan."""
+    import rasterio
+    from rasterio.transform import rowcol
+    from pyproj import Transformer
+    key = case_key(R.dam, R.scen); f = out_dir() / ('water_mesh_%s.npz' % key)
+    if f.exists():
+        v = np.load(f)['water'].astype(bool)
+        if len(v) == R.n: return v
+    mcrs = model_crs(R.dam, R.scen); xc = R.mesh['xc']; yc = R.mesh['yc']
+    out = np.zeros(R.n, bool)
+    for t in sorted((X / 'ESA_WorldCover' / 'v200_2021').glob('*_Map.tif')):
+        with rasterio.open(t) as r:
+            tx, ty = Transformer.from_crs(mcrs, r.crs, always_xy=True).transform(xc, yc)
+            b = r.bounds
+            inb = (tx >= b.left) & (tx < b.right) & (ty >= b.bottom) & (ty < b.top)
+            if not inb.any(): continue
+            rr, cc = rowcol(r.transform, tx[inb], ty[inb])
+            rr = np.asarray(rr, int); cc = np.asarray(cc, int)
+            valid = (rr >= 0) & (rr < r.height) & (cc >= 0) & (cc < r.width)
+            if not valid.any(): continue
+            rr_v = rr[valid]; cc_v = cc[valid]
+            r0, r1 = int(rr_v.min()), int(rr_v.max()) + 1; c0, c1 = int(cc_v.min()), int(cc_v.max()) + 1
+            win = rasterio.windows.Window(c0, r0, c1 - c0, r1 - r0)
+            arr = r.read(1, window=win)
+            wvals = arr[rr_v - r0, cc_v - c0] == WATER_CLASS
+            idx_inb = np.flatnonzero(inb)[valid]
+            out[idx_inb] |= wvals
+    np.savez(f, water=out); return out
 
 
 # ============================================================== OSM lines (Gujarat), cached
@@ -531,6 +562,27 @@ class Grid:
 
     def blocks(self):
         nbx = self.W // 50 + 1; rr, cc = np.mgrid[0:self.H, 0:self.W]; return (rr // 50) * nbx + (cc // 50)
+
+    def load_epoch(self, ep):
+        """Return GHSL POP for epoch ep on this grid, reading and caching E1980/E1985/E1995 if absent from grid_*.npz."""
+        key_ep = 'pop%d' % int(ep)
+        if key_ep in self.a: return self.a[key_ep]
+        cf = out_dir() / ('grid_%s_%s.npz' % (self.key, key_ep))
+        if cf.exists():
+            arr = np.load(cf)[key_ep]; self.a[key_ep] = arr; return arr
+        x0, y1 = self.T[0], self.T[1]; x1 = x0 + self.W * PIX; y0 = y1 - self.H * PIX
+        arr = self._ghsl('POP', int(ep), (x0, y0, x1, y1), self.H, self.W)
+        np.savez_compressed(cf, **{key_ep: arr}); self.a[key_ep] = arr; return arr
+
+    def strata_nopost(self):
+        """CEM strata without post-treatment road_km and town_km (time-invariant HAND, slope, 1975 pop only)."""
+        a = self.a; ok = (a['dist'] > 0) & ~a['water']
+        cols = []
+        for v, bins in ((a['hand'], HAND_BINS), (a['slope'], SLOPE_BINS), (a['pop1975'], POP75_BINS)):
+            ok &= np.isfinite(v); cols.append((np.digitize(np.nan_to_num(v, nan=0.0), bins), len(bins) + 1))
+        s = np.zeros(self.cell.shape, np.int64); mult = 1
+        for c, k in cols: s += c * mult; mult *= k
+        return np.where(ok, s, -1), mult
 
     def strata(self):
         """Coarsened-exact-matching stratum per pixel (-1 when not usable: outside the districts, permanent water, missing covariate)."""

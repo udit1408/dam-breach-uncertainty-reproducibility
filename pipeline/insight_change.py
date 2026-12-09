@@ -36,15 +36,16 @@ from scipy.stats import binomtest
 from insight_common import Runs, Grid, Mover, pct, out_dir, available, jdump, CORE, PLAUS, ENS
 
 AFTER = {'wanakbori': 1980, 'ingorala': 1985, 'dijio': 1986, 'dholi': 1995, 'und_iii': 1999}       # completion years (design section 11)
+ALL_EPOCHS = (1975, 1980, 1985, 1990, 1995, 2000, 2010, 2020, 2025)
 G_MIN = 1.1
 
 
 class Matcher:
     """CEM bookkeeping on one grid: strata, the valid pixels, block ids, per-pixel values for each measure."""
 
-    def __init__(self, G):
-        a = G.a; self.G = G; self.st, self.nst = G.strata(); self.valid = self.st >= 0; self.blk = G.blocks(); self.nblk = int(self.blk.max()) + 1
-        self.vals = {'POP': (a['pop1975'], a['pop2025']), 'BUILT_S': (a['built1975'], a['built2025'])}
+    def __init__(self, G, strata_fn=None):
+        a = G.a; self.G = G; self.st, self.nst = strata_fn() if strata_fn else G.strata(); self.valid = self.st >= 0; self.blk = G.blocks(); self.nblk = int(self.blk.max()) + 1
+        self.vals = {'POP': (a['pop1975'], a['pop2025']), 'BUILT_S': (a['built1975'], a['built2025']), 'POP9025': (a['pop1990'], a['pop2025'])}
         for e in Grid.EPOCHS: self.vals['POP%d' % e] = (a['pop%d' % e], a['pop%d' % e])                 # single epochs (C-after)
         # census apportioning: village of each pixel, GHSL 2010 share of the village (area share where GHSL is empty)
         vid = a['vid']; self.vid = vid; nv = len(G.v); self.nv = nv; inv = vid >= 0
@@ -53,7 +54,7 @@ class Matcher:
         self.pshare[inv] = np.where(tot[v_] > 0, p10[inv] / np.where(tot[v_] > 0, tot[v_], 1), 1.0 / np.maximum(cnt[v_], 1))
         P91 = G.v['pc91_pca_tot_p'].to_numpy(float); P11 = G.v['pc11_pca_tot_p'].to_numpy(float); ok = (P91 > 0) & (P11 > 0)
         self.P91 = np.where(ok, P91, 0.0); self.P11 = np.where(ok, P11, 0.0); self.vblk = None
-        self.total = {k: self._sums(self.valid, k) for k in ('POP', 'BUILT_S')}
+        self.total = {k: self._sums(self.valid, k) for k in ('POP', 'BUILT_S', 'POP9025')}
 
     def _sums(self, mask, key, flat=False):
         st = self.st.ravel()[mask] if flat else self.st[mask]; v0, v1 = self.vals[key]; v0 = v0.ravel()[mask] if flat else v0[mask]; v1 = v1.ravel()[mask] if flat else v1[mask]
@@ -125,17 +126,26 @@ def analyse(dam, scen, root, K, ND, rng):
     mults = np.stack([np.bincount(rng.integers(0, M.nblk, M.nblk), minlength=M.nblk) for _ in range(ND)]).astype(float)
     rows_ = np.clip(((G.T[1] - G.v['cy'].to_numpy()) // 100).astype(int), 0, G.H - 1); cols_ = np.clip(((G.v['cx'].to_numpy() - G.T[0]) // 100).astype(int), 0, G.W - 1)
     vblk = M.blk[rows_, cols_]; pick = rng.integers(0, R.R, ND)
-    for key in ('POP', 'BUILT_S'):
+    for key in ('POP', 'BUILT_S', 'POP9025'):
         g, ms, sums = M.G_for(core, plaus, key); pr = [M.G_for(z, plaus, key)[0] for z in per_run_masks]; cp = M.pairs(M.valid & ~plaus, key)
         comb = np.array([M.boot_G(per_run_masks[pick[d]], plaus, key, mults[d], cp)[0] for d in range(ND)])
         bt = np.array([M.boot_G(core, plaus, key, mults[d], cp)[0] for d in range(ND)])
         out[key] = dict(G=g, matched_share=ms, sums=dict(zip(('zone0', 'zone1', 'ctrl0', 'ctrl1'), sums)), per_run=pct(pr), block_bootstrap=pct(bt), combined=pct(comb),
-                        share_combined_ge_min=float(np.nanmean(comb >= G_MIN)) if np.isfinite(comb).any() else None, _comb=comb)
+                        share_combined_ge_min=float(np.nanmean(comb >= G_MIN)) if np.isfinite(comb).any() else None, _comb=comb, _bt=bt)
+    M_np = Matcher(G, G.strata_nopost)
+    g_np, ms_np, sums_np = M_np.G_for(core, plaus, 'POP'); cp_np = M_np.pairs(M_np.valid & ~plaus, 'POP')
+    bt_np = np.array([M_np.boot_G(core, plaus, 'POP', mults[d], cp_np)[0] for d in range(ND)])
+    out['POP_nopost'] = dict(G=g_np, matched_share=ms_np, sums=dict(zip(('zone0', 'zone1', 'ctrl0', 'ctrl1'), sums_np)), block_bootstrap=pct(bt_np))
+    out['POP_1990_2025'] = out.pop('POP9025')
+    off = G.on_grid(R.official['h3'] & R.real, False) & inside if R.official else None     # lock A22: official map alone; its own cells never serve as its control
+    if off is not None:
+        for key in ('POP', 'BUILT_S'): out[key]['G_official'] = M.G_for(off, plaus | off, key)[0]
     gc, sc = M.census(core, plaus); prc = [M.census(z, plaus)[0] for z in per_run_masks]
     combc = np.array([M.census(per_run_masks[pick[d]], plaus, mults[d][vblk])[0] for d in range(ND)])
     out['census'] = dict(G=gc, sums=dict(zip(('zone1991', 'zone2011', 'ctrl1991', 'ctrl2011'), sc)), per_run=pct(prc), combined=pct(combc),
                          share_combined_ge_min=float(np.nanmean(combc >= G_MIN)) if np.isfinite(combc).any() else None,
                          villages_with_1991_and_2011=int((M.P91 > 0).sum()), villages_on_grid=int(M.nv), _comb=combc)
+    if off is not None: out['census']['G_official'] = M.census(off, plaus | off)[0]
     # ---- spatial-permutation null
     mv = Mover(M.valid, a['water']); nulls = {'POP': [], 'BUILT_S': [], 'census': []}; fails = 0
     for k in range(K):
@@ -155,18 +165,21 @@ def analyse(dam, scen, root, K, ND, rng):
     out['C1_holds'] = bool(out['POP']['holds_min_size'] and out['POP']['beats_null'] and out['census']['holds_min_size'] and out['census']['beats_null'])
     out['C2_holds'] = bool(out['BUILT_S']['G'] == out['BUILT_S']['G'] and out['BUILT_S']['share_combined_ge_min'] is not None and out['BUILT_S']['share_combined_ge_min'] >= 0.9
                            and out['BUILT_S']['perm']['p_one_sided'] is not None and out['BUILT_S']['perm']['p_one_sided'] < 0.05)
-    # ---- C-after
+    # ---- C-after (using all 9 GHSL epochs on disk including E1980 and E1985)
     yr = AFTER.get(dam.lower())
     if yr:
-        E = Grid.EPOCHS; b0, b1 = 1975, max(e for e in E if e <= yr); a0, a1 = min(e for e in E if e >= yr), 2025
-        ca = dict(completed=yr, before=[b0, b1], after=[a0, a1])
-        if b1 <= b0:
-            ca['note'] = 'not computable: no GHSL epoch between 1975 and %d on disk (needs GHS_POP E1980/E1985 tiles)' % yr
-        else:
-            def gp(e0, e1):
-                M.vals['_p'] = (a['pop%d' % e0], a['pop%d' % e1]); M.total['_p'] = M._sums(M.valid, '_p'); return M.G_for(core, plaus, '_p')[0]
-            gb, ga = gp(b0, b1), gp(a0, a1); ca.update(G_before=gb, G_after=ga, ratio_per_year=(ga ** (1 / (a1 - a0))) / (gb ** (1 / (b1 - b0))) if min(gb, ga) > 0 else None)
-            ca['holds'] = bool(ca['ratio_per_year'] is not None and ca['ratio_per_year'] > 1)
+        b0, b1 = 1975, max(e for e in ALL_EPOCHS if e <= yr); a0, a1 = min(e for e in ALL_EPOCHS if e >= yr), 2025
+        ca = dict(completed=yr, before=[b0, b1], after=[a0, a1], before_after_1985=[1985, 2025])
+        def gp(e0, e1):
+            p0 = G.load_epoch(e0); p1 = G.load_epoch(e1)
+            M.vals['_p'] = (p0, p1); M.total['_p'] = M._sums(M.valid, '_p'); return M.G_for(core, plaus, '_p')
+        gb, _, sb = gp(b0, b1); ga, _, sa = gp(a0, a1)
+        ca.update(G_before=gb, G_after=ga, sums_before=dict(zip(('zone0', 'zone1', 'ctrl0', 'ctrl1'), sb)),
+                  sums_after=dict(zip(('zone0', 'zone1', 'ctrl0', 'ctrl1'), sa)),
+                  ratio_per_year=((ga ** (1 / (a1 - a0))) / (gb ** (1 / (b1 - b0))) if min(gb, ga) > 0 and b1 > b0 else None))
+        if yr in (1985, 1986):
+            g85_25, _, _ = gp(1985, 2025); ca['G_1985_2025'] = g85_25
+        ca['holds'] = bool(ca['ratio_per_year'] is not None and ca['ratio_per_year'] > 1)
         res['C_after'] = ca
     res['C'] = out
     return res, out
@@ -197,17 +210,23 @@ def main():
             print('  balance:', {k: (round(v['zone_matched'], 2), round(v['control_weighted'], 2), round(v['control_unweighted'], 2)) for k, v in res['balance'].items()})
         if not per: continue
         dams = sorted(per); pool = dict(dams=dams)
-        for key in ('POP', 'BUILT_S'):
-            S = np.array([[per[d][key]['sums'][k] for k in ('zone0', 'zone1', 'ctrl0', 'ctrl1')] for d in dams], float)
+        for key, sum_keys in (('POP', ('zone0', 'zone1', 'ctrl0', 'ctrl1')),
+                              ('BUILT_S', ('zone0', 'zone1', 'ctrl0', 'ctrl1')),
+                              ('POP_nopost', ('zone0', 'zone1', 'ctrl0', 'ctrl1')),
+                              ('POP_1990_2025', ('zone0', 'zone1', 'ctrl0', 'ctrl1')),
+                              ('census', ('zone1991', 'zone2011', 'ctrl1991', 'ctrl2011'))):
+            S = np.array([[per[d][key]['sums'][k] for k in sum_keys] for d in dams], float)
             gw = (S[:, 1].sum() / S[:, 0].sum()) / (S[:, 3].sum() / S[:, 2].sum()); gs = np.array([per[d][key]['G'] for d in dams], float)
             k = int((gs > 1).sum()); n = int(np.isfinite(gs).sum())
             big = np.array([not per[d]['POP'].get('small_base', False) for d in dams])
-            pool[key] = dict(G_popweighted=gw, G_damequal_geomean=float(np.exp(np.nanmean(np.log(gs)))), G_damequal_geomean_without_small_base=(float(np.exp(np.nanmean(np.log(gs[big])))) if big.any() else None),
+            pool[key] = dict(G_popweighted=gw, G_damequal_geomean=float(np.exp(np.nanmean(np.log(gs)))),
+                             G_damequal_geomean_without_small_base=(float(np.exp(np.nanmean(np.log(gs[big])))) if big.any() else None),
                              dams_small_base=[d for d, b_ in zip(dams, big) if not b_], dams_G_above_1=k, dams=n,
                              sign_test_p=(float(binomtest(k, n, 0.5, alternative='greater').pvalue) if n else None))
         pool['C1_holds_at'] = '%d of %d' % (sum(per[d]['C1_holds'] for d in dams), len(dams))
         pool['note'] = 'pooled combined-draw and permutation tests across dams are taken from the per-dam draws (same draw index across dams)'
         comb = np.array([per[d]['POP']['_comb'] for d in dams]); pool['POP']['combined_damequal_geomean'] = pct(np.exp(np.nanmean(np.log(comb), 0)))
+        bt = np.array([per[d]['POP']['_bt'] for d in dams]); pool['POP']['block_bootstrap_damequal_geomean'] = pct(np.exp(np.nanmean(np.log(bt), 0)))
         jdump(od / ('change_pooled_%s.json' % scen), pool); print('POOLED %s:' % scen, {k: v for k, v in pool.items() if k != 'note'}, flush=True)
     print('wrote', od)
 

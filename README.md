@@ -2,7 +2,7 @@
 
 This archive accompanies the manuscript submitted to *Nature Water*. It packages:
 - **`solver/`**: The GPU-accelerated finite-volume hydrodynamic solver (`damastra`, Python 3.12+, supporting Apple Silicon MLX and Linux NVIDIA CUDA) together with its unit and analytic verification suite (`solver/tests/unit`, `solver/tests/analytic`).
-- **`pipeline/`**: Reference production and validation scripts that configure scenarios, propagate Sobol parameter ensembles (`ensemble_v2.py`), reconstruct open-data historical disasters (Derna and Sardoba; Teton validation outputs are included in `data/validation_open/teton_results.json`), compute exposure/matching/inequality/warning diagnostics (`insight_*.py`), and build summary statistics and LaTeX tables (`build_tables_and_stats.py`).
+- **`pipeline/`**: Reference production and validation scripts that configure scenarios, propagate Sobol parameter ensembles (`ensemble_v2.py`), reconstruct open-data historical disasters (Derna, Teton nested-mesh checks via `teton_nested.py`, and Sardoba; Teton summary outputs are included in `data/validation_open/teton_results.json`), compute exposure/matching/inequality/warning diagnostics (`insight_*.py`, `insight_supporting.py`), and build summary statistics and LaTeX tables (`build_tables_and_stats.py`).
 - **`figures/`**: Plotting scripts for all 6 main figures and 4 supplementary figures plus programmatic audit helpers (`nature_audit.py`).
 - **`data/processed/`**: Locked processed summary outputs (`stats_summary.json`, 6 locked figure JSON caches, and 6 LaTeX tables) for the `N = 1,471` study portfolio.
 - **`data/validation_open/`**: Open-data historical validation benchmarks for Derna (2023), Teton (1976), and Sardoba (2020).

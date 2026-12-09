@@ -11,11 +11,12 @@ Per dam and scenario (F primary, D beside it), on the district grid of insight_c
   as the second source, WorldPop 2015 (the earliest WorldPop R2025A epoch on disk); area share where the source has no people in the village.
 - zones: I1 the core zone (H3+ in >= 50 % of the members); I2 cells H3+ AND reached within 60 min of breach start (not wet before it) in >= 50 %
   of the members. Per-run zones (each member's H3+, and H3+ reached within 60 min) give the hydraulic spread.
-- deprivation (2011): rural villages: first principal component of illiteracy (age 7+), agricultural labourers among workers, SECC rural poverty
-  rate, kuccha walls and no all-weather road (Antyodaya 2019-20); towns (census 2011 urban): illiteracy and low SECC urban consumption per person
-  (-log). Loadings are fixed on all Gujarat units of each sector (never on a zone). Each sector is ranked within the dam's frame (population-
-  weighted fractional rank, most deprived first), then the sectors are combined by those ranks into one fractional rank R (0 = most deprived).
-  Variant without the rurality proxies (agricultural labour, road); rural and urban villages separately.
+- deprivation (2011): unified all-Gujarat three-indicator Census 2011 + SECC 2011-12 index across rural villages and urban towns: illiteracy
+  (age 7+), low SECC consumption per person (-log), and SECC poverty rate. PC1 loadings are fixed on all complete Gujarat units
+  (n = 17,923; never on any zone). Missing SECC values (161 census towns and 32 rural villages statewide) are imputed via sector-specific OLS
+  on Census illiteracy within complete units of the same sector, retaining all units; the complete-case sensitivity (>= 2 indicators,
+  no imputation) is reported in parallel. Population-weighted fractional rank R is computed across all Gujarat settlements jointly
+  (0 = most deprived); rural and urban settlements are also checked separately.
 - I1 / I2: Erreygers-corrected concentration index E = 8 cov_w(y, R) (y in [0, 1]; weights = census 2011 population). E < 0: exposure
   concentrated among the most deprived. Pooled with dam fixed effects (ranks and means within dams): population-weighted (sum_d W_d E_d / sum W_d,
   W_d the frame population) and dam-equal (mean of E_d). RR: exposure share of the most-deprived fifth (R < 0.2) over the least-deprived (R >= 0.8).
@@ -33,20 +34,83 @@ Usage: insight_inequality.py [DAM ...] [--scen F D] [--perm 999] [--draws 1000] 
 import argparse
 from pathlib import Path
 import numpy as np, pandas as pd
-from insight_common import (Runs, Grid, Mover, pct, out_dir, available, jdump, villages, pca_score, RURAL, RURAL_NOPROXY, URBAN, CORE, PLAUS, ENS)
+from insight_common import (Runs, Grid, Mover, pct, out_dir, available, jdump, villages, pca_score, CORE, PLAUS, ENS)
 
 E_MIN = -0.05
+UNI_COLS = ['illiterate', 'low_cons_uni', 'pov_rate_uni']
 
 
 def indices():
-    """State-wide deprivation scores per Gujarat shrid (higher = more deprived) and their loadings."""
-    V = villages().copy(); ru = ~V['urban'].to_numpy(bool); ur = ~ru; L = {}
-    for name, cols, mp in (('full', RURAL, 3), ('noproxy', RURAL_NOPROXY, 2)):
-        sc = np.full(len(V), np.nan); s_r, l_r, v_r = pca_score(V[ru], cols, mp); sc[ru] = s_r; L['rural_' + name] = dict(loadings=l_r, variance_share=v_r)
-        s_u, l_u, v_u = pca_score(V[ur], URBAN, 1); sc[ur] = s_u; L['urban'] = dict(loadings=l_u, variance_share=v_u); V['dep_' + name] = sc
+    """State-wide unified 3-indicator deprivation scores per Gujarat shrid (higher = more deprived) and their loadings."""
+    V = villages().copy()
+    V['cons_pc_uni'] = np.where(V['urban'], V['secc_cons_pc_urban'], V['secc_cons_pc_rural'])
+    V['pov_rate_uni'] = np.where(V['urban'], V['secc_pov_rate_urban'], V['secc_pov_rate_rural'])
+    V['low_cons_uni'] = -np.log(np.where(V['cons_pc_uni'] > 0, V['cons_pc_uni'], np.nan))
+    L = {}
+
+    # Standardize each indicator across all finite Gujarat units; fit PC1 on complete units only
+    Z = pd.DataFrame(index=V.index)
+    for c in UNI_COLS:
+        x = pd.to_numeric(V[c], errors='coerce').to_numpy(float)
+        ok = np.isfinite(x)
+        Z[c] = (x - x[ok].mean()) / x[ok].std()
+    comp = Z.dropna()
+    Xc = comp.to_numpy(float)
+    _, s, vt = np.linalg.svd(Xc - Xc.mean(0), full_matrices=False)
+    pc = vt[0] * np.sign(vt[0].sum())
+    if np.corrcoef(Xc @ pc, comp['illiterate'].to_numpy(float))[0, 1] < 0:
+        pc = -pc
+    var_share = float(s[0] ** 2 / (s ** 2).sum())
+
+    # Primary index: impute missing SECC via sector-specific OLS on z_illiterate (complete units of same sector)
+    Z_sec = Z.copy()
+    imputed_counts = {}
+    for uflag, sec_name in ((False, 'rural'), (True, 'urban')):
+        m_sec = V['urban'].fillna(False).to_numpy(bool) == uflag
+        m_fit = m_sec & Z.notna().all(axis=1).to_numpy(bool)
+        x_fit = Z.loc[m_fit, 'illiterate'].to_numpy(float)
+        X_des = np.column_stack([np.ones(len(x_fit)), x_fit])
+        for c in ('low_cons_uni', 'pov_rate_uni'):
+            y_fit = Z.loc[m_fit, c].to_numpy(float)
+            b = np.linalg.lstsq(X_des, y_fit, rcond=None)[0]
+            m_mis = m_sec & Z[c].isna().to_numpy(bool) & Z['illiterate'].notna().to_numpy(bool)
+            Z_sec.loc[m_mis, c] = b[0] + b[1] * Z.loc[m_mis, 'illiterate'].to_numpy(float)
+            imputed_counts[f'{sec_name}_{c}'] = int(m_mis.sum())
+    V['dep_full'] = np.where(Z_sec.notna().all(axis=1), Z_sec.to_numpy(float) @ pc, np.nan)
+    L['unified'] = dict(
+        cols=UNI_COLS,
+        loadings=dict(zip(UNI_COLS, np.round(pc, 4).tolist())),
+        variance_share=var_share,
+        n_complete=int(len(comp)),
+        n_total=int(np.isfinite(V['dep_full']).sum()),
+        imputation='sector-specific OLS (z_col ~ 1 + z_illiterate) on complete units per sector',
+        imputed_counts=imputed_counts,
+    )
+
+    # Sensitivity: complete-case unified index (>= 2 indicators present, zero imputation)
+    s_np, l_np, v_np = pca_score(V, UNI_COLS, 2)
+    V['dep_noproxy'] = s_np
+    L['unified_complete_case'] = dict(
+        cols=UNI_COLS, min_present=2, loadings=l_np, variance_share=v_np, n_valid=int(np.isfinite(s_np).sum())
+    )
+
     for col, pair in (('dep91', ['illiterate91', 'ag_labour91']), ('dep11two', ['illiterate', 'ag_labour11m'])):  # equal-weight mean of z-scores: the two are nearly
-        Z = V[pair].astype(float); V[col] = ((Z - Z.mean()) / Z.std()).mean(axis=1, skipna=False)                 # uncorrelated (r ~ 0), so a first component is arbitrary
-        L['two_indicator_' + col] = dict(method='mean of state-wide z-scores', corr=float(Z.corr().iloc[0, 1]))
+        Z2 = V[pair].astype(float); V[col] = ((Z2 - Z2.mean()) / Z2.std()).mean(axis=1, skipna=False)               # uncorrelated (r ~ 0), so a first component is arbitrary
+        L['two_indicator_' + col] = dict(method='mean of state-wide z-scores', corr=float(Z2.corr().iloc[0, 1]))
+
+    # State-wide unified population-weighted fractional ranks (0 = most deprived across all Gujarat units)
+    p11_w = pd.to_numeric(V['pc11_pca_tot_p'], errors='coerce').fillna(0.0).to_numpy(float)
+    p91_w = pd.to_numeric(V['pc91_pca_tot_p'], errors='coerce').fillna(0.0).to_numpy(float)
+    def _state_rank(sc_col, w_arr):
+        s_arr = V[sc_col].to_numpy(float)
+        ok = np.isfinite(s_arr) & (w_arr > 0)
+        rk = np.full(len(V), np.nan)
+        if ok.any(): rk[ok] = frank(s_arr[ok], w_arr[ok], None)
+        return rk
+    V['R_state_full'] = _state_rank('dep_full', p11_w)
+    V['R_state_noproxy'] = _state_rank('dep_noproxy', p11_w)
+    V['R_state_dep91'] = _state_rank('dep91', p91_w)
+    V['R_state_dep11two'] = _state_rank('dep11two', p11_w)
     return V.set_index('shrid2'), L
 
 
@@ -93,6 +157,8 @@ class Villages:
         J = V.reindex(G.v['shrid2'])
         self.P11 = J['pc11_pca_tot_p'].to_numpy(float); self.P91 = J['pc91_pca_tot_p'].to_numpy(float); self.urban = J['urban'].fillna(False).to_numpy(bool)
         self.dep = {k: J['dep_' + k].to_numpy(float) for k in ('full', 'noproxy')}; self.dep91 = J['dep91'].to_numpy(float); self.dep11two = J['dep11two'].to_numpy(float)
+        self.R_state = {k: J['R_state_' + k].to_numpy(float) for k in ('full', 'noproxy')}; self.R_state_i4 = {1991: J['R_state_dep91'].to_numpy(float), 2011: J['R_state_dep11two'].to_numpy(float)}
+        self.cx = G.v['cx'].to_numpy(float); self.cy = G.v['cy'].to_numpy(float); self.shrid2 = G.v['shrid2'].to_numpy(str)
         self.district = J['district'].to_numpy(object)
         h = a['hand'][self.inv].astype(float); rv = a['river_km'][self.inv].astype(float); wq = self.pix['ghsl'] + 1e-6
         ok = np.isfinite(h); self.hand = np.bincount(self.vid[ok], weights=(h * wq)[ok], minlength=nv) / np.maximum(np.bincount(self.vid[ok], weights=wq[ok], minlength=nv), 1e-12)
@@ -135,20 +201,37 @@ def analyse(dam, scen, root, K, ND, rng, V, frames=('model', 'district')):
     pick = rng.integers(0, R.R, ND); runZ = {'core': [G.on_grid(R.mask('h3', j), False) & inside for j in range(R.R)],
                                              'core_reached60': [G.on_grid(R.mask('r60', j), False) & inside for j in range(R.R)]}
     for fname in frames:
-        f = fr[fname]; w = VV.P11[f]; sec = VV.urban[f].astype(int); Rk = frank(dep[f], w, sec); o = dict(villages=int(f.sum()), population2011=float(w.sum()), towns=int(sec.sum()))
+        f = fr[fname]; w = VV.P11[f]; sec = VV.urban[f].astype(int); Rk = VV.R_state['full'][f]; Rk_np = VV.R_state['noproxy'][f]
+        o = dict(villages=int(f.sum()), population2011=float(w.sum()), towns=int(sec.sum()))
+        eval_ok = (f.sum() >= 5) and np.isfinite(Rk).all()
         for zname, Z in (('core', core), ('core_reached60', core60)):
             zo = {}
             for src in ('ghsl', 'worldpop'):
-                y = VV.share(Z, src)[f]; s = stat_set(y, Rk, w)
-                s['noproxy'] = stat_set(y, frank(VV.dep['noproxy'][f], w, sec), w)
+                y = VV.share(Z, src)[f]
+                if not eval_ok:
+                    s = dict(W=np.nan, E=np.nan, RR=np.nan, mean_share=float((w * y).sum() / max(w.sum(), 1e-12)) if len(w) else np.nan)
+                    s['noproxy'] = dict(s); s['rural_only'] = None; s['urban_only'] = None
+                    if fname == 'model':
+                        s['per_run'] = pct([]); s['per_run_E'] = pct([]); s['per_run_C'] = pct([])
+                        s['C'] = np.nan; s['combined'] = pct([]); s['share_combined_le_min'] = None; s['_comb'] = np.full(ND, np.nan)
+                    zo[src] = s; continue
+                s = stat_set(y, Rk, w)
+                ok_np = np.isfinite(Rk_np)
+                s['noproxy'] = stat_set(y[ok_np], Rk_np[ok_np], w[ok_np]) if ok_np.sum() >= 5 else dict(W=np.nan, E=np.nan, RR=np.nan, mean_share=np.nan)
                 for nm, m in (('rural_only', sec == 0), ('urban_only', sec == 1)):
-                    s[nm] = stat_set(y[m], frank(dep[f][m], w[m]), w[m]) if m.sum() >= 5 else None
+                    s[nm] = stat_set(y[m], Rk[m], w[m]) if m.sum() >= 5 else None
                 if fname == 'model':
                     pr = [wagstaff(VV.share(z, src)[f], Rk, w) for z in runZ[zname]]; s['per_run'] = pct(pr)
+                    for key_, fn_ in (('per_run_E', erreygers), ('per_run_C', None)):          # lock A23: E and the plain index C = W (1 - mu) per run
+                        s[key_] = pct([(fn_(VV.share(z, src)[f], Rk, w) if fn_ else wagstaff(VV.share(z, src)[f], Rk, w) * (1 - (w * VV.share(z, src)[f]).sum() / w.sum())) for z in runZ[zname]])
+                    if R.official:                                                             # lock A22: official map alone
+                        yo = VV.share(G.on_grid(R.official['h3' if zname == 'core' else 'r60'] & R.real, False) & inside, src)[f]; o_ = stat_set(yo, Rk, w)
+                        s['official'] = dict(o_, C=o_['W'] * (1 - o_['mean_share']))
+                    s['C'] = s['W'] * (1 - s['mean_share'])
                     comb = []
                     for d in range(ND):
                         wm = w * mults[d][VV.block[f]]; yy = VV.share(runZ[zname][pick[d]], src)[f]
-                        comb.append(wagstaff(yy, frank(dep[f], wm, sec), wm) if wm.sum() > 0 else np.nan)
+                        comb.append(wagstaff(yy, Rk, wm) if wm.sum() > 0 else np.nan)
                     comb = np.asarray(comb); s['combined'] = pct(comb); s['share_combined_le_min'] = float(np.nanmean(comb <= E_MIN)) if np.isfinite(comb).any() else None; s['_comb'] = comb
                 zo[src] = s
             o[zname] = zo
@@ -165,12 +248,14 @@ def analyse(dam, scen, root, K, ND, rng, V, frames=('model', 'district')):
         if f.sum() < 5:
             for key in nulls: nulls[key].append(np.nan)
             continue
-        w = VV.P11[f]; Rk = frank(dep[f], w, VV.urban[f].astype(int))
+        w = VV.P11[f]; Rk = VV.R_state['full'][f]
         for (zn, src) in nulls: nulls[(zn, src)].append(wagstaff(VV.share(Ms[0] if zn == 'core' else Ms[1], src)[f], Rk, w))
     for (zn, src), nl in nulls.items():
         nl = np.asarray(nl, float); s = out['model'][zn][src]; ok = np.isfinite(nl); e = s['W']   # same statistic as the null (lock A13)
-        s['perm'] = dict(n=int(ok.sum()), failed_placements=fails, p_one_sided=(float((1 + (nl[ok] <= e).sum()) / (1 + ok.sum())) if np.isfinite(e) and ok.any() else None), null=pct(nl))
-        s['_null'] = nl
+        s['perm'] = dict(n=int(ok.sum()), failed_placements=fails, p_one_sided=(float((1 + (nl[ok] <= e).sum()) / (1 + ok.sum())) if (np.isfinite(e) and ok.any()) else None), null=pct(nl))
+        s['_null'] = nl if len(nl) == K else np.full(K, np.nan)
+        if len(nl) < K:
+            tmp_nl = np.full(K, np.nan); tmp_nl[:len(nl)] = nl; s['_null'] = tmp_nl
     for zn, lab in (('core', 'I1'), ('core_reached60', 'I2')):
         ok_ = []
         for src in ('ghsl', 'worldpop'):
@@ -181,12 +266,13 @@ def analyse(dam, scen, root, K, ND, rng, V, frames=('model', 'district')):
     for yr, sc, P_, src in ((1991, VV.dep91, VV.P91, 'ghsl1990'), (2011, VV.dep11two, VV.P11, 'ghsl')):
         m = f & np.isfinite(sc) & (np.nan_to_num(P_) > 0)
         if m.sum() < 5: i4[yr] = None; continue
-        w = P_[m]; y = VV.share(core, src)[m]; i4[yr] = dict(villages=int(m.sum()), **stat_set(y, frank(sc[m], w), w))
+        w = P_[m]; y = VV.share(core, src)[m]; i4[yr] = dict(villages=int(m.sum()), **stat_set(y, VV.R_state_i4[yr][m], w))
     out['I4'] = i4
-    # ---- I3 inputs (regression pooled over dams in main)
-    f = fr['model']; Rk = frank(dep[f], VV.P11[f], VV.urban[f].astype(int))
-    reg = pd.DataFrame(dict(dam=dam, y=VV.share(core, 'ghsl')[f], y_wp=VV.share(core, 'worldpop')[f], deprivation=1 - Rk, hand=VV.hand[f], river_km=VV.river[f],
-                            town=VV.urban[f].astype(float), w=VV.P11[f], block=['%s_%d' % (dam, b) for b in VV.block[f]]))
+    # ---- I3 inputs (regression pooled over dams in main; global 5 km Mollweide block IDs)
+    f = fr['model']; Rk = VV.R_state['full'][f]
+    g_blk = ['%d_%d' % (int(np.floor(x / 5000.0)), int(np.floor(y / 5000.0))) for x, y in zip(VV.cx[f], VV.cy[f])]
+    reg = pd.DataFrame(dict(dam=dam, shrid2=VV.shrid2[f], y=VV.share(core, 'ghsl')[f], y_wp=VV.share(core, 'worldpop')[f], deprivation=1 - Rk, hand=VV.hand[f], river_km=VV.river[f],
+                            town=VV.urban[f].astype(float), w=VV.P11[f], block=g_blk))
     res['inequality'] = out
     return res, dict(out=out, reg=reg, W=float(VV.P11[fr['model']].sum()))
 
@@ -201,13 +287,24 @@ def regression(df):
     d = df.dropna(subset=['y', 'deprivation', 'hand', 'river_km']); d = d[d['w'] > 0]
     if len(d) < 10: return dict(note='fewer than 10 villages with all covariates', n=int(len(d)))
     out = {}
-    for yv in ('y', 'y_wp'):
-        X = d[['deprivation', 'hand', 'river_km', 'town']].copy()
+    def _fit(cols, yv):
+        X = d[cols].copy()
         if d['dam'].nunique() > 1: X = X.join(pd.get_dummies(d['dam'], prefix='dam', drop_first=True, dtype=float))
         X = sm.add_constant(X, has_constant='add'); groups = pd.factorize(d['block'])[0]
         m = sm.WLS(d[yv].astype(float), X.astype(float), weights=d['w'].astype(float)).fit(cov_type='cluster', cov_kwds={'groups': groups})
-        out['ghsl' if yv == 'y' else 'worldpop'] = dict(coef=dict(m.params.round(5)), se=dict(m.bse.round(5)), p=dict(m.pvalues.round(4)), n=int(m.nobs),
-                                                         deprivation_coef_positive=bool(m.params['deprivation'] > 0))
+        return dict(coef=dict(m.params.round(5)), se=dict(m.bse.round(5)), p=dict(m.pvalues.round(4)), n=int(m.nobs),
+                    n_clusters=int(groups.max() + 1), deprivation_coef_positive=bool(m.params['deprivation'] > 0))
+    n_uniq = int(d['shrid2'].nunique()) if 'shrid2' in d.columns else int(len(d))
+    for yv in ('y', 'y_wp'):
+        m1 = _fit(['deprivation'], yv)
+        m2 = _fit(['deprivation', 'town'], yv)
+        m3 = _fit(['deprivation', 'hand', 'river_km', 'town'], yv)
+        res_src = dict(m3)
+        res_src['n_unique_villages'] = n_uniq
+        res_src['m1_uncond'] = m1
+        res_src['m2_town'] = m2
+        res_src['m3_full'] = m3
+        out['ghsl' if yv == 'y' else 'worldpop'] = res_src
     return out
 
 
@@ -240,13 +337,28 @@ def main():
         for zn, lab in (('core', 'I1'), ('core_reached60', 'I2')):
             for src in ('ghsl', 'worldpop'):
                 Es = np.array([per[d]['out']['model'][zn][src]['W'] for d in dams], float)   # pooled on the decision statistic (lock A13)
-                C = np.array([per[d]['out']['model'][zn][src]['_comb'] for d in dams])
-                Nn = min(len(per[d]['out']['model'][zn][src]['_null']) for d in dams); Nl = np.array([per[d]['out']['model'][zn][src]['_null'][:Nn] for d in dams])
-                ok = np.isfinite(Es); pw = float(np.nansum(Wd[ok] * Es[ok]) / Wd[ok].sum()) if ok.any() else np.nan
-                cpw = np.nansum(Wd[:, None] * C, 0) / Wd.sum(); npw = np.nansum(Wd[:, None] * Nl, 0) / Wd.sum()
-                pool['%s_%s' % (lab, src)] = dict(E_popweighted=pw, E_damequal=float(np.nanmean(Es)), combined_popweighted=pct(cpw),
-                                                   share_combined_le_min=float(np.mean(cpw <= E_MIN)), perm_p=float((1 + (npw <= pw).sum()) / (1 + Nn)) if Nn else None,
-                                                   dams_E_negative=int((Es < 0).sum()), dams=int(ok.sum()))
+                ms = np.array([per[d]['out']['model'][zn][src]['mean_share'] for d in dams], float)
+                W_exp = Wd * np.nan_to_num(ms, nan=0.0)
+                C = np.array([per[d]['out']['model'][zn][src]['_comb'] for d in dams], float)
+                Nn = min(len(per[d]['out']['model'][zn][src]['_null']) for d in dams); Nl = np.array([per[d]['out']['model'][zn][src]['_null'][:Nn] for d in dams], float)
+                ok = np.isfinite(Es)
+                pw = float(np.nansum(Wd[ok] * Es[ok]) / Wd[ok].sum()) if ok.any() else np.nan
+                pw_exp = float(np.nansum(W_exp[ok] * Es[ok]) / W_exp[ok].sum()) if (ok.any() and W_exp[ok].sum() > 0) else np.nan
+                de = float(np.nanmean(Es)) if ok.any() else np.nan
+                c_den = np.sum(Wd[:, None] * np.isfinite(C), 0); cpw = np.where(c_den > 0, np.nansum(Wd[:, None] * C, 0) / np.where(c_den > 0, c_den, 1.0), np.nan)
+                n_den = np.sum(Wd[:, None] * np.isfinite(Nl), 0); npw = np.where(n_den > 0, np.nansum(Wd[:, None] * Nl, 0) / np.where(n_den > 0, n_den, 1.0), np.nan)
+                ce_den = np.sum(W_exp[:, None] * np.isfinite(C), 0); cpw_exp = np.where(ce_den > 0, np.nansum(W_exp[:, None] * C, 0) / np.where(ce_den > 0, ce_den, 1.0), np.nan)
+                ne_den = np.sum(W_exp[:, None] * np.isfinite(Nl), 0); npw_exp = np.where(ne_den > 0, np.nansum(W_exp[:, None] * Nl, 0) / np.where(ne_den > 0, ne_den, 1.0), np.nan)
+                cpw_de = np.nanmean(C, 0); npw_de = np.nanmean(Nl, 0)
+                ok_npw = np.isfinite(npw); ok_exp = np.isfinite(npw_exp); ok_de = np.isfinite(npw_de)
+                pool['%s_%s' % (lab, src)] = dict(
+                    E_popweighted=pw, E_exposed_weighted=pw_exp, E_damequal=de,
+                    combined_popweighted=pct(cpw), combined_exposed_weighted=pct(cpw_exp), combined_damequal=pct(cpw_de),
+                    share_combined_le_min=float(np.nanmean(cpw <= E_MIN)),
+                    perm_p=(float((1 + (npw[ok_npw] <= pw).sum()) / (1 + ok_npw.sum())) if (ok_npw.any() and np.isfinite(pw)) else None),
+                    perm_p_exposed=(float((1 + (npw_exp[ok_exp] <= pw_exp).sum()) / (1 + ok_exp.sum())) if (ok_exp.any() and np.isfinite(pw_exp)) else None),
+                    perm_p_damequal=(float((1 + (npw_de[ok_de] <= de).sum()) / (1 + ok_de.sum())) if (ok_de.any() and np.isfinite(de)) else None),
+                    dams_E_negative=int((Es[ok] < 0).sum()), dams=int(ok.sum()))
         pool['I1_holds_at'] = '%d of %d' % (sum(per[d]['out']['I1_holds'] for d in dams), len(dams)); pool['I2_holds_at'] = '%d of %d' % (sum(per[d]['out']['I2_holds'] for d in dams), len(dams))
         pool['I3'] = regression(pd.concat([per[d]['reg'] for d in dams], ignore_index=True))
         jdump(od / ('inequality_pooled_%s.json' % scen), pool)
