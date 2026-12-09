@@ -31,10 +31,10 @@ from rasterio.warp import reproject
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "solver" / "src"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
+sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
+sys.path.insert(0, "/Users/mirlab/research/antigravity_research/.agents/skills/nature-figures/scripts")
+sys.path.insert(0, "/Users/mirlab/research/antigravity_research/figures")
 import insight_common as ic
 import nature_audit
 import _qgis_basemap as qb
@@ -67,14 +67,14 @@ COL_ROAD = "#8b8680"
 HALO = [pe.withStroke(linewidth=1.5, foreground="white", alpha=0.95)]
 HALO_THIN = [pe.withStroke(linewidth=1.1, foreground="white", alpha=0.92)]
 
-OUT_DIR = Path(__file__).resolve().parent
-CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
+OUT_DIR = Path("/Users/mirlab/research/antigravity_research/figures")
+CACHE_DIR = OUT_DIR / "_cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
-ART_DIR = Path(__file__).resolve().parent / "_render_check"
+ART_DIR = Path("/Users/mirlab/.gemini/antigravity/brain/05a19a26-7f2a-433e-b563-c30de9a8ea03")
 EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 INS = EV2 / "_insight"
 DATA = Path.home() / "DamAstra_data"
-STATS = json.loads((Path(__file__).resolve().parent.parent / "data" / "processed" / "stats_summary.json").read_text())
+STATS = json.loads(Path("/Users/mirlab/research/antigravity_research/manuscript/generated/stats_summary.json").read_text())
 
 DAMS_ALL = [
     "bela", "chimanabai", "dholi", "dijio", "goma", "ingorala", "kantala",
@@ -199,7 +199,7 @@ def draw_panel_a_stacked_bars(ax, data, order):
     ax.barh(ys, w3, left=v60, height=0.72, color=c_multi, edgecolor="white", lw=0.35, zorder=3)
     ax.axvline(50.0, color="#64748b", lw=0.70, ls=":", zorder=4)
 
-    thdr = ax.text(102.5, ys[0] + 0.65, "≤1 h", fontsize=4.9, fontweight="bold",
+    thdr = ax.text(102.5, ys[0] + 0.65, "≤60 min", fontsize=4.9, fontweight="bold",
                    color="#9a3412", ha="left", va="bottom", clip_on=False)
     thdr._labels_line = "any"
     for d, y, s60 in zip(rows_sorted, ys, v60):
@@ -211,7 +211,7 @@ def draw_panel_a_stacked_bars(ax, data, order):
             ha="left", va="center", clip_on=False,
         )
         t60._labels_line = "any"
-    tnote = ax.text(98.5, ys[-1], "†Base-flow masked", fontsize=4.4, color="#64748b", ha="right", va="center", zorder=6)
+    tnote = ax.text(98.5, ys[-1], "†Baseflow masked", fontsize=4.4, color="#64748b", ha="right", va="center", zorder=6)
     tnote._labels_line = "any"
 
     ax.set_yticks(ys)
@@ -223,7 +223,7 @@ def draw_panel_a_stacked_bars(ax, data, order):
     ax.set_xlim(0.0, 100.0)
     ax.set_ylim(-0.6, len(rows_sorted) - 0.35)
     ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xlabel("Exposed population reached (%)", labelpad=2.0)
+    ax.set_xlabel("Population reached after breach (%)", labelpad=2.0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(axis="x", color="#e5e7eb", lw=0.40, zorder=0)
@@ -392,7 +392,7 @@ def draw_panel_c_phase(ax, phase, order):
     ax.axvline(12.0, color=COL_FINDING, lw=0.85, ls="--", zorder=1.5)
     t_cliff = ax.text(11.0, 66.5, "Sub-hour cliff\n(< 12 km)", fontsize=5.0, fontweight="bold",
                       color="#9a3412", ha="right", va="top", zorder=7)
-    t_multi = ax.text(13.2, 66.5, "Multi-hour\n(> 12 km, all < 10%)", fontsize=4.9,
+    t_multi = ax.text(13.2, 66.5, "Multi-hour\n(> 12 km, < 10%)", fontsize=4.9,
                       color="#475569", ha="left", va="top", zorder=7)
     t_cliff._labels_line = "any"; t_multi._labels_line = "any"
 
@@ -456,7 +456,7 @@ def draw_panel_d_real_disasters(ax, data):
 
     ax.fill_between(t_h, data["derna_p10"], data["derna_p90"], color=COL_FINDING, alpha=0.14, edgecolor="none", zorder=2)
     ax.fill_between(t_h, data["derna_p25"], data["derna_p75"], color=COL_FINDING, alpha=0.28, edgecolor="none", zorder=2.3)
-    ax.plot(t_h, data["derna_med"], color=COL_FINDING, lw=1.60, ls="-", label="Derna 2023 (canyon)", zorder=5)
+    ax.plot(t_h, data["derna_med"], color=COL_FINDING, lw=1.60, ls="-", label="Derna (canyon)", zorder=5)
 
     ax.fill_between(t_h, data["guj_pool_log_p10"], data["guj_pool_log_p90"], color=COL_NAVY, alpha=0.12, edgecolor="none", zorder=2)
     ax.fill_between(t_h, data["guj_pool_log_p25"], data["guj_pool_log_p75"], color=COL_NAVY, alpha=0.24, edgecolor="none", zorder=2.3)
@@ -467,10 +467,10 @@ def draw_panel_d_real_disasters(ax, data):
         smat = np.array(list(sard.values()), float)
         ax.fill_between(t_h, np.min(smat, axis=0), np.max(smat, axis=0), color=COL_BLUE, alpha=0.18, edgecolor="none", zorder=2)
     s_main = sard.get("sardoba_measured", next(iter(sard.values())))
-    ax.plot(t_h, s_main, color=COL_BLUE, lw=1.55, ls="-.", label="Sardoba 2020 (steppe)", zorder=4)
+    ax.plot(t_h, s_main, color=COL_BLUE, lw=1.55, ls="-.", label="Sardoba (steppe)", zorder=4)
 
-    t30 = ax.text(0.46, 102.5, "30 min", fontsize=4.9, color=COL_NAVY, ha="right", va="bottom", clip_on=False, zorder=7)
-    t60 = ax.text(1.06, 102.5, "1 h", fontsize=4.9, fontweight="bold", color=COL_FINDING, ha="left", va="bottom", clip_on=False, zorder=7)
+    t30 = ax.text(0.46, 102.5, "30 min (no warning)", fontsize=4.7, color=COL_NAVY, ha="right", va="bottom", clip_on=False, zorder=7)
+    t60 = ax.text(1.06, 102.5, "1 h (minimal)", fontsize=4.7, fontweight="bold", color=COL_FINDING, ha="left", va="bottom", clip_on=False, zorder=7)
     t30._labels_line = "any"; t60._labels_line = "any"
 
     ax.set_xscale("log")
@@ -481,7 +481,7 @@ def draw_panel_d_real_disasters(ax, data):
     ax.xaxis.set_minor_locator(mticker.NullLocator())
     ax.set_ylim(0.0, 100.5)
     ax.set_yticks([0, 25, 50, 75, 100])
-    ax.set_xlabel("Time after breach", labelpad=2.0)
+    ax.set_xlabel("Time after breach initiation", labelpad=2.0)
     ax.set_ylabel("Population reached (%)", labelpad=2.2)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
