@@ -391,7 +391,7 @@ def draw_panel_c_phase(ax, phase, order):
     """Panel c: Clean arrow-free <12 km warning-cliff phase scatter (median distance vs <= 60 min share)."""
     ax.axvspan(0.92, 12.0, color="#fff7ed", zorder=0)
     ax.axvline(12.0, color=COL_FINDING, lw=0.85, ls="--", zorder=1.5)
-    t_cliff = ax.text(11.0, 66.5, "Sub-hour cliff\n(< 12 km)", fontsize=5.0, fontweight="bold",
+    t_cliff = ax.text(11.0, 66.5, "Near-dam zone\n(< 12 km)", fontsize=5.0, fontweight="bold",
                       color="#9a3412", ha="right", va="top", zorder=7)
     t_multi = ax.text(13.2, 66.5, "Multi-hour\n(> 12 km, < 10%)", fontsize=4.9,
                       color="#475569", ha="left", va="top", zorder=7)
