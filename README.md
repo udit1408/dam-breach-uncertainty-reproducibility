@@ -1,4 +1,4 @@
-# Code and Processed Data for *Single-scenario dam-breach maps miss historically settled communities inside sub-hour arrival zones*
+# Code and Processed Data for *River proximity outweighs post-dam growth and deprivation in dam-breach exposure*
 
 This archive accompanies the manuscript submitted to *Nature Water*. It packages:
 - **`solver/`**: The GPU-accelerated finite-volume hydrodynamic solver (`damastra`, Python 3.12+, supporting Apple Silicon MLX and Linux NVIDIA CUDA) together with its unit and analytic verification suite (`solver/tests/unit`, `solver/tests/analytic`).
