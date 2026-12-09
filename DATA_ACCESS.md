@@ -16,7 +16,7 @@ All terrain, land-cover, population, socio-economic, and disaster-validation dat
 | :--- | :--- | :--- | :--- |
 | **FABDEM V1-2** | 30 m bare-earth DEM | `https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn` | CC BY-NC-SA 4.0 (external non-commercial academic validation input; not bundled with `damastra`) |
 | **Copernicus DEM GLO-30** | 30 m DSM | `https://doi.org/10.5270/ESA-c5d3d65` | Parent DSM of FABDEM and fallback terrain |
-| **ESA WorldCover 2021** | v200 (10 m) | `https://doi.org/10.5281/zenodo.7254221` | Uncalibrated Manning roughness (Derna/Teton/Sardoba) & permanent water mask (class 80) |
+| **ESA WorldCover 2021** | v200 (10 m) | `https://doi.org/10.5281/zenodo.7254221` | Uncalibrated Manning roughness (Derna/Sardoba; uniform $n = 0.030$ baseline at 1976 Teton) & permanent water mask (class 80) |
 | **GHSL R2023A (`GHS-POP`)** | 100 m (1975–2025) | `https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE` | Copernicus GHSL (`https://human-settlement.emergency.copernicus.eu`) |
 | **GHSL R2023A (`GHS-BUILT-S`)** | 100 m (1975, 2025) | `https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA` | Copernicus GHSL built-up surface |
 | **WorldPop Global2 R2025A** | Constrained 100 m (2015, 2025) | `https://hub.worldpop.org` | Cross-check population grids |

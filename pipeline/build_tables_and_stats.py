@@ -15,21 +15,20 @@ import numpy as np
 from pyproj import Transformer
 from scipy.stats import spearmanr
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO_ROOT / "pipeline"))
-sys.path.insert(0, str(REPO_ROOT / "solver" / "src"))
+sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/cases")
+sys.path.insert(0, "/Users/mirlab/DamAstra_wt_open/src")
 import insight_common as ic
 from case import RUNS as CASE_RUNS
 
-BASE_DIR = REPO_ROOT
-CACHE_DIR = REPO_ROOT / "data" / "processed"
-GEN_DIR = REPO_ROOT / "data" / "processed" / "tables"
+BASE_DIR = Path("/Users/mirlab/research/antigravity_research")
+CACHE_DIR = BASE_DIR / "figures" / "_cache"
+GEN_DIR = BASE_DIR / "manuscript" / "generated"
 GEN_DIR.mkdir(parents=True, exist_ok=True)
 
-EV2 = Path(os.environ.get("DAMASTRA_RUNS", str(Path.home() / "DamAstra_runs"))) / "ensemble_v2"
+EV2 = Path.home() / "DamAstra_runs" / "ensemble_v2"
 INS = EV2 / "_insight"
-GS = Path(os.environ.get("DAMASTRA_DATA", str(Path.home() / "DamAstra_data"))) / "global_south"
-TETON_JSON = REPO_ROOT / "data" / "validation_open" / "teton_results.json"
+GS = Path.home() / "DamAstra_data" / "global_south"
+TETON_JSON = Path("/Users/mirlab/DamAstra_wt_open/docs/teton_results.json")
 
 DAMS_ALL = [
     "bela", "chimanabai", "dholi", "dijio", "goma", "ingorala", "kantala",
@@ -471,6 +470,7 @@ def main():
 Dimension & Metric & Fair-weather breach & Design-flood breach \\
 \midrule
 Hazard uncertainty & Peak discharge ratio to official, med. (IQR) & {pf['qp_ratio_pcts'][2]:.2f} ({pf['qp_ratio_pcts'][1]:.2f}--{pf['qp_ratio_pcts'][3]:.2f}) & {pd['qp_ratio_pcts'][2]:.2f} ({pd['qp_ratio_pcts'][1]:.2f}--{pd['qp_ratio_pcts'][3]:.2f}) \\
+ & Individual H3+ area / exposed ratio, med. & {pf['area_ratio_pcts'][2]:.3f} / {pf['pop_ratio_pcts'][2]:.3f} & {pd['area_ratio_pcts'][2]:.3f} / {pd['pop_ratio_pcts'][2]:.3f} \\
  & Plausible / official exposed ratio, med. & {pf['plaus_pop_ratio_med']:.2f} & {pd['plaus_pop_ratio_med']:.2f} \\
 \addlinespace
 Missed exposure & Official zone, GHSL (people) & {pf['ghsl_off_tot']:,.0f} & {pd['ghsl_off_tot']:,.0f} \\
@@ -486,10 +486,10 @@ Settlement growth & Matched growth ratio $G$ (pop.-wtd.) & {pf['growth']['G_pop_
  & Built-up growth ratio $G$ (area-wtd.) & {pf['growth']['G_blt_pw']:.3f} & {pd['growth']['G_blt_pw']:.3f} \\
  & Dams with $G > 1$ / sustained boom & {pf['growth']['dams_G_above_1']} of 15 / {'none' if str(pf['growth']['C1_holds_at']).startswith('0 ') else pf['growth']['C1_holds_at']} & {pd['growth']['dams_G_above_1']} of 15 / {'none' if str(pd['growth']['C1_holds_at']).startswith('0 ') else pd['growth']['C1_holds_at']} \\
 \addlinespace
-Social inequality & Core Wagstaff $W$, frame-wtd. (GHSL) & {pf['inequality']['W_core_ghsl']:+.3f} ($P = {pf['inequality']['W_core_ghsl_perm_p']:.3f}$) & {pd['inequality']['W_core_ghsl']:+.3f} ($P = {pd['inequality']['W_core_ghsl_perm_p']:.3f}$) \\
-(GHSL) & Core Wagstaff $W$, exposed-wtd. / dam-eq. & {pf['inequality']['W_core_exp_wtd']:+.3f} / {pf['inequality']['W_core_damequal']:+.3f} & {pd['inequality']['W_core_exp_wtd']:+.3f} / {pd['inequality']['W_core_damequal']:+.3f} \\
- & Arrival $\le 60$ min Wagstaff $W$ (frame-wtd.) & {pf['inequality']['W_r60_ghsl']:+.3f} ($P = {pf['inequality']['W_r60_ghsl_perm_p']:.3f}$) & {pd['inequality']['W_r60_ghsl']:+.3f} ($P = {pd['inequality']['W_r60_ghsl_perm_p']:.3f}$) \\
- & WLS river distance coef. (pp per +5 km) & {500*pf['inequality']['I3_ghsl_river_coef']:+.2f} ($P = {_fmt_p(pf['inequality']['I3_ghsl_river_p'])}$) & {500*pd['inequality']['I3_ghsl_river_coef']:+.2f} ($P = {_fmt_p(pd['inequality']['I3_ghsl_river_p'])}$) \\
+Social inequality & Core Wagstaff $W$, frame-wtd. (GHSL) & ${pf['inequality']['W_core_ghsl']:+.3f}$ ($P = {pf['inequality']['W_core_ghsl_perm_p']:.3f}$) & ${pd['inequality']['W_core_ghsl']:+.3f}$ ($P = {pd['inequality']['W_core_ghsl_perm_p']:.3f}$) \\
+(GHSL) & Core Wagstaff $W$, exposed-wtd. / dam-eq. & ${pf['inequality']['W_core_exp_wtd']:+.3f}$ / ${pf['inequality']['W_core_damequal']:+.3f}$ & ${pd['inequality']['W_core_exp_wtd']:+.3f}$ / ${pd['inequality']['W_core_damequal']:+.3f}$ \\
+ & Arrival $\le 60$ min Wagstaff $W$ (frame-wtd.) & ${pf['inequality']['W_r60_ghsl']:+.3f}$ ($P = {pf['inequality']['W_r60_ghsl_perm_p']:.3f}$) & ${pd['inequality']['W_r60_ghsl']:+.3f}$ ($P = {pd['inequality']['W_r60_ghsl_perm_p']:.3f}$) \\
+ & WLS river distance coef. (pp per +5 km) & ${500*pf['inequality']['I3_ghsl_river_coef']:+.2f}$ ($P = {_fmt_p(pf['inequality']['I3_ghsl_river_p'])}$) & ${500*pd['inequality']['I3_ghsl_river_coef']:+.2f}$ ($P = {_fmt_p(pd['inequality']['I3_ghsl_river_p'])}$) \\
 \addlinespace
 Warning ceiling & Reached $\le 60$ min [10th--90th] (uncond.) & {pf['warning']['s60_pw_med_pct']:.1f}\% [{pf['warning']['s60_pw_p10_pct']:.1f}--{pf['warning']['s60_pw_p90_pct']:.1f}] & {pd['warning']['s60_pw_med_pct']:.1f}\% [{pd['warning']['s60_pw_p10_pct']:.1f}--{pd['warning']['s60_pw_p90_pct']:.1f}] \\
 (GHSL) & Reached $\le 60$ min (unwetted at breach) & {pf['warning']['s60_unwet_pw_med_pct']:.1f}\% [{pf['warning']['s60_unwet_pw_p10_pct']:.1f}--{pf['warning']['s60_unwet_pw_p90_pct']:.1f}] & {pd['warning']['s60_unwet_pw_med_pct']:.1f}\% [{pd['warning']['s60_unwet_pw_p10_pct']:.1f}--{pd['warning']['s60_unwet_pw_p90_pct']:.1f}] \\
