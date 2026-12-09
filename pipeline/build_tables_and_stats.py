@@ -483,7 +483,7 @@ Missed exposure & Official zone, GHSL (people) & {pf['ghsl_off_tot']:,.0f} & {pd
 \addlinespace
 Settlement growth & Matched growth ratio $G$ (pop.-wtd.) & {pf['growth']['G_pop_pw']:.3f} & {pd['growth']['G_pop_pw']:.3f} \\
 (1975--2025, GHSL) & Dam-equal geometric mean $G$ [10th--90th boot.] & {pf['growth']['G_pop_geomean']:.3f} [{pf['growth']['block_p10']:.2f}--{pf['growth']['block_p90']:.2f}] & {pd['growth']['G_pop_geomean']:.3f} [{pd['growth']['block_p10']:.2f}--{pd['growth']['block_p90']:.2f}] \\
- & Built-up growth ratio $G$ (pop.-wtd.) & {pf['growth']['G_blt_pw']:.3f} & {pd['growth']['G_blt_pw']:.3f} \\
+ & Built-up growth ratio $G$ (area-wtd.) & {pf['growth']['G_blt_pw']:.3f} & {pd['growth']['G_blt_pw']:.3f} \\
  & Dams with $G > 1$ / sustained boom & {pf['growth']['dams_G_above_1']} of 15 / {'none' if str(pf['growth']['C1_holds_at']).startswith('0 ') else pf['growth']['C1_holds_at']} & {pd['growth']['dams_G_above_1']} of 15 / {'none' if str(pd['growth']['C1_holds_at']).startswith('0 ') else pd['growth']['C1_holds_at']} \\
 \addlinespace
 Social inequality & Core Wagstaff $W$, frame-wtd. (GHSL) & {pf['inequality']['W_core_ghsl']:+.3f} ($P = {pf['inequality']['W_core_ghsl_perm_p']:.3f}$) & {pd['inequality']['W_core_ghsl']:+.3f} ($P = {pd['inequality']['W_core_ghsl_perm_p']:.3f}$) \\
