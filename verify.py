@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Verify locked N=1,471 portfolio statistics, open-data validations, caches, and LaTeX tables."""
+"""Verify locked N=1,471 portfolio statistics, open-data validations, caches, tables, and repo AST imports."""
+import ast
+import importlib.util
 import json
 import statistics
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -105,9 +108,42 @@ def check_tables() -> None:
     print(f"[OK] All {len(expected)} LaTeX tables verified.")
 
 
+def check_ast_imports() -> None:
+    stdlib = getattr(sys, "stdlib_module_names", set()) | {"__future__"}
+    third_party = {
+        "mlx", "cupy", "torch", "jax", "numba", "qgis", "PyQt5", "PyQt6",
+        "yaml", "rasterio", "geopandas", "shapely", "pyproj", "osmium",
+        "scipy", "numpy", "pandas", "matplotlib", "seaborn", "PIL", "cv2", "fiona",
+        "statsmodels", "sklearn", "netCDF4", "h5py", "pyarrow", "hypothesis", "tqdm", "psutil", "pytest",
+    }
+    local_tops = set()
+    py_files = [p for p in ROOT.rglob("*.py") if ".git" not in p.parts and "__pycache__" not in p.parts]
+    for p in py_files:
+        local_tops.add(p.stem)
+        if p.name == "__init__.py":
+            local_tops.add(p.parent.name)
+    missing = []
+    for p in py_files:
+        tree = ast.parse(p.read_text(errors="ignore"), filename=str(p))
+        for node in ast.walk(tree):
+            mods = []
+            if isinstance(node, ast.Import):
+                mods = [a.name.split(".")[0] for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and (not node.level or node.level == 0) and node.module:
+                mods = [node.module.split(".")[0]]
+            for head in mods:
+                if head in stdlib or head in local_tops or head in third_party:
+                    continue
+                if importlib.util.find_spec(head) is None:
+                    missing.append(f"{p.relative_to(ROOT)}:{node.lineno}->{head}")
+    assert not missing, f"Unresolved local/project imports: {missing[:10]}"
+    print(f"[OK] AST import completeness verified across {len(py_files)} Python files (0 missing).")
+
+
 if __name__ == "__main__":
+    check_ast_imports()
     check_stats_summary()
     check_figure_caches()
     check_open_validations()
     check_tables()
-    print("VERIFICATION_PASS: all locked portfolio stats, caches, open validations, and tables verified.")
+    print("VERIFICATION_PASS: all repo imports, locked portfolio stats, caches, open validations, and tables verified.")

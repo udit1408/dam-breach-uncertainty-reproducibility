@@ -2,7 +2,7 @@
 
 This archive accompanies the manuscript submitted to *Nature Water*. It packages:
 - **`solver/`**: The GPU-accelerated finite-volume hydrodynamic solver (`damastra`, Python 3.12+, supporting Apple Silicon MLX and Linux NVIDIA CUDA) together with its unit and analytic verification suite (`solver/tests/unit`, `solver/tests/analytic`).
-- **`pipeline/`**: Reference production and validation scripts that configure scenarios, propagate Sobol parameter ensembles (`ensemble_v2.py`), reconstruct open-data historical disasters (Derna, Teton nested-mesh checks via `teton_nested.py`, and Sardoba; Teton summary outputs are included in `data/validation_open/teton_results.json`), compute exposure/matching/inequality/warning diagnostics (`insight_*.py`, `insight_supporting.py`), and build summary statistics and LaTeX tables (`build_tables_and_stats.py`).
+- **`pipeline/`**: Reference production, solver-runner, and validation scripts (`run_case.py`, `ensemble.py`, `ensemble_v2.py`, `plan_freeze.py`, `own_mesh.py`, `edge_check.py`, `sanity.py`, `gs_*.py`, and `teton_*.py`) that configure scenarios, propagate Sobol parameter ensembles, reconstruct open-data historical disasters (Derna, Teton, and Sardoba), compute exposure/matching/inequality/warning diagnostics (`insight_*.py`), and build summary statistics and LaTeX tables (`build_tables_and_stats.py`).
 - **`figures/`**: Plotting scripts for all 6 main figures and 4 supplementary figures plus programmatic audit helpers (`nature_audit.py`).
 - **`data/processed/`**: Locked processed summary outputs (`stats_summary.json`, 6 locked figure JSON caches, and 6 LaTeX tables) for the `N = 1,471` study portfolio.
 - **`data/validation_open/`**: Open-data historical validation benchmarks for Derna (2023), Teton (1976), and Sardoba (2020).
@@ -52,7 +52,7 @@ PYTHONPATH=pipeline pytest solver/tests/unit
   *(Note: macOS Docker VMs cannot expose Apple Metal GPUs, so MLX runs natively on macOS.)*
 - **Linux (NVIDIA CUDA 13.x):**
   ```bash
-  pip install "cupy-cuda13x>=13.6"
+  pip install "mlx-cuda-13" "cupy-cuda13x>=13.6"
   ```
 
 ---
