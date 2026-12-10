@@ -409,7 +409,7 @@ def draw_panel_a_anatomy(ax, fig, osm):
     cb.set_ticklabels(["0.1", "0.5", "1.0"])
     cb.ax.tick_params(labelsize=5.4, length=1.8, width=0.42, pad=1.4)
     cb.outline.set_linewidth(0.42)
-    cb.set_label("Unmapped hazard probability", fontsize=5.5, labelpad=1.8)
+    cb.set_label("Unmapped exceedance fraction", fontsize=5.5, labelpad=1.8)
 
 
 def draw_panel_b_totals(ax, order):

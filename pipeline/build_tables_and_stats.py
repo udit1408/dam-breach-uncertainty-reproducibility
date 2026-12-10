@@ -530,17 +530,18 @@ Warning ceiling & Reached $\le 60$ min [10th--90th] (uncond.) & {pf['warning']['
         r"\toprule",
         r"Event & Configuration & Extent CSI & Hit / Wet share & Flood-mark / Area & Timing / Peak \\",
         r"\midrule",
-        f"Derna (2023) & Midway cascade ($n=16$) & {d_m['csi_med']:.3f} [{d_m['csi_min']:.3f}--{d_m['csi_max']:.3f}] & Destroyed: {d_m['dest_med']:.3f} & NSE {d_m['nse_med']:.2f} (w1c {d_m['nse_w1_med']:.2f}; RMSE {d_m['rmse_med']:.2f} m) & $\\le 60$ min: {stats['validation']['derna_arr60_pct']:.0f}\\% \\\\",
-        f" & Armon inflow ($n=16$) & {d_a['csi_med']:.3f} [{d_a['csi_min']:.3f}--{d_a['csi_max']:.3f}] & Destroyed: {d_a['dest_med']:.3f} & NSE {d_a['nse_med']:.2f} (w1c {d_a['nse_w1_med']:.2f}; RMSE {d_a['rmse_med']:.2f} m) & Low-inflow bound \\\\",
-        f" & Nemnem inflow ($n=16$) & {d_n['csi_med']:.3f} [{d_n['csi_min']:.3f}--{d_n['csi_max']:.3f}] & Destroyed: {d_n['dest_med']:.3f} & NSE {d_n['nse_med']:.2f} (w1c {d_n['nse_w1_med']:.2f}; RMSE {d_n['rmse_med']:.2f} m) & High-inflow bound \\\\",
+        f"Derna (2023) & Midway cascade ($N_{{\\mathrm{{ens}}}}=16$) & {d_m['csi_med']:.3f} [{d_m['csi_min']:.3f}--{d_m['csi_max']:.3f}] & Destroyed: {d_m['dest_med']:.3f} & NSE {d_m['nse_med']:.2f} (w1c {d_m['nse_w1_med']:.2f}; RMSE {d_m['rmse_med']:.2f} m) & $\\le 60$ min: {stats['validation']['derna_arr60_pct']:.0f}\\% \\\\",
+        f" & Armon inflow ($N_{{\\mathrm{{ens}}}}=16$) & {d_a['csi_med']:.3f} [{d_a['csi_min']:.3f}--{d_a['csi_max']:.3f}] & Destroyed: {d_a['dest_med']:.3f} & NSE {d_a['nse_med']:.2f} (w1c {d_a['nse_w1_med']:.2f}; RMSE {d_a['rmse_med']:.2f} m) & Low-inflow bound \\\\",
+        f" & Nemnem inflow ($N_{{\\mathrm{{ens}}}}=16$) & {d_n['csi_med']:.3f} [{d_n['csi_min']:.3f}--{d_n['csi_max']:.3f}] & Destroyed: {d_n['dest_med']:.3f} & NSE {d_n['nse_med']:.2f} (w1c {d_n['nse_w1_med']:.2f}; RMSE {d_n['rmse_med']:.2f} m) & High-inflow bound \\\\",
         r"\addlinespace",
     ]
     for r in tr["runs"]:
         arr_r = r["arrival"]["Rexburg (24.6 km)"]["d_wave_min"]
         obs_hit = sum(v["hit"] for v in r["sheets"].values()) / sum(v["obs"] for v in r["sheets"].values())
+        wave_str = f"${arr_r:+d}$" if arr_r != 0 else "0"
         s2_lines.append(
-            f"Teton (1976) & {r['mesh']} ($n={r['manning']}$) & {r['csi']:.3f} (6 plates) & Obs. hit: {obs_hit:.3f} & "
-            f"{r['model_km2']:.1f} / {r['obs_km2']:.1f} km$^2$ & Peak {r['canyon_peak_m3s']:,.0f} m$^3$\\,s$^{{-1}}$; wave {arr_r:+d} min \\\\"
+            f"Teton (1976) & {r['mesh']} ($n={float(r['manning']):.3f}$) & {r['csi']:.3f} (6 plates) & Obs. hit: {obs_hit:.3f} & "
+            f"{r['model_km2']:.1f} / {r['obs_km2']:.1f} km$^2$ & Peak {r['canyon_peak_m3s']:,.0f} m$^3$\\,s$^{{-1}}$; wave {wave_str} min \\\\"
         )
     s2_lines.append(r"\addlinespace")
     for k, label in (
@@ -586,16 +587,22 @@ Warning ceiling & Reached $\le 60$ min [10th--90th] (uncond.) & {pf['warning']['
     (GEN_DIR / "tableS3_exposure.tex").write_text(ts3)
 
     # ---- Supplementary Table S4: Per-dam settlement growth & inequality ----
+    def _fmt_signed(val, prec):
+        if val is None:
+            return "--"
+        if abs(val) < 0.5 * (10.0 ** (-prec)):
+            return f"{0.0:.{prec}f}"
+        return f"${val:+.{prec}f}$"
+
     s4_rows = []
     for d in order:
         g = stats["dams"][d]["growth"]
         iq = stats["dams"][d]["inequality"]
-        w1 = f"{iq['F_W_core']:+.3f}" if iq["F_W_core"] is not None else "--"
+        w1 = _fmt_signed(iq["F_W_core"], 3)
         e1_val = 1000.0 * iq["F_E_core"] if iq["F_E_core"] is not None else None
-        e1 = ("0.00" if abs(e1_val) < 0.0005 else f"{e1_val:+.2f}") if e1_val is not None else "--"
-        w2 = f"{iq['F_W_r60']:+.3f}" if iq["F_W_r60"] is not None else "--"
-        wd_val = iq["D_W_core"]
-        wd = ("0.000" if abs(wd_val) < 0.0005 else f"{wd_val:+.3f}") if wd_val is not None else "--"
+        e1 = _fmt_signed(e1_val, 2)
+        w2 = _fmt_signed(iq["F_W_r60"], 3)
+        wd = _fmt_signed(iq["D_W_core"], 3)
         sb_tag = " (small)" if g["small_base"] else ""
         s4_rows.append(
             f"{stats['dams'][d]['rank']} & {SHORT_LABEL[d]}{sb_tag} & {g['F_zone_x']:.2f}$\\times$ & {g['F_ctrl_x']:.2f}$\\times$ & "
@@ -609,7 +616,7 @@ Warning ceiling & Reached $\le 60$ min [10th--90th] (uncond.) & {pf['warning']['
         + "\n".join(s4_rows)
         + f"\n\\midrule\n & Pooled (pw) & {stats['portfolio']['traj']['zone_mult']:.2f}$\\times$ & {stats['portfolio']['traj']['ctrl_mult']:.2f}$\\times$ & "
         f"{pf['growth']['G_pop_pw']:.3f} & {pf['growth']['G_blt_pw']:.3f} & {pd['growth']['G_pop_pw']:.3f} & "
-        f"{pf['inequality']['W_core_ghsl']:+.3f} & -- & {pf['inequality']['W_r60_ghsl']:+.3f} & {pd['inequality']['W_core_ghsl']:+.3f} \\\\\n"
+        f"{_fmt_signed(pf['inequality']['W_core_ghsl'], 3)} & -- & {_fmt_signed(pf['inequality']['W_r60_ghsl'], 3)} & {_fmt_signed(pd['inequality']['W_core_ghsl'], 3)} \\\\\n"
         "\\bottomrule\n\\end{tabular}\n"
     )
     (GEN_DIR / "tableS4_growth_inequality.tex").write_text(ts4)

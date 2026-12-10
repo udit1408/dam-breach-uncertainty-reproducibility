@@ -329,7 +329,7 @@ def draw_panel_d_balance(ax, data):
         ax.plot([m["p25"], m["p75"]], [y - 0.14, y - 0.14], color=COL_FINDING, lw=2.4, zorder=5.5)
         ax.scatter([m["med"]], [y - 0.14], s=22, marker="o", facecolor=COL_FINDING, edgecolor="white", lw=0.50, zorder=6)
 
-    tb_tol = ax.text(0.0, 4.46, "±0.1", fontsize=4.8, color="#475569", ha="center", va="top", zorder=7)
+    tb_tol = ax.text(0.14, 4.44, "±0.1", fontsize=4.8, color="#475569", ha="left", va="top", zorder=7)
     tb_tol._labels_line = "any"
 
     ax.set_yticks(ys)

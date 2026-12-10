@@ -314,8 +314,8 @@ def draw_panel_d_regression(ax, pool_f, pool_d):
 
         if k == "river_km":
             fmt_p = lambda pv: (f"{pv:.4f}" if pv < 0.001 else f"{pv + 1e-9:.3f}")
-            tsig = ax.text(cd_g - z90 * sd_g - 0.35, y - 0.17, rf"$\mathit{{P}} = {fmt_p(pd_g)}$", fontsize=5.0,
-                           color=COL_FINDING, ha="right", va="center", zorder=7)
+            tsig = ax.text(0.40, y - 0.17, rf"$\mathit{{P}} = {fmt_p(pd_g)}$", fontsize=5.0,
+                           color=COL_FINDING, ha="left", va="center", zorder=7)
             tsig2 = ax.text(0.40, y + 0.08, rf"$\mathit{{P}} = {fmt_p(pf_g)}$", fontsize=5.0,
                             color=COL_BLUE, ha="left", va="center", zorder=7)
             tsig._labels_line = "any"; tsig2._labels_line = "any"
