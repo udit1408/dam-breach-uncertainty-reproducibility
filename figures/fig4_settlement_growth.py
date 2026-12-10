@@ -117,8 +117,8 @@ def draw_panel_a_trajectories(ax, data):
     ax.fill_between(eps, data["zone_idx_p10"], data["zone_idx_p90"], color=COL_FINDING, alpha=0.14, edgecolor="none", zorder=3)
     ax.fill_between(eps, data["zone_idx_p25"], data["zone_idx_p75"], color=COL_FINDING, alpha=0.26, edgecolor="none", zorder=3.2)
 
-    ax.plot(eps, u_idx, color=COL_UNMATCH, lw=1.05, ls=":", label="Unmatched district", zorder=3.5)
-    ax.plot(eps, c_idx, color=COL_CTRL, lw=1.35, ls="--", marker="s", ms=2.6, label="Matched control", zorder=4)
+    ax.plot(eps, u_idx, color=COL_UNMATCH, lw=1.05, ls=":", label="District background", zorder=3.5)
+    ax.plot(eps, c_idx, color=COL_CTRL, lw=1.35, ls="--", marker="s", ms=2.6, label="Matched safe land", zorder=4)
     ax.plot(eps, z_idx, color=COL_FINDING, lw=1.60, ls="-", marker="o", ms=2.9, label="Core hazard zone", zorder=5)
 
     t1 = ax.text(2026.0, c_idx[-1], f"{c_idx[-1]:.2f}×", fontsize=5.7, color=COL_CTRL, fontweight="bold", va="center", ha="left")
@@ -134,9 +134,9 @@ def draw_panel_a_trajectories(ax, data):
     ax.spines["right"].set_visible(False)
     ax.grid(color="#e5e7eb", lw=0.42, zorder=0)
     lh_a = [
-        Line2D([0], [0], color=COL_CTRL, lw=1.35, ls="--", marker="s", ms=2.8, label="Matched control"),
+        Line2D([0], [0], color=COL_CTRL, lw=1.35, ls="--", marker="s", ms=2.8, label="Matched safe land"),
         Line2D([0], [0], color=COL_FINDING, lw=1.55, ls="-", marker="o", ms=3.0, label="Core hazard zone"),
-        Line2D([0], [0], color=COL_UNMATCH, lw=1.15, ls=":", label="Unmatched district"),
+        Line2D([0], [0], color=COL_UNMATCH, lw=1.15, ls=":", label="District background"),
     ]
     ax.legend(handles=lh_a, loc="upper left", frameon=False,
               borderpad=0.0, labelspacing=0.22, handlelength=1.4, handletextpad=0.30, fontsize=5.15)
@@ -215,15 +215,15 @@ def draw_panel_b_counterfactual_scatter(ax, order):
     ax.yaxis.set_minor_formatter(mticker.NullFormatter())
     ax.xaxis.set_minor_locator(mticker.NullLocator())
     ax.yaxis.set_minor_locator(mticker.NullLocator())
-    ax.set_xlabel("Matched control growth (1975–2025, ×)", labelpad=2.0)
+    ax.set_xlabel("Matched safe-land growth (1975–2025, ×)", labelpad=2.0)
     ax.set_ylabel("Hazard zone growth (1975–2025, ×)", labelpad=2.0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(color="#e5e7eb", lw=0.42, zorder=0)
 
     lh = [
-        Line2D([0], [0], marker="o", color="none", markerfacecolor=COL_FINDING, markeredgecolor="white", ms=4.2, label="Faster than control"),
-        Line2D([0], [0], marker="o", color="none", markerfacecolor=COL_NAVY, markeredgecolor="white", ms=4.2, label="Slower than control"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor=COL_FINDING, markeredgecolor="white", ms=4.2, label="Faster than safe land"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor=COL_NAVY, markeredgecolor="white", ms=4.2, label="Slower than safe land"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor="white", markeredgecolor=COL_NAVY, markeredgewidth=0.95, ms=3.9, label="Small 1975 base"),
     ]
     ax.legend(handles=lh, loc="lower left", bbox_to_anchor=(-0.03, 1.020), ncol=3, frameon=False,
