@@ -1,5 +1,12 @@
 # Code and Processed Data for *Unmapped near-dam breach exposure persists despite slower core-zone growth*
 
+> [!IMPORTANT]
+> **Attribution, Strict Copyleft (`AGPL-3.0-only`) & Name Protection**
+> - **Authorship & Required Citation:** Copyright © 2026 MIR Lab, Indian Institute of Technology Gandhinagar (`Bhatia, Upadhyay & Kapadia, 2026`). Cite using [CITATION.cff](./CITATION.cff) and release tag `v1.0.0-submission`.
+> - **Strict Copyleft (`AGPL-3.0-only`) & Attribution:** Free for academic, teaching, and open-source use under [AGPL-3.0-only](./LICENSE). Any redistribution, modification, or network/cloud service deployment **must keep all copyright and [NOTICE](./NOTICE) attributions intact and publish complete corresponding source code under `AGPL-3.0-only`**, or obtain a paid commercial licence ([COMMERCIAL_LICENSE.md](./COMMERCIAL_LICENSE.md)). Removing attribution or concealing derivative source violates copyright and AGPL-3.0.
+> - **Name & Trademark Reservation:** `"DamAstra"` and `"FloodAstra+"` are names of MIR Lab, IIT Gandhinagar; modified forks must not use them without written permission.
+> - **Frozen Archive:** See [CONTRIBUTING.md](./CONTRIBUTING.md) (no external PRs merged without a signed CLA; post-paper `v2` development is maintained privately).
+
 This archive accompanies the manuscript submitted to *Nature Water*. It packages:
 - **`solver/`**: The GPU-accelerated finite-volume hydrodynamic solver (`damastra`, Python 3.12+, supporting Apple Silicon MLX and Linux NVIDIA CUDA) together with its unit and analytic verification suite (`solver/tests/unit`, `solver/tests/analytic`).
 - **`pipeline/`**: Reference production, solver-runner, and validation scripts (`run_case.py`, `ensemble.py`, `ensemble_v2.py`, `plan_freeze.py`, `own_mesh.py`, `edge_check.py`, `sanity.py`, `gs_*.py`, and `teton_*.py`) that configure scenarios, propagate Sobol parameter ensembles, reconstruct open-data historical disasters (Derna, Teton, and Sardoba), compute exposure/matching/inequality/warning diagnostics (`insight_*.py`), and build summary statistics and LaTeX tables (`build_tables_and_stats.py`).
@@ -79,4 +86,4 @@ If you use this software or processed dataset, please cite the manuscript and re
 
 ## 5. Licence
 
-The entire codebase (`solver/`, `pipeline/`, `figures/`) is released under the GNU Affero General Public License v3.0 (`AGPL-3.0-only`; see `LICENSE`, commercial licensing contact in `COMMERCIAL_LICENSE.md`, and fork provenance in `PROVENANCE.md` and `NOTICE`). No HEC-RAS source code is included; HEC-RAS 7.0.1 outputs were used strictly as read-only external benchmarks.
+The entire codebase (`solver/`, `pipeline/`, `figures/`) is released under the GNU Affero General Public License v3.0 (`AGPL-3.0-only`; see [LICENSE](./LICENSE), commercial licensing contact in [COMMERCIAL_LICENSE.md](./COMMERCIAL_LICENSE.md), attribution/trademark terms in [NOTICE](./NOTICE), fork provenance in [PROVENANCE.md](./PROVENANCE.md), and our frozen-archive CLA policy in [CONTRIBUTING.md](./CONTRIBUTING.md)). No HEC-RAS source code is included; HEC-RAS 7.0.1 outputs were used strictly as read-only external benchmarks.
