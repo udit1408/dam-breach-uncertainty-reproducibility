@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 3 (Missed exposure beyond single statutory maps) for Nature Water.
+"""Figure 3 (Missed exposure beyond single statutory maps) for the manuscript.
 
 Balanced 2 x 2 architecture (183 mm x 146 mm) passing automated nature_audit:
 - Panel a: Inverted figure-ground anatomy map at SH Chimanabai (design flood):

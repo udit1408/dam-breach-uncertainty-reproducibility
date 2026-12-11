@@ -7,7 +7,7 @@
 > - **Name & Trademark Reservation:** `"DamAstra"` and `"FloodAstra+"` are names of MIR Lab, IIT Gandhinagar; modified forks must not use them without written permission.
 > - **Frozen Archive:** See [CONTRIBUTING.md](./CONTRIBUTING.md) (no external PRs merged without a signed CLA; post-paper `v2` development is maintained privately).
 
-This archive accompanies the manuscript submitted to *Nature Water*. It packages:
+This archive accompanies the manuscript *Unmapped near-dam breach exposure persists despite slower core-zone growth*. It packages:
 - **`solver/`**: The GPU-accelerated finite-volume hydrodynamic solver (`damastra`, Python 3.12+, supporting Apple Silicon MLX and Linux NVIDIA CUDA) together with its unit and analytic verification suite (`solver/tests/unit`, `solver/tests/analytic`).
 - **`pipeline/`**: Reference production, solver-runner, and validation scripts (`run_case.py`, `ensemble.py`, `ensemble_v2.py`, `plan_freeze.py`, `own_mesh.py`, `edge_check.py`, `sanity.py`, `gs_*.py`, and `teton_*.py`) that configure scenarios, propagate Sobol parameter ensembles, reconstruct open-data historical disasters (Derna, Teton, and Sardoba), compute exposure/matching/inequality/warning diagnostics (`insight_*.py`), and build summary statistics and LaTeX tables (`build_tables_and_stats.py`).
 - **`figures/`**: Plotting scripts for all 6 main figures and 4 supplementary figures plus programmatic audit helpers (`nature_audit.py`).
@@ -80,7 +80,7 @@ PYTHONPATH=pipeline pytest solver/tests/unit
 
 ## 4. Citation & Archiving
 
-If you use this software or processed dataset, please cite the manuscript and repository metadata in [CITATION.cff](./CITATION.cff) (with structured archival metadata in [.zenodo.json](./.zenodo.json)). Upon acceptance of the accompanying *Nature Water* article, the final release of both code and processed data will be permanently archived on Zenodo with a citable DOI.
+If you use this software or processed dataset, please cite the manuscript and repository metadata in [CITATION.cff](./CITATION.cff) (with structured archival metadata in [.zenodo.json](./.zenodo.json)). Upon publication of the accompanying article, the final release of both code and processed data will be permanently archived on Zenodo with a citable DOI.
 
 ---
 

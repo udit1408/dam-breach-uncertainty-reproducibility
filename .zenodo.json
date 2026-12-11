@@ -1,6 +1,6 @@
 {
   "title": "Code and Processed Data for: Unmapped near-dam breach exposure persists despite slower core-zone growth",
-  "description": "Reproducibility archive containing the GPU-accelerated 2D shallow-water solver (DamAstra), pre-computed exposure/warning statistics, open-data historical validation caches (Derna 2023, Teton 1976, Sardoba 2020), figure generation scripts, and Docker verification suite for the manuscript submitted to Nature Water.",
+  "description": "Reproducibility archive containing the GPU-accelerated 2D shallow-water solver (DamAstra), pre-computed exposure/warning statistics, open-data historical validation caches (Derna 2023, Teton 1976, Sardoba 2020), figure generation scripts, and Docker verification suite for the accompanying manuscript.",
   "upload_type": "software",
   "license": "AGPL-3.0-only",
   "creators": [

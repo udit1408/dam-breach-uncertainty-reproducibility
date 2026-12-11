@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 5 (Community socioeconomic deprivation inequality) for Nature Water.
+"""Figure 5 (Community socioeconomic deprivation inequality) for the manuscript.
 
 Distinct 2 x 2 print layout (183 mm x 146 mm):
   a, Exposure across village deprivation quintiles Q1 (most deprived) to Q5 (least deprived).

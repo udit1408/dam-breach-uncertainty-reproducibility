@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Figure 3 (Full 15-dam forest breakdown across E, C, I, W) for Nature Water.
+"""Supplementary Figure 3 (Full 15-dam forest breakdown across E, C, I, W) for the manuscript.
 
 2 x 2 print layout (183 mm x 205 mm) showing all 15 dams in canonical released-volume order
 (#1 Bela -> #15 Wanakbori + Pooled 15 summary row):

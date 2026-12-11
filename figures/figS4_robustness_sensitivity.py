@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Figure 4 (Metric, dataset, and scenario robustness sensitivity) for Nature Water.
+"""Supplementary Figure 4 (Metric, dataset, and scenario robustness sensitivity) for the manuscript.
 
 2 x 2 print layout (183 mm x 146 mm):
   a, Population dataset parity: GHSL 2025 vs WorldPop 2025 missed exposure across 15 dams.

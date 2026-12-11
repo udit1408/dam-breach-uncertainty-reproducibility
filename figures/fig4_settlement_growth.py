@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 4 (Post-1975 settlement growth & CEM counterfactual) for Nature Water.
+"""Figure 4 (Post-1975 settlement growth & CEM counterfactual) for the manuscript.
 
 Distinct 2 x 2 print layout (183 mm x 146 mm):
   a, Indexed 1975-2025 population trajectories (Hazard zone vs CEM-matched control).

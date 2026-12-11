@@ -3,7 +3,7 @@
 This repository is a **frozen scientific reproducibility archive** accompanying the manuscript:
 
 > **Unmapped near-dam breach exposure persists despite slower core-zone growth**
-> Udit Bhatia, Divya Upadhyay, and Vivek P. Kapadia (*Nature Water* submission, 2026)
+> Udit Bhatia, Divya Upadhyay, and Vivek P. Kapadia (2026)
 
 ## Sole Copyright & Contributor License Agreement (CLA)
 

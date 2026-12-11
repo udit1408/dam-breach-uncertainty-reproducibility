@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Figure 2 (Historical disaster validation diagnostics) for Nature Water.
+"""Supplementary Figure 2 (Historical disaster validation diagnostics) for the manuscript.
 
 2 x 2 print layout (183 mm x 148 mm):
   a, Derna (2023) inflow-scenario sensitivity across 16 breach runs per inflow family.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 6 (Physical warning-time ceilings) for Nature Water.
+"""Figure 6 (Physical warning-time ceilings) for the manuscript.
 
 Distinct 2 x 2 print layout (183 mm x 146 mm):
   a, Arrival-time heatmap (15 dams sorted by <= 60 min share x 15-180 min horizons).
