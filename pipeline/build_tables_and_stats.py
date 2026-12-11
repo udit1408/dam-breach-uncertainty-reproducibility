@@ -66,6 +66,19 @@ def canonical_dam_order():
 
 
 def load_parity_15():
+    p_json = PKG_ROOT / "data" / "processed" / "parity_results.json"
+    if p_json.exists():
+        rows = json.loads(p_json.read_text()).get("rows", [])
+        out = {}
+        for rec in rows:
+            if not str(rec.get("scenario", "")).startswith("S05"):
+                continue
+            cname = str(rec.get("case", "")).strip().lower()
+            key = CASE_TO_KEY.get(cname)
+            if key:
+                out[key] = rec
+        if len(out) == len(DAMS_ALL):
+            return out
     out = {}
     for fn in ("gate1_parity.log", "gate1_newdams.log", "gate1_a34.log"):
         p = CASE_RUNS / fn

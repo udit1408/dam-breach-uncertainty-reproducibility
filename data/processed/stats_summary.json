@@ -124,10 +124,10 @@
       "V_med_D": 6.4446859408178625,
       "Qp_med_D": 1006.2693864505504,
       "hecras": {
-        "csi": 0.96,
-        "h3_agree_pct": 97.9,
-        "same_class_pct": 91.5,
-        "mae_m": 0.074
+        "csi": 0.953,
+        "h3_agree_pct": 98.0,
+        "same_class_pct": 91.6,
+        "mae_m": 0.066
       },
       "exposure": {
         "F_ghsl_off": 466.24985268712044,
@@ -616,10 +616,10 @@
       "V_med_D": 42.53765007595996,
       "Qp_med_D": 3997.6398118011753,
       "hecras": {
-        "csi": 0.991,
-        "h3_agree_pct": 98.2,
-        "same_class_pct": 93.5,
-        "mae_m": 0.024
+        "csi": 0.989,
+        "h3_agree_pct": 98.4,
+        "same_class_pct": 93.6,
+        "mae_m": 0.025
       },
       "exposure": {
         "F_ghsl_off": 3927.705261522904,
@@ -2115,7 +2115,7 @@
     "hecras_medians": {
       "csi": 0.981,
       "h3_agree_pct": 98.6,
-      "same_class_pct": 93.5,
+      "same_class_pct": 93.6,
       "mae_m": 0.025
     },
     "traj": {
@@ -2205,7 +2205,7 @@
         "run": "teton_r1_30mN_n0.03",
         "mesh": "30mN",
         "manning": 0.03,
-        "spec": "teton_r1_30mN_n0.03.json",
+        "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_30mN_n0.03.json",
         "sanity": "PASS",
         "obs_km2": 239.8,
         "model_km2": 229.2,
@@ -2312,7 +2312,7 @@
         "run": "teton_r1_30mN_n0.035",
         "mesh": "30mN",
         "manning": 0.035,
-        "spec": "teton_r1_30mN_n0.035.json",
+        "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_30mN_n0.035.json",
         "sanity": "PASS",
         "obs_km2": 239.8,
         "model_km2": 228.5,
@@ -2419,7 +2419,7 @@
         "run": "teton_r1_30mN_n0.04",
         "mesh": "30mN",
         "manning": 0.04,
-        "spec": "teton_r1_30mN_n0.04.json",
+        "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_30mN_n0.04.json",
         "sanity": "PASS",
         "obs_km2": 239.8,
         "model_km2": 227.5,
@@ -2526,7 +2526,7 @@
         "run": "teton_r1_60m_n0.035",
         "mesh": "60m",
         "manning": 0.035,
-        "spec": "teton_r1_60m_n0.035.json",
+        "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_60m_n0.035.json",
         "sanity": "PASS",
         "obs_km2": 240.8,
         "model_km2": 237.3,
@@ -2633,7 +2633,7 @@
         "run": "teton_r1_90m_n0.03",
         "mesh": "90m",
         "manning": 0.03,
-        "spec": "teton_r1_90m_n0.03.json",
+        "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_90m_n0.03.json",
         "sanity": "PASS",
         "obs_km2": 240.8,
         "model_km2": 239.7,
@@ -2740,7 +2740,7 @@
         "run": "teton_r1_90m_n0.035",
         "mesh": "90m",
         "manning": 0.035,
-        "spec": "teton_r1_90m_n0.035.json",
+        "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_90m_n0.035.json",
         "sanity": "PASS",
         "obs_km2": 240.8,
         "model_km2": 240.7,
@@ -2847,7 +2847,7 @@
         "run": "teton_r1_90m_n0.04",
         "mesh": "90m",
         "manning": 0.04,
-        "spec": "teton_r1_90m_n0.04.json",
+        "spec": "/Users/mirlab/DamAstra_runs/teton/teton_r1_90m_n0.04.json",
         "sanity": "PASS",
         "obs_km2": 240.8,
         "model_km2": 239.8,

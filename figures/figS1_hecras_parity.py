@@ -8,6 +8,7 @@
 """
 import ast
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -120,6 +121,18 @@ def canonical_dam_order():
 
 
 def load_parity_15():
+    p_json = Path(__file__).resolve().parent.parent / "data" / "processed" / "parity_results.json"
+    if p_json.exists():
+        rows = json.loads(p_json.read_text()).get("rows", [])
+        out = {}
+        for rec in rows:
+            if not str(rec.get("scenario", "")).startswith("S05"):
+                continue
+            k = CASE_TO_KEY.get(str(rec.get("case", "")).lower())
+            if k:
+                out[k] = rec
+        if len(out) == 15:
+            return out
     out = {}
     for fn in ("gate1_parity.log", "gate1_newdams.log", "gate1_a34.log"):
         p = CASE_RUNS / fn
